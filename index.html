@@ -183,15 +183,37 @@
   @media(max-width:480px){.ask-star{width:30px;height:30px;margin:-15px 0 0 -15px}.ask-card{left:0;right:0;bottom:0;padding:12px 14px}.ask-card .ask-q{font-size:17px;padding-right:26px}.ask-card .ask-a{font-size:14px}}
   @media(prefers-reduced-motion:reduce){.ask-star.hint::after{animation:none;transform:scale(2);opacity:.6}.ask-star::before{transition:none}}
 
-  /* Record strip */
-  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .strip dl{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
-  .strip dl>div{padding:24px 24px 24px 0;border-right:1px solid var(--line);margin-right:24px}
-  .strip dl>div:last-child{border:0;margin:0}
-  .strip dt{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
-  .strip dd{font-family:var(--display);font-size:23px;font-weight:500;line-height:1.2;margin-top:6px}
-  @media(max-width:860px){.strip dl{grid-template-columns:1fr 1fr}.strip dl>div:nth-child(2){border:0;margin:0}}
-  @media(max-width:480px){.strip dl{grid-template-columns:1fr}.strip dl>div{border:0;margin:0;padding:14px 0;border-bottom:1px solid var(--line)}.strip dl>div:last-child{border:0}}
+  /* Career constellation: each role a star on one line, the next one still dashed */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:36px 0 34px}
+  .strip-t{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.1}
+  .strip-sub{color:var(--ink-3);font-size:15.5px;margin-top:4px}
+  .stars{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+  .stars::before{content:"";position:absolute;left:10%;right:10%;top:13px;border-top:1px solid var(--accent);opacity:.7}
+  .stars li{position:relative;padding:0 8px;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .stars .pt{display:block;width:26px;height:26px;margin-bottom:14px;background:var(--accent-2);clip-path:var(--star)}
+  .stars .cur .pt{width:32px;height:32px;margin:-3px 0 11px}
+  .stars .next .pt{background:none;clip-path:none;border:1.5px dashed var(--accent);border-radius:50%;width:22px;height:22px;margin:2px 0 16px}
+  .stars .yr{font-size:13.5px;font-weight:600;color:var(--accent-2);white-space:nowrap}
+  .stars .ro{font-family:var(--display);font-size:21px;font-weight:500;line-height:1.15;margin-top:2px}
+  .stars .wh{font-size:14px;color:var(--ink-3);margin-top:4px}
+  @media(max-width:640px){.stars{grid-template-columns:minmax(0,1fr);gap:18px}.stars::before{left:12px;right:auto;top:8px;bottom:8px;border-top:0;border-left:1px solid var(--accent)}.stars li{text-align:left;align-items:flex-start;padding:0 0 0 42px}.stars .pt,.stars .cur .pt,.stars .next .pt{position:absolute;left:0;top:0;margin:0}.stars .next .pt{left:2px}}
+
+  /* Now panel in the hero */
+  .now-card{margin-top:34px;display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--panel) 55%,transparent);max-width:48ch}
+  .now-card svg{flex:none;margin-top:3px;fill:var(--accent-2)}
+  .now-card h2{font-family:var(--sans);font-size:13.5px;font-weight:600;color:var(--accent-2)}
+  .now-card p{font-size:15px;color:var(--ink-2)}
+
+  /* Field notes: short case studies */
+  .notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px;transition:background-color 1.6s ease,border-color .2s ease}
+  .note:hover{border-color:var(--accent)}
+  .note .fig{font-family:var(--display);font-size:clamp(36px,4vw,48px);line-height:1;color:var(--accent-2);white-space:nowrap}
+  .note h3{font-size:19px;line-height:1.3;font-weight:600}
+  .note dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:15.5px}
+  .note dt{color:var(--accent-2);font-weight:600}
+  .note dd{color:var(--ink-2);margin:0}
+  @media(max-width:760px){.notes{grid-template-columns:1fr}.note{padding:24px}}
 
   /* The traced line: one dashed line down the page, a ring where each section begins, a star for each role */
   .trace{position:relative;counter-reset:sec}
@@ -349,7 +371,7 @@
   <div class="wrap">
     <header>
       <div class="brand">Saikiran Chennuri</div>
-      <nav aria-label="Sections"><a href="#experience">Experience</a><a href="#approach">Approach</a><a href="#capabilities">Capabilities</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav>
+      <nav aria-label="Sections"><a href="#notes">Field notes</a><a href="#experience">Experience</a><a href="#approach">Approach</a><a href="#capabilities">Capabilities</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav>
     </header>
   </div>
 </div>
@@ -367,9 +389,13 @@
         <h1>Data you can trace, name, and <i>answer for.</i></h1>
         <p class="lede">I own data for a consumer banking line of business at a global bank: deciding which sources can be trusted, fixing the ones that can't, and shaping it for business reporting and agentic AI. Eight years across warehouses, catalogs and governance, at Mphasis, TCS and Cognizant.</p>
         <div class="cta">
-          <a class="primary" href="#experience">See the work</a>
+          <a class="primary" href="#notes">See the work</a>
           <a href="mailto:hello@psychrun.com">Get in touch</a>
         </div>
+        <aside class="now-card" id="now" aria-labelledby="now-t">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+          <div><h2 id="now-t">Now, November 2026</h2><p>Reshaping consumer banking data domains so agentic AI can use them safely, and keeping them validated and governed through a cloud migration.</p></div>
+        </aside>
       </div>
 
       <figure class="scene">
@@ -499,16 +525,37 @@
 
 <div class="strip">
   <div class="wrap">
-    <dl>
-      <div><dt>Currently</dt><dd>Data Owner</dd></div>
-      <div><dt>With</dt><dd>Mphasis, embedded at a global bank</dd></div>
-      <div><dt>Focus</dt><dd>Data ownership, quality &amp; AI readiness</dd></div>
-      <div><dt>Based in</dt><dd>Hyderabad, India</dd></div>
-    </dl>
+    <h2 class="strip-t">Eight years, one line</h2>
+    <p class="strip-sub">From running warehouses, to governing what they hold, to getting it ready for AI. Based in Hyderabad.</p>
+    <ol class="stars">
+      <li><span class="pt" aria-hidden="true"></span><span class="yr">2018</span><span class="ro">System Analyst</span><span class="wh">Cognizant, UK bank</span></li>
+      <li><span class="pt" aria-hidden="true"></span><span class="yr">2021</span><span class="ro">Operations Lead</span><span class="wh">Teradata warehouse</span></li>
+      <li><span class="pt" aria-hidden="true"></span><span class="yr">2022</span><span class="ro">Lead EDC Developer</span><span class="wh">TCS, ten countries</span></li>
+      <li class="cur"><span class="pt" aria-hidden="true"></span><span class="yr">2026</span><span class="ro">Data Owner</span><span class="wh">Mphasis, at a global bank</span></li>
+      <li class="next"><span class="pt" aria-hidden="true"></span><span class="yr">Next</span><span class="ro">Agentic AI data</span><span class="wh">Where this is heading</span></li>
+    </ol>
   </div>
 </div>
 
 <div class="wrap trace">
+
+<section id="notes">
+  <div class="sec">
+    <div><h2>Field notes</h2><p class="lead">Two fixes, written up: the problem, what I did, and what changed.</p></div>
+    <div class="notes">
+      <article class="note">
+        <p class="fig">70% → 98%</p>
+        <h3>Getting a Teradata batch back on time</h3>
+        <dl><dt>Problem</dt><dd>The nightly batch for a vehicle manufacturer's warehouse met its SLA only seven nights in ten.</dd><dt>Approach</dt><dd>Parameter optimisation, query tuning, process fixes, and ServiceNow alert automation so misses were caught early.</dd><dt>Impact</dt><dd>98% SLA within three months, with fewer escalations.</dd></dl>
+      </article>
+      <article class="note">
+        <p class="fig">6–8 h → 1–2 h</p>
+        <h3>Cutting catalog scans from a night to an hour or two</h3>
+        <dl><dt>Problem</dt><dd>Informatica EDC scans on the heaviest databases, among 12M metadata assets, ran six to eight hours.</dd><dt>Approach</dt><dd>Reworked the scanning strategy across remote agents in ten countries.</dd><dt>Impact</dt><dd>Scans on those databases down to one to two hours.</dd></dl>
+      </article>
+    </div>
+  </div>
+</section>
 
 <section id="experience">
   <div class="sec">
@@ -779,7 +826,7 @@ addEventListener('beforeprint', function () {
   if (!roles) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.documentElement.classList.add('js-draw');
-  [].forEach.call(document.querySelectorAll('.metrics, .cap, .creds .block'), function (el) { el.classList.add('rv'); });
+  [].forEach.call(document.querySelectorAll('.metrics, .note, .cap, .creds .block'), function (el) { el.classList.add('rv'); });
   var pending = [].slice.call(document.querySelectorAll('.trace > section, .role, .principles > div, .rv'));
   var drawn = 0;
   function draw() {
