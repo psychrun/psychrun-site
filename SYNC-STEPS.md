@@ -30,12 +30,11 @@ Seven files in this folder. Everything is done in the GitHub website; nothing to
 1. Go to https://www.linkedin.com/post-inspector/ and paste https://psychrun.com. This makes LinkedIn refresh its cached preview so the dark card appears when you share the link.
 2. Optional: paste the link into a WhatsApp chat with yourself and confirm the card shows.
 
-## Step 4 — Analytics (10 minutes, optional, any time)
+## Step 4 — Analytics (already set up)
 
-1. Sign up at https://www.goatcounter.com. Pick a code such as `psychrun`.
-2. In GitHub, open `index.html` → pencil icon. Use Ctrl+F to find `YOURCODE` and replace it with your code.
-3. A few lines above that, delete the line beginning `<!-- Analytics: GoatCounter` and the two instruction lines under it; a few lines below the script tag, delete the line that is just `-->`. The script tag itself stays.
-4. Commit changes. Visits appear at `psychrun.goatcounter.com` within a minute.
+1. Nothing to do here. GoatCounter is live with the code `psychrun` on the home page and on the story page.
+2. To see visits, open https://psychrun.goatcounter.com and sign in. New visits show up within a minute.
+3. When you upload a new `index.html` or `story/index.html`, keep the line near the bottom that starts `<script data-goatcounter=`, just above `</body>`. If it goes missing, visits stop being counted.
 
 ## Step 5 — Google Search Console (10 minutes, then wait a few days, optional)
 
