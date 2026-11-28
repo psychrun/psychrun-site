@@ -25,6 +25,7 @@
 <meta name="twitter:image" content="https://psychrun.com/story/og-image.png">
 <meta name="twitter:image:alt" content="Twenty-One Rooms, a graphic novel: a wall of twenty-one dark doors, one of them open and lit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Special+Elite&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -47,7 +48,7 @@
   :root[data-theme="light"] { --page: #0b0b0f; }
 
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: clip; }  /* tilted panels never push the page sideways on small phones */
   body {
     margin: 0;
     position: relative;
@@ -252,6 +253,7 @@
 <body>
 
 <!-- ============================== COVER ============================== -->
+<main>
 <a href="https://psychrun.com/" class="typewriter" style="position:absolute; top:18px; left:22px; color:#8a8f9c; text-decoration:none; font-size:0.85rem; letter-spacing:0.15em; z-index:5;">&larr; psychrun.com</a>
 <section class="page" style="min-height:92vh; display:flex; align-items:center; justify-content:center; text-align:center;">
   <div>
@@ -260,7 +262,7 @@
     <div class="typewriter" style="color:var(--paper); font-size:1.15rem; margin-top:18px;">A job search, told one interview at a time.</div>
     <div class="typewriter" style="color:var(--fog); font-size:0.95rem; margin-top:8px; letter-spacing:0.2em;">MAY — AUGUST 2026</div>
     <div class="figure-row" style="justify-content:center; margin-top:34px;">
-      <svg class="hero" viewBox="0 0 64 110" aria-label="the protagonist"><circle cx="32" cy="18" r="14" fill="#e8b923"/><rect x="18" y="36" width="28" height="44" rx="6" fill="#e8b923"/><rect x="20" y="80" width="9" height="28" rx="3" fill="#e8b923"/><rect x="35" y="80" width="9" height="28" rx="3" fill="#e8b923"/></svg>
+      <svg class="hero" viewBox="0 0 64 110" role="img" aria-label="the protagonist"><circle cx="32" cy="18" r="14" fill="#e8b923"/><rect x="18" y="36" width="28" height="44" rx="6" fill="#e8b923"/><rect x="20" y="80" width="9" height="28" rx="3" fill="#e8b923"/><rect x="35" y="80" width="9" height="28" rx="3" fill="#e8b923"/></svg>
     </div>
     <div class="typewriter" style="color:var(--fog); font-size:0.85rem; margin-top:26px;">— scroll —</div>
   </div>
@@ -617,7 +619,7 @@
       <div style="margin-top:80px;"></div>
       <div class="figure-row" style="justify-content:center;">
         <svg class="hero" viewBox="0 0 64 110"><circle cx="32" cy="18" r="14" fill="#e8b923"/><rect x="18" y="36" width="28" height="44" rx="6" fill="#e8b923"/><rect x="20" y="80" width="9" height="28" rx="3" fill="#e8b923"/><rect x="35" y="80" width="9" height="28" rx="3" fill="#e8b923"/></svg>
-        <svg class="hero" viewBox="0 0 64 110" aria-label="The Archivist, holding a ledger"><circle cx="32" cy="18" r="14" fill="#c9d6e8"/><rect x="18" y="36" width="28" height="44" rx="6" fill="#c9d6e8"/><rect x="20" y="80" width="9" height="28" rx="3" fill="#c9d6e8"/><rect x="35" y="80" width="9" height="28" rx="3" fill="#c9d6e8"/><rect x="40" y="46" width="16" height="20" rx="2" fill="#0b0b0f" stroke="#e8b923" stroke-width="2"/><line x1="44" y1="52" x2="52" y2="52" stroke="#e8b923" stroke-width="1.5"/><line x1="44" y1="57" x2="52" y2="57" stroke="#e8b923" stroke-width="1.5"/><line x1="44" y1="62" x2="50" y2="62" stroke="#e8b923" stroke-width="1.5"/></svg>
+        <svg class="hero" viewBox="0 0 64 110" role="img" aria-label="The Archivist, holding a ledger"><circle cx="32" cy="18" r="14" fill="#c9d6e8"/><rect x="18" y="36" width="28" height="44" rx="6" fill="#c9d6e8"/><rect x="20" y="80" width="9" height="28" rx="3" fill="#c9d6e8"/><rect x="35" y="80" width="9" height="28" rx="3" fill="#c9d6e8"/><rect x="40" y="46" width="16" height="20" rx="2" fill="#0b0b0f" stroke="#e8b923" stroke-width="2"/><line x1="44" y1="52" x2="52" y2="52" stroke="#e8b923" stroke-width="1.5"/><line x1="44" y1="57" x2="52" y2="57" stroke="#e8b923" stroke-width="1.5"/><line x1="44" y1="62" x2="50" y2="62" stroke="#e8b923" stroke-width="1.5"/></svg>
       </div>
       <div class="caption" style="background:#dfe7f3;">Gold, for the one who walked in. Silver, for the one who kept the book.</div>
     </div>
@@ -663,7 +665,8 @@
     </div>
   </div>
 </section>
+</main>
 
-<script data-goatcounter="https://psychrun.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://psychrun.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
