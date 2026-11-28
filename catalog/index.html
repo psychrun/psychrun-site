@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career catalog — Saikiran Chennuri</title>
+<meta name="description" content="Saikiran Chennuri's career, catalogued like data assets: roles, tools, wins, credentials, awards and policies, each with an owner, lineage and quality checks.">
+<link rel="canonical" href="https://psychrun.com/catalog/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#080D0E">
+<meta name="author" content="Saikiran Chennuri">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="psychrun.com">
+<meta property="og:url" content="https://psychrun.com/catalog/">
+<meta property="og:title" content="The career catalog — Saikiran Chennuri">
+<meta property="og:description" content="Eight years of data work, catalogued like data: every role, tool and win with an owner, lineage and a quality check.">
+<meta property="og:image" content="https://psychrun.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The career catalog — Saikiran Chennuri">
+<meta name="twitter:description" content="Eight years of data work, catalogued like data: every role, tool and win with an owner, lineage and a quality check.">
+<meta name="twitter:image" content="https://psychrun.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* The catalog shares the homepage's sky: night colours by default, lavender while it is day in Hyderabad
+     (the script at the bottom sets data-sky on <html>). */
+  :root{
+    --bg:#12302A; --bar:#080D0E; --panel:#183A32; --panel-2:#1E443B; --ink:#F4F1E6; --ink-2:#CBD8D1; --ink-3:#93AAA0; --line:rgba(143,167,156,.26);
+    --accent:#C2A264; --accent-2:#E2C482; --on-accent:#12302A; --ok:#9FD3B4; --warn:#E9B38A;
+    --display:"Cormorant Garamond",Georgia,serif; --sans:"Manrope",system-ui,sans-serif; --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+    --pad:32px;
+    --star:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+  }
+  html[data-sky="day"]{
+    --bg:#ECE7F6; --bar:#CFE0F7; --panel:#E4E0F4; --panel-2:#DAD5EE; --ink:#2B2640; --ink-2:#463F5E; --ink-3:#544D6E; --line:rgba(43,38,64,.2);
+    --accent:#8A6A2E; --accent-2:#6F5219; --on-accent:#FFFFFF; --ok:#2E6B4A; --warn:#8C4A1E;
+  }
+  @media(max-width:720px){:root{--pad:20px}}
+
+  *{box-sizing:border-box;margin:0}
+  html{scroll-padding-top:20px}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;transition:background-color 1.6s ease,color 1.6s ease}
+  html::before,html::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;transition:opacity 1.6s ease}
+  html::before{background:linear-gradient(180deg,#05080A 0%,rgba(5,8,10,.84) 30%,rgba(5,8,10,0) 100%)}
+  html::after{background:linear-gradient(180deg,#A9CDF5 0%,rgba(169,205,245,.72) 35%,rgba(169,205,245,0) 100%);opacity:0}
+  html[data-sky="day"]::before{opacity:0}
+  html[data-sky="day"]::after{opacity:1}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;transition:opacity 1.6s ease;background-size:560px 560px;
+    background-image:
+      radial-gradient(1.3px 1.3px at 42px 68px,#DCE6E0 50%,transparent 52%),
+      radial-gradient(1px 1px at 151px 212px,#DCE6E0 50%,transparent 52%),
+      radial-gradient(1.5px 1.5px at 248px 96px,#E2C482 50%,transparent 52%),
+      radial-gradient(1px 1px at 331px 318px,#DCE6E0 50%,transparent 52%),
+      radial-gradient(1.2px 1.2px at 420px 44px,#DCE6E0 50%,transparent 52%),
+      radial-gradient(1px 1px at 508px 236px,#DCE6E0 50%,transparent 52%),
+      radial-gradient(1.4px 1.4px at 96px 432px,#DCE6E0 50%,transparent 52%),
+      radial-gradient(1px 1px at 286px 498px,#E2C482 50%,transparent 52%),
+      radial-gradient(1.2px 1.2px at 462px 452px,#DCE6E0 50%,transparent 52%)}
+  html[data-sky="day"] body::before{opacity:0}
+  a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .15s,color .15s}
+  a:hover{border-bottom-color:var(--ink)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;border:0;border-radius:8px;background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:600}
+  .skip:focus{top:12px}
+  main:focus{outline:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+
+  /* Header, as on the homepage */
+  .topbar{position:sticky;top:0;z-index:50;background:var(--bar);background:color-mix(in srgb,var(--bar) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:background-color 1.6s ease}
+  header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:10px 0}
+  header .brand{font-family:var(--display);font-size:22px;font-weight:500;white-space:nowrap;border:0}
+  header nav{display:flex;flex-wrap:wrap;column-gap:26px}
+  header nav a{padding:10px 0;font-size:14px;font-weight:500;color:var(--ink-3);border:0}
+  header nav a:hover,header nav a[aria-current="page"]{color:var(--ink)}
+  header nav a[aria-current="page"]{box-shadow:inset 0 -1px 0 var(--accent)}
+  @media(max-width:600px){
+    .topbar{position:relative}
+    header{flex-direction:column;align-items:flex-start;gap:2px;padding:12px 0 6px}header .brand{font-size:19px}
+    header nav{column-gap:18px}header nav a{padding:8px 0;font-size:13.5px}
+  }
+
+  /* Opening */
+  .intro{padding:70px 0 34px;max-width:66ch}
+  .stamp{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:var(--accent-2)}
+  .stamp::before{content:"";width:15px;height:15px;background:var(--accent-2);clip-path:var(--star)}
+  .intro h1{margin-top:18px;font-family:var(--display);font-weight:400;font-size:clamp(44px,6vw,80px);line-height:1;letter-spacing:-.02em}
+  .intro h1 i{font-style:italic;color:var(--accent)}
+  .intro .lede{margin-top:24px;color:var(--ink-2);font-size:18px;max-width:56ch}
+  @media(max-width:860px){.intro{padding:40px 0 26px}}
+
+  /* Profile summary: counts and the catalog's own quality checks, worked out in the browser */
+  .profile{display:flex;flex-wrap:wrap;gap:10px 34px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .profile div{display:flex;flex-direction:column}
+  .profile b{font-family:var(--display);font-weight:500;font-size:34px;line-height:1.05;color:var(--accent-2)}
+  .profile span{font-size:13px;color:var(--ink-3)}
+  .profile .dq{margin-left:auto;max-width:34ch;justify-content:center}
+  .profile .dq p{font-size:13.5px;color:var(--ink-2)}
+  @media(max-width:760px){.profile{gap:10px 24px}.profile b{font-size:28px}.profile .dq{margin-left:0;max-width:none}}
+
+  /* Search and facets */
+  .tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:22px 0 18px}
+  .search{position:relative;flex:1 1 280px;max-width:420px}
+  .search input{width:100%;padding:11px 44px 11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-size:15.5px;transition:background-color 1.6s ease,border-color .15s}
+  .search input::placeholder{color:var(--ink-3)}
+  .search input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 1px var(--accent)}
+  .search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);padding:1px 7px;border:1px solid var(--line);border-radius:5px;font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+  .facets{display:flex;flex-wrap:wrap;gap:8px}
+  .facets button{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink-2);font:inherit;font-size:13.5px;cursor:pointer;transition:border-color .15s,color .15s,background-color .15s}
+  .facets button:hover{border-color:var(--accent);color:var(--ink)}
+  .facets button[aria-pressed="true"]{border-color:var(--accent-2);color:var(--ink);background:color-mix(in srgb,var(--accent) 18%,transparent)}
+  .facets .n{font-size:12px;color:var(--ink-3)}
+
+  /* Two panes: the results on the left, the open asset on the right */
+  .panes{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px;align-items:start;padding-bottom:40px}
+  @media(max-width:900px){.panes{grid-template-columns:minmax(0,1fr)}}
+  .list-pane{position:sticky;top:76px}
+  @media(max-width:900px){.list-pane{position:static}}
+  .count{font-size:13px;color:var(--ink-3);margin-bottom:10px}
+  .results{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 120px);overflow:auto;padding-right:4px;scrollbar-width:thin}
+  @media(max-width:900px){.results{max-height:none;overflow:visible}}
+  .row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--panel) 70%,transparent);transition:border-color .15s,background-color .15s}
+  .row:hover{border-color:var(--accent)}
+  .row[aria-current="true"]{border-color:var(--accent-2);background:var(--panel-2);box-shadow:0 0 0 1px var(--accent-2)}
+  .row .nm{display:block;font-weight:600;font-size:15px;line-height:1.3}
+  .row .sub{display:block;font-size:13px;color:var(--ink-3);line-height:1.35;margin-top:2px}
+  .empty{padding:20px;border:1px dashed var(--line);border-radius:10px;color:var(--ink-3);font-size:15px}
+  .empty button{border:0;border-bottom:1px solid var(--accent);background:none;color:var(--ink);font:inherit;cursor:pointer;padding:0}
+
+  /* Type marks: one small shape per kind of asset */
+  .mk{display:inline-block;width:16px;height:16px;flex:none;justify-self:center}
+  .mk.role{background:var(--accent-2);clip-path:var(--star);width:18px;height:18px}
+  .mk.role.next{background:none;clip-path:none;border:1.5px dashed var(--accent);border-radius:50%;width:14px;height:14px}
+  .mk.tool{border:1.5px solid var(--accent-2);border-radius:50%;width:13px;height:13px}
+  .mk.win{background:var(--accent);transform:rotate(45deg);width:11px;height:11px}
+  .mk.cred{border:1.5px solid var(--accent-2);width:12px;height:12px;border-radius:2px}
+  .mk.award{background:var(--accent);clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%);width:14px;height:14px}
+  .mk.policy{border:1.5px solid var(--accent);clip-path:none;width:14px;height:9px;border-radius:2px;border-top-width:4px}
+
+  /* Badges, as a catalog shows certification status */
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid var(--line);color:var(--ink-2)}
+  .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .badge.gold{color:var(--accent-2);border-color:color-mix(in srgb,var(--accent-2) 55%,transparent)}
+  .badge.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,transparent)}
+  .badge.dim{color:var(--ink-3)}
+  .badge.plan{color:var(--accent-2);border-style:dashed}
+
+  /* The open asset */
+  .asset{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px 30px 30px;transition:background-color 1.6s ease}
+  .asset .close{display:none}
+  /* On phones and narrow windows the open asset is a full-screen sheet over the list, like a catalog app */
+  @media(max-width:900px){
+    .asset{position:fixed;inset:0;z-index:60;overflow:auto;-webkit-overflow-scrolling:touch;border:0;border-radius:0;padding:0 20px 40px;display:none}
+    .asset.open{display:block}
+    .asset .close{display:inline-flex;align-items:center;gap:8px;position:sticky;top:0;z-index:2;margin:0 -20px 12px;width:calc(100% + 40px);padding:14px 20px;border:0;border-bottom:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;text-align:left}
+    .asset .close::before{content:"←";color:var(--accent-2)}
+    body.sheet{overflow:hidden}
+  }
+  .asset:focus{outline:none}
+  .crumb{font-size:13px;color:var(--ink-3)}
+  .crumb a{border:0;color:var(--ink-3)}
+  .crumb a:hover{color:var(--ink)}
+  .asset h2{display:flex;align-items:center;gap:14px;margin-top:10px;font-family:var(--display);font-weight:500;font-size:clamp(30px,3.4vw,42px);line-height:1.08;letter-spacing:-.01em}
+  .asset h2 .mk{transform-origin:center}
+  .asset h2 .mk.role{width:24px;height:24px}
+  .asset h2:focus{outline:none}
+  .qn{margin-top:8px;font-family:var(--mono);font-size:13px;color:var(--ink-3);word-break:break-all}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .desc{margin-top:16px;color:var(--ink-2);max-width:62ch}
+  .fig{margin-top:14px;font-family:var(--display);font-size:clamp(30px,3.6vw,44px);line-height:1;color:var(--accent-2)}
+  .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+  .meta div{min-width:0}
+  .meta dt{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .meta dd{font-size:15px;margin-top:2px}
+  .meta dd a{border-bottom-color:var(--accent)}
+  @media(max-width:520px){.meta{grid-template-columns:minmax(0,1fr)}}
+  .asset h3{margin-top:26px;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2)}
+  .asset h3 + .hint{margin-top:4px;font-size:13px;color:var(--ink-3)}
+  .points{margin-top:10px;padding-left:20px;color:var(--ink-2);font-size:15.5px}
+  .points li+li{margin-top:6px}
+  .points li::marker{color:var(--accent)}
+
+  /* Lineage graph: upstream, this asset, downstream, joined by drawn lines */
+  .lg{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr) minmax(0,1fr);gap:14px 34px;align-items:center;margin-top:14px;padding:16px 0}
+  .lg-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .lg-col.up{align-items:flex-end}
+  .lg-col.down{align-items:flex-start}
+  .lg-lab{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .lg-none{font-size:13px;color:var(--ink-3);font-style:italic}
+  .nd{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:5px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);font-size:13.5px;line-height:1.3;color:var(--ink-2);transition:border-color .2s,color .2s,box-shadow .2s,background-color 1.6s ease}
+  .nd .mk{transform:scale(.8)}
+  .nd .mk.win{transform:rotate(45deg) scale(.8)}
+  a.nd:hover,a.nd:focus-visible{border-color:var(--accent-2);color:var(--ink);box-shadow:0 0 12px rgba(226,196,130,.3)}
+  .nd.me{justify-self:center;padding:9px 16px;border-color:var(--accent-2);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--accent-2),0 0 16px rgba(226,196,130,.32)}
+  .nd.inf{border-style:dashed}
+  .lg svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+  .lg path{fill:none;stroke:var(--accent-2);stroke-width:1.3;stroke-linecap:round;opacity:.85;filter:drop-shadow(0 0 3px rgba(226,196,130,.5))}
+  .lg path.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .8s cubic-bezier(.3,.7,.2,1) forwards}
+  .lg path.inf{stroke-dasharray:.02 .02;animation:none;opacity:.6}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .lg-key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-3)}
+  .lg-key span::before{content:"";display:inline-block;width:22px;margin-right:7px;vertical-align:middle;border-top:1.5px solid var(--accent-2)}
+  .lg-key span.i::before{border-top-style:dashed}
+  @media(max-width:640px){
+    .lg{grid-template-columns:minmax(0,1fr);gap:10px;padding:10px 0}
+    .lg-col.up,.lg-col.down{align-items:flex-start}
+    .nd.me{justify-self:start}
+    .lg svg{display:none}
+    .lg-col.up::after,.lg-col.down::before{content:"↓";display:block;margin-left:18px;line-height:1;color:var(--accent)}
+  }
+
+  /* Quality checks for the open asset */
+  .checks{list-style:none;padding:0;margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px;font-size:14.5px}
+  .checks li{display:flex;gap:9px;align-items:baseline;color:var(--ink-2)}
+  .checks li::before{content:"✓";flex:none;font-weight:600;color:var(--ok)}
+  .checks li.no::before{content:"–";color:var(--warn)}
+  .checks li small{display:block;font-size:12.5px;color:var(--ink-3)}
+  @media(max-width:520px){.checks{grid-template-columns:minmax(0,1fr)}}
+  .more{margin-top:22px;font-size:15px}
+  .more a{border-bottom-color:var(--accent)}
+
+  .back{padding:10px 0 70px;font-size:15px;color:var(--ink-3)}
+  .back a{color:var(--ink);border-bottom-color:var(--accent)}
+  .back .why{margin-top:12px;font-size:13.5px;max-width:70ch}
+  noscript p{padding:20px;border:1px dashed var(--line);border-radius:10px;color:var(--ink-2)}
+  footer{max-width:1180px;margin:0 auto;padding:22px var(--pad) 30px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--ink-3);font-size:13.5px}
+
+  @media(prefers-reduced-motion:reduce){
+    html::before,html::after,body,body::before,.topbar,.asset,.nd{transition:none!important}
+    .lg path.draw{animation:none;stroke-dasharray:none}
+  }
+  @media print{
+    :root,html[data-sky="day"]{--bg:#fff;--panel:#fff;--panel-2:#fff;--ink:#000;--ink-2:#1a1a1a;--ink-3:#444;--line:#bbb;--accent:#000;--accent-2:#000}
+    html::before,html::after,body::before,.topbar,.tools,.lg svg{display:none!important}
+    body{background:#fff;font-size:12pt}
+    .results{max-height:none;overflow:visible}.asset{position:static}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/">Saikiran Chennuri</a>
+      <nav aria-label="Site"><a href="/">Home</a><a href="/#notes">Field notes</a><a href="/catalog/" aria-current="page">Catalog</a><a href="/now/">Now</a><a href="/#contact">Contact</a></nav>
+    </header>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <div class="intro">
+      <p class="stamp"><span>Last profiled <time datetime="2026-11-28">28 November 2026</time></span></p>
+      <h1>The career <i>catalog.</i></h1>
+      <p class="lede">I spend my days making data findable, traceable and owned. So here is my own career, catalogued the same way: every role, tool, win and credential is an asset, with an owner, a source, lineage and a quality check.</p>
+    </div>
+
+    <div class="profile" id="profile" aria-label="Catalog profile"></div>
+
+    <div class="tools">
+      <div class="search">
+        <label class="sr-only" for="q">Search the catalog</label>
+        <input id="q" type="search" placeholder="Search, e.g. lineage or TCS" autocomplete="off" spellcheck="false">
+        <kbd aria-hidden="true">/</kbd>
+      </div>
+      <div class="facets" id="facets" role="group" aria-label="Filter by type"></div>
+    </div>
+
+    <noscript><p>The catalog needs JavaScript to browse. Everything in it is also on the <a href="/">homepage</a>, under Experience, Approach and Credentials.</p></noscript>
+
+    <div class="panes">
+      <div class="list-pane">
+        <p class="count" id="count" aria-live="polite"></p>
+        <ul class="results" id="results" aria-label="Catalog assets"></ul>
+      </div>
+      <article class="asset" id="asset" aria-live="polite" aria-atomic="false"></article>
+    </div>
+
+    <div class="back">
+      <p><a href="/">Back to the homepage</a> · <a href="/now/">What I’m doing now</a> · <a href="mailto:hello@psychrun.com">hello@psychrun.com</a></p>
+      <p class="why">Every entry is drawn from the homepage. Solid lineage lines are stated there; dashed lines are inferred from dates, the way a catalog infers lineage it can’t scan.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>Saikiran Chennuri, Hyderabad</span>
+  <span>psychrun.com · Updated Nov 2026</span>
+</footer>
+
+<script>
+/* Day or night in Hyderabad sets the page's colours, matching the homepage. ?sky=day or ?sky=night forces one. */
+(function () {
+  var LAT = 17.385, LON = 78.4867, IST = 330, rad = Math.PI / 180;
+  var force = (new URLSearchParams(location.search).get('sky') || '').toLowerCase();
+  function sunTimes(d) {
+    var n = Math.floor((d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 864e5) + 1, g = 2 * Math.PI / 365 * (n - 1);
+    var eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+    var dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+    var ha = Math.acos(Math.cos(90.833 * rad) / (Math.cos(LAT * rad) * Math.cos(dec)) - Math.tan(LAT * rad) * Math.tan(dec)) / rad;
+    return { rise: 720 - 4 * (LON + ha) - eq + IST, set: 720 - 4 * (LON - ha) - eq + IST };
+  }
+  function update() {
+    var ist = new Date(Date.now() + IST * 6e4), t = sunTimes(ist), m = ist.getUTCHours() * 60 + ist.getUTCMinutes();
+    var day = force ? force === 'day' : (m > t.rise + 15 && m < t.set - 15);
+    document.documentElement.setAttribute('data-sky', day ? 'day' : 'night');
+    var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', day ? '#CFE0F7' : '#080D0E');
+  }
+  update();
+  if (!force) setInterval(update, 60000);
+})();
+</script>
+
+<script>
+/* The catalog. Every fact below is taken from the homepage (the "src" link on each asset says where).
+   Lineage: [from, to, inferred?]. Stated links come from the homepage's own "what each role led to" lines and
+   role descriptions; inferred ones (dashed) are joined by date only. */
+var OWNER = 'Saikiran Chennuri';
+var TYPES = {
+  role:   { label: 'Roles',       one: 'Role',       path: 'roles' },
+  tool:   { label: 'Tools',       one: 'Tool',       path: 'tools' },
+  win:    { label: 'Wins',        one: 'Win',        path: 'wins' },
+  cred:   { label: 'Credentials', one: 'Credential', path: 'credentials' },
+  award:  { label: 'Awards',      one: 'Award',      path: 'awards' },
+  policy: { label: 'Policies',    one: 'Policy',     path: 'policies' }
+};
+var ASSETS = [
+  /* Roles */
+  { id: 'system-analyst', type: 'role', name: 'System Analyst', sys: 'Cognizant · UK banking institution', when: 'July 2018 – June 2021', status: ['Historical', 'dim'],
+    desc: 'Programmer Analyst Trainee, then System Analyst. The first project, and still the foundation: application and production support for banking systems on Unix and Oracle.',
+    points: ['Batch jobs, server maintenance, uptime monitoring, incident troubleshooting, and user provisioning across Ab Initio and PowerCenter.', 'Became the team’s cross-functional resource across all three project domains, deployed by management on high-priority issues.'],
+    tags: ['banking', 'production support', 'cognizant'], src: '/#experience' },
+  { id: 'operations-lead', type: 'role', name: 'Operations Lead', sys: 'Cognizant · vehicle manufacturer', when: 'June 2021 – September 2022', status: ['Historical', 'dim'],
+    desc: 'Senior System Analyst and Operations Lead for a Teradata data warehouse fed by Informatica PowerCenter, leading a 12–15 member team across system health, batch execution, database administration and deployments.',
+    points: ['Represented the team in daily Scrum and executed critical batch releases personally.', 'Led three migrations: two PowerCenter upgrades (9.x to 10.x) and an on-premise move to Teradata Cloud and Informatica Cloud.'],
+    tags: ['teradata', 'operations', 'team lead', 'cognizant', 'warehouse'], src: '/#experience' },
+  { id: 'lead-edc-developer', type: 'role', name: 'Lead EDC Developer', sys: 'Tata Consultancy Services · pan-European insurance group', when: 'October 2022 – May 2026', status: ['Historical', 'dim'],
+    desc: 'Led Informatica Enterprise Data Catalog delivery across ten countries for a GDPR governance programme: catalog administration, resource and connection design, remote-agent scanning, profiling and data-domain discovery, with curated metadata flowing into Collibra.',
+    points: ['Stayed on as the team wound down from six to one, running the catalog end to end until project sunset.', 'Afterwards, L2 support and migration liaison for a manufacturing client’s OBIEE reporting estate, through to leaving TCS in May 2026.'],
+    tags: ['gdpr', 'insurance', 'catalog', 'metadata', 'tcs'], src: '/#experience' },
+  { id: 'data-owner', type: 'role', name: 'Data Owner', sys: 'Mphasis · embedded at a global bank', when: 'August 2026 – present', status: ['Current', 'gold'],
+    desc: 'Data Owner for a consumer banking line of business, accountable for the accuracy, consistency and completeness of an assigned set of data domains. The role sits between business stakeholders, data engineering, architecture and governance.',
+    points: ['Analysing data in SQL to surface quality issues, tracing them to root cause, and leading remediation through to corrective action.', 'Defining and enforcing governance standards for owned domains, aligned with the enterprise framework.', 'Ensuring data readiness, validation and governance across the cloud migration lifecycle.', 'Contributing to lineage, metadata management and master data management initiatives.'],
+    tags: ['banking', 'data quality', 'governance', 'ownership', 'mphasis', 'ai', 'cloud'], src: '/#experience' },
+  { id: 'agentic-ai-data', type: 'role', name: 'Agentic AI data', sys: 'Where this is heading', when: null, status: ['Planned', 'plan'], next: true,
+    desc: 'Not a new job: the direction of the current one. Getting data domains ready for agentic AI use, so agents (and the people checking them) can find it, trace it and trust it.',
+    points: ['Learning how AI agents work, through a Coursera course on AI agents.'],
+    tags: ['ai', 'agents', 'future'], src: '/now/', srcLabel: 'Now page' },
+
+  /* Tools */
+  { id: 'unix-oracle', type: 'tool', name: 'Unix and Oracle', sys: 'Cognizant', when: '2018 – 2021', desc: 'The platform under the banking systems of the first project: batch jobs, server maintenance and incident troubleshooting.', tags: ['database', 'platform'], src: '/#experience' },
+  { id: 'ab-initio', type: 'tool', name: 'Ab Initio', sys: 'Cognizant', when: '2018 – 2021', desc: 'ETL platform supported in production, including user provisioning, on the UK banking project.', tags: ['etl'], src: '/#experience' },
+  { id: 'powercenter', type: 'tool', name: 'Informatica PowerCenter', sys: 'Cognizant', when: '2018 – 2022', desc: 'Supported in production on the banking project, then the ETL feeding the Teradata warehouse. Upgraded twice, from 9.x to 10.x.', tags: ['etl', 'informatica'], src: '/#experience' },
+  { id: 'teradata', type: 'tool', name: 'Teradata', sys: 'Cognizant', when: '2021 – 2022', desc: 'The vehicle manufacturer’s data warehouse, run by the operations team and later moved on-premise to Teradata Cloud.', tags: ['warehouse', 'database', 'cloud'], src: '/#experience' },
+  { id: 'servicenow', type: 'tool', name: 'ServiceNow', sys: 'Cognizant', when: '2021 – 2022', desc: 'Alert automation introduced on the warehouse, so batch misses were caught early and escalations fell.', tags: ['itsm', 'automation'], src: '/#experience' },
+  { id: 'sql', type: 'tool', name: 'SQL', sys: 'Cognizant, Mphasis', when: '2021 – present', desc: 'Query tuning on the warehouse then; root-cause analysis of data quality issues now.', tags: ['analysis', 'data quality'], src: '/#experience' },
+  { id: 'informatica-edc', type: 'tool', name: 'Informatica EDC', sys: 'Tata Consultancy Services', when: '2022 – 2026', desc: 'Enterprise Data Catalog, run end to end: administration, resource and connection design, remote-agent scanning across regions, profiling and data-domain discovery.', tags: ['catalog', 'metadata', 'informatica', 'gdpr'], src: '/#experience' },
+  { id: 'collibra', type: 'tool', name: 'Collibra', sys: 'Tata Consultancy Services', when: '2022 – 2026', desc: 'Enterprise stewardship platform. Ran the EDC-to-Collibra REST integration as power user, from metadata pushes to debugging the early issues.', tags: ['governance', 'catalog', 'api'], src: '/#experience' },
+  { id: 'azure', type: 'tool', name: 'Azure', sys: 'Tata Consultancy Services', when: '2022 – 2026', desc: 'Azure SQL Data Warehouse, onboarded as a cloud resource in EDC to meet EU residency requirements. ADLS and Synapse are among the platforms worked with.', tags: ['cloud', 'microsoft', 'residency'], src: '/#experience' },
+  { id: 'obiee', type: 'tool', name: 'OBIEE', sys: 'Tata Consultancy Services', when: '2026', desc: 'A manufacturing client’s reporting estate, supported at L2 and as migration liaison after the GDPR programme wound down.', tags: ['reporting', 'oracle'], src: '/#experience' },
+  { id: 'internal-tools', type: 'tool', name: 'The bank’s internal tools', sys: 'Mphasis', when: '2026 – present', desc: 'The bank’s own tooling, used daily alongside its catalogs, inventories and data quality tools.', tags: ['banking'], src: '/#experience' },
+  { id: 'catalogs-inventories', type: 'tool', name: 'Data catalogs and inventories', sys: 'Mphasis', when: '2026 – present', desc: 'The bank’s own data catalogs and data inventories, worked in every day to find, document and own data.', tags: ['catalog', 'metadata', 'banking'], src: '/#capabilities' },
+  { id: 'dq-tools', type: 'tool', name: 'Data quality tools', sys: 'Mphasis', when: '2026 – present', desc: 'Used to monitor data quality metrics and report on ownership, quality and governance through dashboards and documentation.', tags: ['data quality', 'dashboards'], src: '/#experience' },
+  { id: 'lineage-metadata', type: 'tool', name: 'Lineage and metadata', sys: 'Tata Consultancy Services, Mphasis', when: '2022 – present', desc: 'Column-level lineage through ETL layers, and defensible manual lineage for legacy platforms that no scanner reads.', tags: ['lineage', 'metadata', 'mdm'], src: '/#capabilities' },
+
+  /* Wins */
+  { id: 'escalation', type: 'win', name: 'A major escalation, settled in one thread', sys: 'Cognizant · UK banking institution', when: '2018 – 2021', desc: 'Brought every stakeholder into one thread and cleared a mismatch between what users expected and what they had requested.', tags: ['stakeholders'], src: '/#experience' },
+  { id: 'batch-sla', type: 'win', name: 'Batch SLA 70% → 98%', fig: '70% → 98%', sys: 'Cognizant · vehicle manufacturer', when: 'Within three months, 2021 – 2022', desc: 'The nightly batch met its SLA only seven nights in ten. Parameter optimisation, query tuning, process fixes and ServiceNow alert automation took it to 98%, with fewer escalations.', tags: ['sla', 'performance', 'teradata'], src: '/#experience', note: 'Getting a Teradata batch back on time' },
+  { id: 'cloud-move', type: 'win', name: 'Cloud move in 3 days, not 5', fig: '3 days', sys: 'Cognizant · vehicle manufacturer', when: '2021 – 2022', desc: 'An on-premise move to Teradata Cloud and Informatica Cloud, completed in three days against a five-day plan.', tags: ['migration', 'cloud'], src: '/#experience' },
+  { id: 'scan-time', type: 'win', name: 'Scans 6–8 h → 1–2 h', fig: '6–8 h → 1–2 h', sys: 'Tata Consultancy Services', when: '2022 – 2026', desc: 'EDC scans on the heaviest databases ran six to eight hours. Reworking the scanning strategy across remote agents in ten countries brought them down to one to two.', tags: ['performance', 'catalog', 'scanning'], src: '/#experience', note: 'Cutting catalog scans from a night to an hour or two' },
+  { id: 'catalog-scale', type: 'win', name: '12M assets, 10 countries', fig: '12M', sys: 'Tata Consultancy Services', when: '2022 – 2026', desc: 'The catalog’s reach: 12 million metadata assets, 700 application connections, ten countries and nine database technologies.', tags: ['scale', 'catalog', 'metadata'], src: '/#experience' },
+  { id: 'gdpr-classification', type: 'win', name: 'Sensitive columns classified automatically', sys: 'Tata Consultancy Services', when: '2022 – 2026', desc: 'Custom mapplets with regex-based data-domain rules that classified sensitive columns automatically for GDPR reporting.', tags: ['gdpr', 'privacy', 'classification'], src: '/#experience' },
+  { id: 'eu-residency', type: 'win', name: 'EU residency, delivered on priority', sys: 'Tata Consultancy Services', when: '2022 – 2026', desc: 'Onboarded Azure SQL Data Warehouse as a cloud resource in EDC to meet EU residency requirements: an out-of-scope request, delivered on priority.', tags: ['residency', 'cloud', 'gdpr'], src: '/#experience' },
+  { id: 'six-to-one', type: 'win', name: 'Six to one, run to sunset', sys: 'Tata Consultancy Services', when: 'To May 2026', desc: 'Stayed on as the team wound down from six to one, running the catalog end to end until project sunset: development, deployment, support, and every stakeholder conversation.', tags: ['ownership', 'continuity'], src: '/#experience' },
+  { id: 'domains-for-ai', type: 'win', name: 'Domains reshaped for AI agents', sys: 'Mphasis · global bank', when: '2026 – present', desc: 'Reshaping data in owned domains to meet business and agentic AI needs: which sources are fit to feed them, and what each field really means.', tags: ['ai', 'agents', 'domains'], src: '/#experience' },
+  { id: 'cloud-ready', type: 'win', name: 'Data ready for the cloud and for agents', sys: 'Mphasis · global bank', when: '2026 – present', desc: 'Keeping owned data validated and governed through the cloud migration lifecycle, so it arrives ready for business reporting and for agents.', tags: ['cloud', 'migration', 'ai', 'governance'], src: '/#experience' },
+
+  /* Credentials */
+  { id: 'edc-config', type: 'cred', name: 'Enterprise Data Catalog: Configuration and Maintenance', sys: 'Informatica', when: '2022', status: ['Certified', 'ok'], desc: 'Informatica certification in configuring and maintaining Enterprise Data Catalog.', tags: ['certification', 'informatica', 'catalog'], src: '/#credentials' },
+  { id: 'edc-lineage', type: 'cred', name: 'Enterprise Data Catalog: Data Discovery and Lineage Analysis', sys: 'Informatica', when: '2022', status: ['Certified', 'ok'], desc: 'Informatica certification in data discovery and lineage analysis with Enterprise Data Catalog.', tags: ['certification', 'informatica', 'lineage'], src: '/#credentials' },
+  { id: 'itil', type: 'cred', name: 'ITIL Foundation', sys: 'ITIL', when: '2023', status: ['Certified', 'ok'], desc: 'Foundation certification in IT service management.', tags: ['certification', 'itsm'], src: '/#credentials' },
+  { id: 'prompt-engineering', type: 'cred', name: 'The Complete Prompt Engineering for AI Bootcamp', sys: 'Udemy', when: '2024', status: ['Completed', 'ok'], desc: 'A course in prompting and working with AI models.', tags: ['course', 'ai'], src: '/#credentials' },
+  { id: 'data-analysis', type: 'cred', name: 'Career Essentials in Data Analysis', sys: 'Microsoft and LinkedIn', when: '2025', status: ['Completed', 'ok'], desc: 'A professional certificate in data analysis.', tags: ['course', 'analysis'], src: '/#credentials' },
+  { id: 'btech', type: 'cred', name: 'B.Tech in Electrical and Electronics Engineering', sys: 'BV Raju Institute of Technology', when: '2012 – 2016', status: ['Completed', 'ok'], desc: 'The degree before the data. Plus forty-odd shorter courses across data, cloud and business analysis, listed on LinkedIn.', tags: ['education', 'degree'], src: '/#credentials' },
+
+  /* Awards: eleven in all, ten from TCS (2022 to 2025) and one from Cognizant */
+  { id: 'service-commitment', type: 'award', name: 'Service and Commitment Award', sys: 'Tata Consultancy Services', when: '2025', status: ['Endorsed', 'gold'], desc: 'One of ten TCS awards between 2022 and 2025.', tags: ['award', 'tcs'], src: '/#credentials' },
+  { id: 'special-initiative', type: 'award', name: 'Special Initiative Award ×2', sys: 'Tata Consultancy Services', when: '2023 and 2025', status: ['Endorsed', 'gold'], desc: 'Awarded twice, in 2023 and 2025.', tags: ['award', 'tcs'], src: '/#credentials' },
+  { id: 'certificate-recognition', type: 'award', name: 'Certificate of Recognition ×2', sys: 'Tata Consultancy Services', when: '2023 and 2025', status: ['Endorsed', 'gold'], desc: 'Awarded twice, in 2023 and 2025.', tags: ['award', 'tcs'], src: '/#credentials' },
+  { id: 'tcs-further', type: 'award', name: 'Five further TCS awards', sys: 'Tata Consultancy Services', when: '2022 – 2025', status: ['Endorsed', 'gold'], desc: 'The rest of the ten from TCS. They aren’t itemised on the site, so the catalog records them as one summarised entry rather than guess at their names.', tags: ['award', 'tcs'], src: '/#credentials' },
+  { id: 'silver-award', type: 'award', name: 'Silver Award', sys: 'Cognizant', when: '2022', status: ['Endorsed', 'gold'], desc: 'The one award from Cognizant, during the Teradata warehouse years.', tags: ['award', 'cognizant'], src: '/#credentials' },
+
+  /* Policies: the three habits from Approach, which govern the work */
+  { id: 'full-picture', type: 'policy', name: 'Analyse, assess, then build the full picture', sys: 'Approach', when: 'In force', status: ['In force', 'gold'], desc: 'Before changing a number, find out where it comes from, who relies on it, and which source should answer the question, by grain, refresh and certification status. Then build the whole picture, not a patch.', tags: ['habit', 'method'], src: '/#approach' },
+  { id: 'lineage-first', type: 'policy', name: 'Lineage before dashboards', sys: 'Approach', when: 'In force', status: ['In force', 'gold'], desc: 'A report nobody can trace is an opinion with a chart. Start from where the data enters and work forward, so every number downstream, and every AI answer built on it, has a path back.', tags: ['habit', 'lineage'], src: '/#approach' },
+  { id: 'owners-not-custodians', type: 'policy', name: 'Owners, not custodians', sys: 'Approach', when: 'In force', status: ['In force', 'gold'], desc: 'Governance fails quietly when everyone is responsible and no one is accountable. A named owner on every critical element, with the authority to say no.', tags: ['habit', 'ownership', 'governance'], src: '/#approach' }
+];
+
+var EDGES = [
+  /* The career line */
+  ['system-analyst', 'operations-lead'], ['operations-lead', 'lead-edc-developer'], ['lead-edc-developer', 'data-owner'], ['data-owner', 'agentic-ai-data'],
+  /* Roles to the tools they used (as in "what each role led to" on the homepage) */
+  ['system-analyst', 'unix-oracle'], ['system-analyst', 'ab-initio'], ['system-analyst', 'powercenter'],
+  ['operations-lead', 'powercenter'], ['operations-lead', 'teradata'], ['operations-lead', 'servicenow'], ['operations-lead', 'sql'],
+  ['lead-edc-developer', 'informatica-edc'], ['lead-edc-developer', 'collibra'], ['lead-edc-developer', 'azure'], ['lead-edc-developer', 'obiee'], ['lead-edc-developer', 'lineage-metadata'],
+  ['data-owner', 'sql'], ['data-owner', 'internal-tools'], ['data-owner', 'catalogs-inventories'], ['data-owner', 'dq-tools'], ['data-owner', 'lineage-metadata'],
+  /* Tools and roles to the wins they made */
+  ['system-analyst', 'escalation'],
+  ['operations-lead', 'batch-sla'], ['teradata', 'batch-sla'], ['servicenow', 'batch-sla'], ['sql', 'batch-sla'],
+  ['operations-lead', 'cloud-move'], ['teradata', 'cloud-move'], ['powercenter', 'cloud-move'],
+  ['lead-edc-developer', 'scan-time'], ['informatica-edc', 'scan-time'],
+  ['lead-edc-developer', 'catalog-scale'], ['informatica-edc', 'catalog-scale'],
+  ['lead-edc-developer', 'gdpr-classification'], ['informatica-edc', 'gdpr-classification'],
+  ['lead-edc-developer', 'eu-residency'], ['azure', 'eu-residency'], ['informatica-edc', 'eu-residency'],
+  ['informatica-edc', 'collibra'],
+  ['lead-edc-developer', 'six-to-one'],
+  ['data-owner', 'domains-for-ai'], ['catalogs-inventories', 'domains-for-ai'],
+  ['data-owner', 'cloud-ready'], ['dq-tools', 'cloud-ready'],
+  ['domains-for-ai', 'agentic-ai-data'], ['cloud-ready', 'agentic-ai-data'],
+  /* Credentials: the EDC certificates feed EDC itself; the rest are joined by date (inferred) */
+  ['edc-config', 'informatica-edc'], ['edc-lineage', 'informatica-edc'], ['edc-lineage', 'lineage-metadata'],
+  ['itil', 'lead-edc-developer', 1], ['prompt-engineering', 'agentic-ai-data', 1], ['data-analysis', 'data-owner', 1], ['btech', 'system-analyst', 1],
+  /* Awards: from the role that earned them, by employer and date (inferred) */
+  ['lead-edc-developer', 'service-commitment', 1], ['lead-edc-developer', 'special-initiative', 1], ['lead-edc-developer', 'certificate-recognition', 1], ['lead-edc-developer', 'tcs-further', 1],
+  ['operations-lead', 'silver-award', 1],
+  /* Policies govern the current role; lineage-first also ran through the catalog years */
+  ['full-picture', 'data-owner'], ['lineage-first', 'data-owner'], ['owners-not-custodians', 'data-owner'], ['lineage-first', 'lead-edc-developer', 1]
+];
+
+(function () {
+  var byId = {}; ASSETS.forEach(function (a) { byId[a.id] = a; a.up = []; a.down = []; });
+  EDGES.forEach(function (e) {
+    var f = byId[e[0]], t = byId[e[1]]; if (!f || !t) return;
+    f.down.push({ a: t, inf: !!e[2] }); t.up.push({ a: f, inf: !!e[2] });
+  });
+  /* Tools: in use if the current role uses them */
+  ASSETS.forEach(function (a) {
+    if (a.type === 'tool') a.status = a.up.some(function (u) { return u.a.id === 'data-owner'; }) ? ['In use', 'gold'] : ['Previous role', 'dim'];
+    if (a.type === 'win') a.status = a.fig ? ['Measured', 'ok'] : ['Described', 'dim'];
+    a.qn = 'career.' + TYPES[a.type].path + '.' + a.id.replace(/-/g, '_');
+  });
+
+  /* Quality checks, run on the catalog itself as the page loads */
+  var CHECKS = [
+    { k: 'Owner named', f: function () { return !!OWNER; } },
+    { k: 'Described', f: function (a) { return !!a.desc && a.desc.length > 20; } },
+    { k: 'Source cited', f: function (a) { return !!a.src; } },
+    { k: 'Dated', f: function (a) { return !!a.when; }, why: function (a) { return a.next ? 'It hasn’t happened yet.' : ''; } },
+    { k: 'Has lineage', f: function (a) { return a.up.length + a.down.length > 0; } },
+    { k: 'Status set', f: function (a) { return !!a.status; } }
+  ];
+  var passed = 0, total = 0, fails = [];
+  ASSETS.forEach(function (a) {
+    a.checks = CHECKS.map(function (c) { var ok = c.f(a); total++; if (ok) passed++; else fails.push([a, c]); return { k: c.k, ok: ok, why: !ok && c.why ? c.why(a) : '' }; });
+  });
+
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mark(a) { var m = el('span', 'mk ' + a.type + (a.next ? ' next' : '')); m.setAttribute('aria-hidden', 'true'); return m; }
+  function badge(s) { return el('span', 'badge ' + s[1], s[0]); }
+
+  /* Profile strip */
+  var prof = $('profile'), lineCount = EDGES.length;
+  [[ASSETS.length, 'assets'], [Object.keys(TYPES).length, 'asset types'], [lineCount, 'lineage links'], [passed + ' / ' + total, 'quality checks pass']].forEach(function (p) {
+    var d = el('div'); d.appendChild(el('b', '', p[0])); d.appendChild(el('span', '', p[1])); prof.appendChild(d);
+  });
+  var dq = el('div', 'dq'), dqp = el('p');
+  dqp.textContent = fails.length ? fails.map(function (f) { return f[0].name + ': not ' + f[1].k.toLowerCase() + '. ' + (f[1].why ? f[1].why(f[0]) : ''); }).join(' ') : 'Every asset passes every check.';
+  dq.appendChild(dqp); prof.appendChild(dq);
+
+  /* Facets */
+  var facet = 'all', query = '', current = null;
+  var facets = $('facets');
+  [['all', 'All', ASSETS.length]].concat(Object.keys(TYPES).map(function (t) { return [t, TYPES[t].label, ASSETS.filter(function (a) { return a.type === t; }).length]; })).forEach(function (f) {
+    var b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', f[0] === 'all' ? 'true' : 'false'); b.dataset.t = f[0];
+    if (f[0] !== 'all') b.appendChild(mark({ type: f[0] }));
+    b.appendChild(document.createTextNode(f[1])); b.appendChild(el('span', 'n', String(f[2])));
+    b.addEventListener('click', function () { facet = f[0]; [].forEach.call(facets.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); list(); });
+    facets.appendChild(b);
+  });
+
+  function hay(a) { return [a.name, a.sys, a.when, a.desc, TYPES[a.type].one, (a.tags || []).join(' '), (a.points || []).join(' '), a.status[0]].join(' ').toLowerCase(); }
+  function list() {
+    var ul = $('results'); ul.innerHTML = '';
+    var words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    var shown = ASSETS.filter(function (a) {
+      if (facet !== 'all' && a.type !== facet) return false;
+      var h = hay(a); return words.every(function (w) { return h.indexOf(w) > -1; });
+    });
+    shown.forEach(function (a) {
+      var li = el('li'), r = el('a', 'row'); r.href = '#' + a.id; r.dataset.id = a.id;
+      if (current === a) r.setAttribute('aria-current', 'true');
+      r.appendChild(mark(a));
+      var t = el('span'); t.appendChild(el('span', 'nm', a.name)); t.appendChild(el('span', 'sub', TYPES[a.type].one + ' · ' + a.sys + (a.when && a.type !== 'policy' ? ' · ' + a.when : '')));
+      r.appendChild(t); r.appendChild(badge(a.status));
+      li.appendChild(r); ul.appendChild(li);
+    });
+    $('count').textContent = shown.length === ASSETS.length ? 'Showing all ' + shown.length + ' assets' : 'Showing ' + shown.length + ' of ' + ASSETS.length + ' assets' + (query ? ' for “' + query + '”' : '');
+    if (!shown.length) {
+      var li = el('li', 'empty'); li.appendChild(document.createTextNode('Nothing catalogued under that. ')); var b = el('button', '', 'Clear the search'); b.type = 'button';
+      b.addEventListener('click', function () { $('q').value = ''; query = ''; facet = 'all'; [].forEach.call(facets.children, function (x) { x.setAttribute('aria-pressed', x.dataset.t === 'all' ? 'true' : 'false'); }); list(); $('q').focus(); });
+      li.appendChild(b); ul.appendChild(li);
+    }
+  }
+
+  /* The open asset */
+  function node(a, inf, me) {
+    var n = el(me ? 'span' : 'a', 'nd' + (me ? ' me' : '') + (inf ? ' inf' : ''));
+    if (!me) { n.href = '#' + a.id; n.setAttribute('aria-label', a.name + ' (' + TYPES[a.type].one.toLowerCase() + (inf ? ', inferred' : '') + ')'); }
+    n.appendChild(mark(a)); n.appendChild(el('span', '', a.name)); n._a = a; n._inf = inf; return n;
+  }
+  function order(xs) { var rank = { role: 0, policy: 1, cred: 2, tool: 3, win: 4, award: 5 }; return xs.slice().sort(function (x, y) { return rank[x.a.type] - rank[y.a.type]; }); }
+  function show(a, user) {
+    current = a;
+    var box = $('asset'); box.innerHTML = '';
+    var x = el('button', 'close', 'Back to the catalog'); x.type = 'button'; x.addEventListener('click', closeSheet); box.appendChild(x);
+    var crumb = el('p', 'crumb'), c1 = el('a', '', 'Catalog'); c1.href = '#'; c1.addEventListener('click', function (e) { e.preventDefault(); facet = 'all'; query = ''; $('q').value = ''; [].forEach.call(facets.children, function (x) { x.setAttribute('aria-pressed', x.dataset.t === 'all' ? 'true' : 'false'); }); list(); });
+    var c2 = el('a', '', TYPES[a.type].label); c2.href = '#'; c2.addEventListener('click', function (e) { e.preventDefault(); facets.querySelector('[data-t="' + a.type + '"]').click(); });
+    crumb.appendChild(c1); crumb.appendChild(document.createTextNode(' / ')); crumb.appendChild(c2);
+    box.appendChild(crumb);
+    var h = el('h2'); h.tabIndex = -1; h.id = 'asset-t'; h.appendChild(mark(a)); h.appendChild(el('span', '', a.name)); box.appendChild(h);
+    box.appendChild(el('p', 'qn', a.qn));
+    var bs = el('div', 'badges'); bs.appendChild(badge(a.status)); bs.appendChild(el('span', 'badge dim', TYPES[a.type].one));
+    var okc = a.checks.filter(function (c) { return c.ok; }).length; bs.appendChild(el('span', 'badge ' + (okc === a.checks.length ? 'ok' : 'gold'), 'Quality ' + okc + '/' + a.checks.length)); box.appendChild(bs);
+    if (a.fig) box.appendChild(el('p', 'fig', a.fig));
+    box.appendChild(el('p', 'desc', a.desc));
+    if (a.points) { var ul = el('ul', 'points'); a.points.forEach(function (p) { ul.appendChild(el('li', '', p)); }); box.appendChild(ul); }
+
+    var dl = el('dl', 'meta');
+    [['Owner', OWNER], [a.type === 'cred' || a.type === 'award' ? 'Issued by' : (a.type === 'policy' ? 'Defined in' : 'Source system'), a.sys], ['Active', a.when || 'Not yet'], ['Source', null]].forEach(function (m) {
+      var d = el('div'); d.appendChild(el('dt', '', m[0]));
+      var dd = el('dd');
+      if (m[1] != null) dd.textContent = m[1];
+      else { var s = el('a', '', a.srcLabel || ('Homepage, ' + ({ '/#experience': 'Experience', '/#credentials': 'Credentials', '/#approach': 'Approach', '/#capabilities': 'Capabilities' })[a.src])); s.href = a.src; dd.appendChild(s); }
+      d.appendChild(dd); dl.appendChild(d);
+    });
+    box.appendChild(dl);
+
+    box.appendChild(el('h3', '', 'Lineage'));
+    box.appendChild(el('p', 'hint', 'Where it came from and what it led to. Select any node to open it.'));
+    var g = el('div', 'lg'), up = el('div', 'lg-col up'), down = el('div', 'lg-col down'), me = node(a, false, true);
+    up.appendChild(el('span', 'lg-lab', 'Upstream'));
+    down.appendChild(el('span', 'lg-lab', 'Downstream'));
+    var ups = order(a.up), downs = order(a.down);
+    if (!ups.length) up.appendChild(el('span', 'lg-none', a.type === 'role' && !a.up.length ? 'Where it all started' : 'Nothing upstream'));
+    if (!downs.length) down.appendChild(el('span', 'lg-none', 'Nothing downstream yet'));
+    ups.forEach(function (u) { up.appendChild(node(u.a, u.inf)); });
+    downs.forEach(function (d) { down.appendChild(node(d.a, d.inf)); });
+    g.appendChild(up); g.appendChild(me); g.appendChild(down); box.appendChild(g);
+    if (a.up.concat(a.down).some(function (x) { return x.inf; })) {
+      var key = el('p', 'lg-key'); key.appendChild(el('span', '', 'Stated on the homepage')); key.appendChild(el('span', 'i', 'Inferred from dates')); box.appendChild(key);
+    }
+    draw(g);
+
+    box.appendChild(el('h3', '', 'Quality checks'));
+    var cl = el('ul', 'checks');
+    a.checks.forEach(function (c) { var li = el('li', c.ok ? '' : 'no'); var s = el('span', '', c.k); if (c.why) s.appendChild(el('small', '', c.why)); li.appendChild(s); li.setAttribute('aria-label', c.k + (c.ok ? ': passes' : ': does not pass. ' + c.why)); cl.appendChild(li); });
+    box.appendChild(cl);
+
+    if (a.note) { var p = el('p', 'more'), l = el('a', '', 'Read the field note: ' + a.note); l.href = '/#notes'; p.appendChild(l); box.appendChild(p); }
+
+    var ul2 = $('results');
+    [].forEach.call(document.querySelectorAll('.row'), function (r) {
+      if (r.dataset.id !== a.id) { r.removeAttribute('aria-current'); return; }
+      r.setAttribute('aria-current', 'true');
+      var top = r.offsetTop - ul2.offsetTop;   /* keep the open asset visible in the scrolling list, without moving the page */
+      if (ul2.scrollHeight > ul2.clientHeight && (top < ul2.scrollTop || top + r.offsetHeight > ul2.scrollTop + ul2.clientHeight)) ul2.scrollTop = top - 8;
+    });
+    document.title = a.name + ' — Career catalog — Saikiran Chennuri';
+    if (narrow() && user) { box.classList.add('open'); document.body.classList.add('sheet'); box.scrollTop = 0; }
+    if (user) {
+      h.focus({ preventScroll: true });
+      if (window.goatcounter && goatcounter.count) goatcounter.count({ path: '/catalog/#' + a.id, title: a.name, event: true });
+    }
+  }
+
+  function draw(g) {
+    var old = g.querySelector('svg'); if (old) old.remove();
+    if (matchMedia('(max-width:640px)').matches) return;
+    var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('aria-hidden', 'true');
+    g.insertBefore(svg, g.firstChild);
+    var o = g.getBoundingClientRect(), me = g.querySelector('.nd.me').getBoundingClientRect();
+    [].forEach.call(g.querySelectorAll('a.nd'), function (n, i) {
+      var r = n.getBoundingClientRect(), isUp = n.parentNode.classList.contains('up');
+      var x1, y1, x2, y2;
+      if (isUp) { x1 = r.right - o.left; y1 = r.top + r.height / 2 - o.top; x2 = me.left - o.left; y2 = me.top + me.height / 2 - o.top; }
+      else { x1 = me.right - o.left; y1 = me.top + me.height / 2 - o.top; x2 = r.left - o.left; y2 = r.top + r.height / 2 - o.top; }
+      var dx = Math.max(16, (x2 - x1) * .5), p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', 'M' + x1 + ' ' + y1 + 'C' + (x1 + dx) + ' ' + y1 + ' ' + (x2 - dx) + ' ' + y2 + ' ' + x2 + ' ' + y2);
+      p.setAttribute('pathLength', '1');
+      p.setAttribute('class', n._inf ? 'inf' : (reduce ? '' : 'draw'));
+      if (!reduce) p.style.animationDelay = (i * 40) + 'ms';
+      svg.appendChild(p);
+    });
+  }
+
+  function narrow() { return matchMedia('(max-width:900px)').matches; }
+  function closeSheet() {
+    var box = $('asset'), was = box.classList.contains('open');
+    box.classList.remove('open'); document.body.classList.remove('sheet');
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    if (was && current) { var r = document.querySelector('.row[data-id="' + current.id + '"]'); if (r) r.focus(); }
+  }
+  function route(user) {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (byId[id]) show(byId[id], true);
+    else { if (!current) show(byId['data-owner'], false); closeSheet(); }
+  }
+
+  $('q').addEventListener('input', function () { query = this.value.trim(); list(); });
+  $('q').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { var first = document.querySelector('.row'); if (first) { e.preventDefault(); location.hash = first.dataset.id; } }
+    if (e.key === 'Escape') { this.value = ''; query = ''; list(); }
+  });
+  addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && $('asset').classList.contains('open')) { closeSheet(); return; }
+    if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName) && !$('asset').classList.contains('open')) { e.preventDefault(); $('q').focus(); }
+  });
+  addEventListener('hashchange', function () { route(true); });
+  matchMedia('(max-width:900px)').addEventListener('change', function (m) { if (!m.matches) { $('asset').classList.remove('open'); document.body.classList.remove('sheet'); } });
+  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { var g = document.querySelector('.lg'); if (g) draw(g); }, 120); });
+
+  list(); route(false);
+  /* Lines need final font metrics */
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { var g = document.querySelector('.lg'); if (g) draw(g); });
+})();
+</script>
+
+<script data-goatcounter="https://psychrun.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

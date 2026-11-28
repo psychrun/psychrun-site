@@ -383,6 +383,8 @@
   .ln-nodes li.src{opacity:1}
   /* On phones the roles stack above the chips, so the lines would run under them: the chips light up instead */
   @media(max-width:640px){.lineage{grid-template-columns:1fr;gap:8px}.ln-nodes+.ln-t{margin-top:8px}.ln-lines{display:none}}
+  .ln-cat{margin-top:22px;font-size:14.5px;color:var(--ink-3)}
+  .ln-cat a{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
   @media(prefers-reduced-motion:reduce){.ln-lines path{transition:none}.ln-nodes li,.stars li,.stars .pt{transition:none}}
 
   /* Shooting stars: rare, night only, and each one carries a hidden line from the Keeper */
@@ -437,7 +439,7 @@
   <div class="wrap">
     <header>
       <div class="brand">Saikiran Chennuri</div>
-      <nav aria-label="Sections"><a href="#notes">Field notes</a><a href="#experience">Experience</a><a href="#approach">Approach</a><a href="#capabilities">Capabilities</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav>
+      <nav aria-label="Sections"><a href="#notes">Field notes</a><a href="#experience">Experience</a><a href="#approach">Approach</a><a href="#capabilities">Capabilities</a><a href="#credentials">Credentials</a><a href="/catalog/">Catalog</a><a href="#contact">Contact</a></nav>
     </header>
   </div>
 </div>
@@ -630,6 +632,7 @@
         <li class="win" data-r="3 4">Data ready for the cloud and for agents</li>
       </ul>
     </div>
+    <p class="ln-cat"><a href="/catalog/">Open the full career catalog</a>: every role, tool, win and credential as a catalog asset, with lineage and quality checks.</p>
   </div>
 </div>
 
