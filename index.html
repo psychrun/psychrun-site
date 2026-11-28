@@ -349,6 +349,70 @@
     html.js-draw .role::before,html.js-draw .principles>div::before,html.js-draw .trace>section::before{transform:none;opacity:1}
     html.js-draw .rv{opacity:1;transform:none}
   }
+
+  /* ===== Sky effects (preview) ===== */
+  /* Live sky: real bright stars over Hyderabad, faint lines for a few well-known constellations, and the real moon */
+  .scene .sky-real .rl{stroke:#DCE6E0;stroke-opacity:.16;stroke-width:.6}
+  .scene.live .night>.star{display:none}
+  .scene .moon.down{opacity:0}
+  .scene .moon .earthshine{fill:#0F2621;opacity:.55}
+  html[data-sky="day"] .scene .moon .earthshine{opacity:0}
+  .scene.live .moon{opacity:calc(1 - max(var(--day), var(--warm)) * .55)}
+
+  /* Lineage hover: each role in the career line traces to the tools and wins it led to */
+  .strip .wrap{position:relative}
+  .lineage{margin-top:30px;display:grid;grid-template-columns:auto 1fr;gap:12px 18px;align-items:baseline}
+  .ln-t{font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .ln-nodes{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+  .ln-nodes li{position:relative;z-index:1;padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;color:var(--ink-2);background:var(--bg);transition:opacity .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease}
+  .ln-nodes .win{font-family:var(--display);font-size:16px;font-style:italic;padding:3px 13px 4px}
+  .ln-hint{grid-column:1/-1;font-size:13px;color:var(--ink-3);margin-top:-4px}
+  .ln-lines{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+  .ln-lines path{fill:none;stroke:var(--accent-2);stroke-width:1.3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 3px var(--accent-2));transition:stroke-dashoffset .7s cubic-bezier(.3,.7,.2,1)}
+  .ln-lines.on path{stroke-dashoffset:0}
+  .lineage.on .ln-nodes li{opacity:.32}
+  .lineage.on .ln-nodes li.lit{opacity:1;color:var(--ink);border-color:var(--accent-2);box-shadow:0 0 0 1px var(--accent-2),0 0 14px rgba(226,196,130,.35)}
+  html[data-sky="day"] .lineage.on .ln-nodes li.lit{box-shadow:0 0 0 1px var(--accent-2),0 0 12px rgba(138,106,46,.25)}
+  .stars li[tabindex]{cursor:default;border-radius:10px;outline-offset:6px}
+  .stars li[tabindex]:focus-visible{outline:2px solid var(--accent)}
+  .stars .pt{transition:transform .3s ease}
+  .stars.on li{opacity:.45;transition:opacity .25s ease}
+  .stars.on li.lit{opacity:1}
+  .stars li.src .pt{transform:scale(1.25)}
+  .stars li.src .ro{color:var(--accent-2)}
+  .ln-nodes li.src{opacity:1}
+  /* On phones the roles stack above the chips, so the lines would run under them: the chips light up instead */
+  @media(max-width:640px){.lineage{grid-template-columns:1fr;gap:8px}.ln-nodes+.ln-t{margin-top:8px}.ln-lines{display:none}}
+  @media(prefers-reduced-motion:reduce){.ln-lines path{transition:none}.ln-nodes li,.stars li,.stars .pt{transition:none}}
+
+  /* Shooting stars: rare, night only, and each one carries a hidden line from the Keeper */
+  .meteor{position:absolute;z-index:1;width:150px;height:34px;margin:-17px 0 0 0;padding:0;border:0;background:none;cursor:pointer;transform-origin:0 50%;transform:rotate(var(--a)) translateX(0);opacity:0;animation:meteor var(--t,1.9s) cubic-bezier(.35,.1,.6,1) forwards;-webkit-tap-highlight-color:transparent}
+  .meteor::before{content:"";position:absolute;right:0;top:50%;width:110px;height:2px;margin-top:-1px;border-radius:2px;background:linear-gradient(90deg,rgba(241,221,174,0),rgba(241,221,174,.55) 70%,#FFF6DD);box-shadow:0 0 6px rgba(241,221,174,.6)}
+  .meteor::after{content:"";position:absolute;right:-2px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#FFF6DD;box-shadow:0 0 8px 2px rgba(255,246,221,.8)}
+  .meteor.caught{animation-play-state:paused}
+  .meteor.caught::after{box-shadow:0 0 14px 6px rgba(255,246,221,.9)}
+  @keyframes meteor{0%{opacity:0;transform:rotate(var(--a)) translateX(0)}12%{opacity:1}75%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d,220px))}}
+  .scene .wish{display:block;margin-top:6px;font-family:var(--sans);font-style:normal;font-size:13px;color:var(--pale-2)}
+  .scene .wish[hidden]{display:none}
+  .scene .wish button{padding:2px 0;border:0;border-bottom:1px solid var(--accent);background:none;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+  .scene .wish q{font-family:var(--display);font-style:italic;font-size:17px;color:var(--accent-2);quotes:"\201C" "\201D"}
+
+  /* Telescope cursor (desktop only): a soft lens over the sky that shows fainter stars, star names and the Keeper's notes */
+  .lens{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .35s ease;
+    -webkit-mask-image:radial-gradient(circle var(--lr,74px) at var(--lx,50%) var(--ly,50%),#000 62%,transparent 100%);mask-image:radial-gradient(circle var(--lr,74px) at var(--lx,50%) var(--ly,50%),#000 62%,transparent 100%)}
+  .lens.on{opacity:1}
+  .lens svg{display:block;width:100%;height:100%}
+  .lens .lens-dark{fill:#071311;opacity:.35}
+  html[data-sky="day"] .lens .lens-dark{opacity:.88}
+  .lens .fs{fill:#EEF3EF}
+  .lens .nm{font-family:var(--sans);font-size:7.5px;letter-spacing:.04em;fill:#CBD8D1}
+  .lens .note{font-family:var(--display);font-style:italic;font-size:11px;fill:#E2C482}
+  .lens-ring{position:absolute;z-index:1;left:0;top:0;width:calc(var(--lr,74px) * 2);height:calc(var(--lr,74px) * 2);margin:calc(var(--lr,74px) * -1) 0 0 calc(var(--lr,74px) * -1);border-radius:50%;pointer-events:none;opacity:0;transition:opacity .35s ease;box-shadow:inset 0 0 0 1px rgba(226,196,130,.42),inset 0 0 24px rgba(226,196,130,.12),0 0 0 4px rgba(8,13,14,.18)}
+  .lens-ring.on{opacity:1}
+  .sky-stage.scoping{cursor:crosshair}
+  .sky-stage.scoping button{cursor:pointer}
+  @media(prefers-reduced-motion:reduce){.lens,.lens-ring{transition:none}}
+  @media print{.lineage .ln-lines,.lens,.lens-ring,.meteor,.scene .wish{display:none!important}}
 </style>
 <script type="application/ld+json">
 {
@@ -428,6 +492,7 @@
         </g>
         <g class="sun" transform="translate(440 268)" aria-hidden="true"><circle r="46" fill="url(#g-sun)"/><circle r="13" fill="#FBEBC0"/></g>
         <g class="night">
+        <g class="sky-real" aria-hidden="true"></g>
         <circle class="star" cx="170.5" cy="38.5" r="0.8" style="animation-delay:0.3s;animation-duration:3.8s"/>
         <circle class="star" cx="191.8" cy="19.7" r="1" style="animation-delay:0.1s;animation-duration:3.6s"/>
         <circle class="star" cx="41.5" cy="26.3" r="1.4" style="animation-delay:0.2s;animation-duration:3.9s"/>
@@ -474,7 +539,7 @@
         <circle class="cstar" cx="226" cy="90" r="2"/>
         <circle class="cstar" cx="152" cy="118" r="2"/>
         </g>
-        <g class="moon"><circle cx="468" cy="58" r="16" fill="#E9DFC6" mask="url(#moon-bite)"/></g>
+        <g class="moon" aria-hidden="true"><circle cx="468" cy="58" r="16" fill="#E9DFC6" mask="url(#moon-bite)"/></g>
         <g mask="url(#fade)">
         <path d="M0 300 C 80 268 160 286 240 276 C 330 266 420 246 520 260 L520 380 L0 380Z" fill="#17392F"/>
         </g>
@@ -536,6 +601,35 @@
       <li class="cur"><span class="pt" aria-hidden="true"></span><span class="yr">2026</span><span class="ro">Data Owner</span><span class="wh">Mphasis, at a global bank</span></li>
       <li class="next"><span class="pt" aria-hidden="true"></span><span class="yr">Next</span><span class="ro">Agentic AI data</span><span class="wh">Where this is heading</span></li>
     </ol>
+    <div class="lineage" id="lineage">
+      <p class="ln-hint" id="ln-hint">What each role led to.</p>
+      <h3 class="ln-t">Tools</h3>
+      <ul class="ln-nodes">
+        <li data-r="0">Unix and Oracle</li>
+        <li data-r="0">Ab Initio</li>
+        <li data-r="0 1">PowerCenter</li>
+        <li data-r="1">Teradata</li>
+        <li data-r="1">ServiceNow</li>
+        <li data-r="1 3">SQL</li>
+        <li data-r="2">Informatica EDC</li>
+        <li data-r="2">Collibra</li>
+        <li data-r="2">Azure</li>
+        <li data-r="3">Data catalogs and inventories</li>
+        <li data-r="3 4">Data quality tools</li>
+        <li data-r="2 3 4">Lineage and metadata</li>
+      </ul>
+      <h3 class="ln-t">Wins</h3>
+      <ul class="ln-nodes">
+        <li class="win" data-r="0">A major escalation, settled in one thread</li>
+        <li class="win" data-r="1">Batch SLA 70% → 98%</li>
+        <li class="win" data-r="1">Cloud move in 3 days, not 5</li>
+        <li class="win" data-r="2">Scans 6–8 h → 1–2 h</li>
+        <li class="win" data-r="2">12M assets, 10 countries</li>
+        <li class="win" data-r="2">Six to one, run to sunset</li>
+        <li class="win" data-r="3">Domains reshaped for AI agents</li>
+        <li class="win" data-r="3 4">Data ready for the cloud and for agents</li>
+      </ul>
+    </div>
   </div>
 </div>
 
@@ -935,7 +1029,7 @@ addEventListener('beforeprint', function () {
   var LAT = 17.385, LON = 78.4867, IST = 330, rad = Math.PI / 180;
   var sun = scene.querySelector('.sun'), label = document.getElementById('sky-time');
   var q = new URLSearchParams(location.search);
-  var force = (q.get('sky') || '').toLowerCase(), forceTime = q.get('time');
+  var force = (q.get('sky') || '').toLowerCase(), forceTime = q.get('time'), forceDate = q.get('date');
 
   function clamp(x) { return Math.max(0, Math.min(1, x)); }
   function ramp(x, a, b) { return clamp((x - a) / (b - a)); }
@@ -956,6 +1050,86 @@ addEventListener('beforeprint', function () {
     return ((h % 12) || 12) + ':' + (mm < 10 ? '0' : '') + mm + ' ' + ap;
   }
 
+
+  /* The real sky: bright stars and the moon placed where they really are over Hyderabad.
+     The scene faces south (east on the left, west on the right), so each star's altitude and azimuth map onto it.
+     Positions use low-precision formulas, good to well under a degree. Without scripts the drawn stars stay. */
+  var real = scene.querySelector('.sky-real'), moonG = scene.querySelector('.moon'), NS = 'http://www.w3.org/2000/svg';
+  var CAT = 'Sirius 6.752 -16.72 -1.46,Canopus 6.399 -52.70 -.74,Rigil Kentaurus 14.660 -60.83 -.27,Arcturus 14.261 19.18 -.05,Vega 18.616 38.78 .03,Capella 5.278 46.00 .08,Rigel 5.242 -8.20 .13,Procyon 7.655 5.22 .34,Achernar 1.629 -57.24 .46,Betelgeuse 5.919 7.41 .5,Hadar 14.064 -60.37 .61,Altair 19.846 8.87 .77,Acrux 12.443 -63.10 .77,Aldebaran 4.599 16.51 .85,Antares 16.490 -26.43 .96,Spica 13.420 -11.16 .97,Pollux 7.755 28.03 1.14,Fomalhaut 22.961 -29.62 1.16,Deneb 20.690 45.28 1.25,Mimosa 12.795 -59.69 1.25,Regulus 10.140 11.97 1.35,Adhara 6.977 -28.97 1.5,Castor 7.577 31.89 1.58,Shaula 17.560 -37.10 1.62,Gacrux 12.519 -57.11 1.63,Bellatrix 5.419 6.35 1.64,Elnath 5.438 28.61 1.65,Miaplacidus 9.220 -69.72 1.67,Alnilam 5.603 -1.20 1.69,Alnair 22.137 -46.96 1.74,Alnitak 5.679 -1.94 1.77,Alioth 12.900 55.96 1.77,Dubhe 11.062 61.75 1.79,Mirfak 3.405 49.86 1.8,Wezen 7.140 -26.39 1.83,Kaus Australis 18.403 -34.38 1.85,Sargas 17.622 -43.00 1.86,Avior 8.375 -59.51 1.86,Alkaid 13.792 49.31 1.86,Menkalinan 5.992 44.95 1.9,Atria 16.811 -69.03 1.92,Alhena 6.629 16.40 1.92,Peacock 20.427 -56.74 1.94,Mirzam 6.378 -17.96 1.98,Alphard 9.460 -8.66 1.98,Hamal 2.120 23.46 2.0,Algieba 10.333 19.84 2.0,Diphda .727 -17.99 2.04,Nunki 18.921 -26.30 2.05,Mirach 1.162 35.62 2.05,Saiph 5.796 -9.67 2.06,Alpheratz .140 29.09 2.06,Rasalhague 17.582 12.56 2.08,Almach 2.065 42.33 2.1,Algol 3.136 40.96 2.1,Denebola 11.818 14.57 2.14,Suhail 9.133 -43.43 2.21,Mintaka 5.533 -.30 2.23,Sadr 20.370 40.26 2.23,Dschubba 16.006 -22.62 2.29,Larawag 16.836 -34.29 2.29,Enif 21.737 9.88 2.38,Scheat 23.063 28.08 2.42,Aludra 7.402 -29.30 2.45,Markab 23.079 15.21 2.48,Menkar 3.038 4.09 2.54,Zosma 11.235 20.52 2.56,Gienah 12.263 -17.54 2.59,Ascella 19.044 -29.88 2.6,Acrab 16.090 -19.81 2.62,Kaus Media 18.350 -29.83 2.7,Zubenelgenubi 14.848 -16.04 2.75,Algenib .220 15.18 2.83,Alcyone 3.791 24.11 2.87'
+    .split(',').map(function (s) { var p = s.split(' '), n = p.length; return { name: p.slice(0, n - 3).join(' '), ra: +p[n - 3] * 15, dec: +p[n - 2], mag: +p[n - 1] }; });
+  var LINES = 'Betelgeuse-Bellatrix,Bellatrix-Mintaka,Mintaka-Alnilam,Alnilam-Alnitak,Alnitak-Saiph,Saiph-Rigel,Rigel-Mintaka,Betelgeuse-Alnitak,Acrab-Dschubba,Dschubba-Antares,Antares-Larawag,Larawag-Shaula,Alpheratz-Scheat,Scheat-Markab,Markab-Algenib,Algenib-Alpheratz,Regulus-Algieba,Algieba-Zosma,Zosma-Denebola,Sirius-Mirzam,Sirius-Wezen,Wezen-Adhara,Wezen-Aludra,Acrux-Gacrux,Castor-Pollux'
+    .split(',').map(function (s) { return s.split('-'); });
+  var sin = function (x) { return Math.sin(x * rad); }, cos = function (x) { return Math.cos(x * rad); };
+  function el(tag, at) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); return e; }
+
+  // Altitude and azimuth (degrees, azimuth from north through east) for a body at RA/Dec, given local sidereal time
+  function altaz(ra, dec, lst) {
+    var H = lst - ra, alt = Math.asin(sin(LAT) * sin(dec) + cos(LAT) * cos(dec) * cos(H)) / rad;
+    var az = Math.atan2(-sin(H) * cos(dec), cos(LAT) * sin(dec) - sin(LAT) * cos(dec) * cos(H)) / rad;
+    return { alt: alt, az: (az + 360) % 360, H: H };
+  }
+  // Facing south: due east is the left edge, due west the right edge, the zenith is top centre and the horizon sits behind the hill.
+  // Horizontal position is the east-west part of the direction, so a body crossing high in the north still moves smoothly across.
+  function project(p) { return { x: 260 - 255 * cos(p.alt) * sin(p.az), y: 268 - p.alt * 2.7 }; }
+  function eq(lon, lat, eps) {
+    return { ra: (Math.atan2(sin(lon) * cos(eps) - Math.tan(lat * rad) * sin(eps), cos(lon)) / rad + 360) % 360,
+             dec: Math.asin(sin(lat) * cos(eps) + cos(lat) * sin(eps) * sin(lon)) / rad };
+  }
+  function moonText(E, up) {
+    var n = E < 6 || E >= 354 ? 'new moon' : E < 84 ? 'waxing crescent' : E < 96 ? 'first quarter' : E < 174 ? 'waxing gibbous' : E < 186 ? 'full moon' : E < 264 ? 'waning gibbous' : E < 276 ? 'last quarter' : 'waning crescent';
+    var lit = Math.round((1 - cos(E)) / 2 * 100);
+    return up ? n + (/moon|quarter/.test(n) ? '' : ' moon') + ', ' + lit + '% lit' : n + (/moon|quarter/.test(n) ? '' : ' moon') + ' below the horizon';
+  }
+
+  function liveSky(when) {
+    if (!real || !moonG) return '';
+    var d = when / 864e5 + 2440587.5 - 2451545, T = d / 36525;
+    var lst = ((280.46061837 + 360.98564736629 * d + LON) % 360 + 360) % 360;
+    var placed = {}, out = [];
+    while (real.firstChild) real.removeChild(real.firstChild);
+    var lines = el('g', {}), dots = el('g', {});
+    CAT.forEach(function (s, i) {
+      var p = altaz(s.ra, s.dec, lst); if (p.alt < 0.5 || (cos(p.az) > 0.25 && p.alt < 60)) return;   // the northern sky is behind you
+      var xy = project(p);
+      placed[s.name] = xy; out.push({ name: s.name, x: xy.x, y: xy.y, mag: s.mag });
+      var c = el('circle', { 'class': 'star', cx: xy.x.toFixed(1), cy: xy.y.toFixed(1), r: Math.max(.6, Math.min(2.3, 1.9 - .42 * s.mag)).toFixed(2) });
+      c.style.animationDelay = (i * 0.37 % 4).toFixed(2) + 's'; c.style.animationDuration = (2.6 + i * 0.29 % 2.2).toFixed(2) + 's';
+      dots.appendChild(c);
+    });
+    LINES.forEach(function (l) {
+      var a = placed[l[0]], b = placed[l[1]]; if (!a || !b) return;
+      lines.appendChild(el('line', { 'class': 'rl', x1: a.x.toFixed(1), y1: a.y.toFixed(1), x2: b.x.toFixed(1), y2: b.y.toFixed(1) }));
+    });
+    real.appendChild(lines); real.appendChild(dots);
+
+    // The moon: ecliptic position (low-precision series), then the same projection; the lit limb faces the sun
+    var Lm = 218.32 + 481267.881 * T + 6.29 * sin(134.9 + 477198.85 * T) - 1.27 * sin(259.2 - 413335.38 * T) + 0.66 * sin(235.7 + 890534.23 * T) + 0.21 * sin(269.9 + 954397.70 * T) - 0.19 * sin(357.5 + 35999.05 * T) - 0.11 * sin(186.6 + 966404.05 * T);
+    var Bm = 5.13 * sin(93.3 + 483202.03 * T) + 0.28 * sin(228.2 + 960400.87 * T) - 0.28 * sin(318.3 + 6003.18 * T) - 0.17 * sin(217.6 - 407332.20 * T);
+    var g = 357.528 + 0.9856003 * d, Ls = 280.46 + 0.9856474 * d + 1.915 * sin(g) + 0.020 * sin(2 * g), eps = 23.439 - 4e-7 * d;
+    var E = ((Lm - Ls) % 360 + 360) % 360, mq = eq(Lm, Bm, eps), sq = eq(Ls, 0, eps), mp = altaz(mq.ra, mq.dec, lst);
+    var up = mp.alt > -1, xy = project(mp);
+    var chi = Math.atan2(cos(sq.dec) * sin(sq.ra - mq.ra), sin(sq.dec) * cos(mq.dec) - cos(sq.dec) * sin(mq.dec) * cos(sq.ra - mq.ra)) / rad;
+    var q = Math.atan2(sin(mp.H), Math.tan(LAT * rad) * cos(mq.dec) - sin(mq.dec) * cos(mp.H)) / rad;
+    var th = chi - q, ang = Math.atan2(-cos(th), -sin(th)) / rad;          // screen angle of the lit side
+    var r = 13, k = Math.abs(cos(E)) * r, sweep = cos(E) < 0 ? 1 : 0;      // gibbous bulges past the middle, crescents don't
+    moonG.innerHTML = '';
+    moonG.appendChild(el('circle', { r: 30, fill: 'url(#g-orb)', opacity: .22 }));
+    moonG.appendChild(el('circle', { 'class': 'earthshine', r: r }));
+    moonG.appendChild(el('path', { d: 'M0 ' + -r + 'A' + r + ' ' + r + ' 0 0 1 0 ' + r + 'A' + k.toFixed(2) + ' ' + r + ' 0 0 ' + sweep + ' 0 ' + -r + 'Z', fill: '#E9DFC6', transform: 'rotate(' + ang.toFixed(1) + ')' }));
+    // Keep the moon clear of the Keeper's six question stars so they always read and stay easy to tap: nudge it outwards if it would cover one
+    var mx = Math.max(24, Math.min(496, xy.x)), my = Math.max(22, Math.min(xy.y, 300));
+    for (var it = 0; it < 6; it++) [].forEach.call(scene.querySelectorAll('.cstar'), function (c) {
+      var cx = +c.getAttribute('cx'), cy = +c.getAttribute('cy'), dx = mx - cx, dy = my - cy, dd = Math.sqrt(dx * dx + dy * dy) || 1;
+      if (dd < 30) { mx = cx + dx / dd * 30; my = cy + dy / dd * 30; }
+    });
+    moonG.setAttribute('transform', 'translate(' + mx.toFixed(1) + ' ' + my.toFixed(1) + ')');
+    moonG.classList.toggle('down', !up);
+    scene.classList.add('live');
+    window.psSky = { stars: out, moon: up ? xy : null };
+    document.dispatchEvent(new CustomEvent('skyupdate'));
+    return moonText(E, up);
+  }
+
   function update() {
     var ist = new Date(Date.now() + IST * 6e4);              // shift so getUTC* reads Hyderabad time
     var t = sunTimes(ist), m = ist.getUTCHours() * 60 + ist.getUTCMinutes();
@@ -964,6 +1138,12 @@ addEventListener('beforeprint', function () {
     if (force === 'dawn') m = t.rise;
     if (force === 'day') m = 13 * 60;
     if (force === 'dusk') m = t.set;
+    var when = new Date();
+    if (force || forceTime || forceDate) {
+      var dd = forceDate && /^\d{4}-\d{2}-\d{2}$/.test(forceDate) ? forceDate.split('-').map(Number) : [ist.getUTCFullYear(), ist.getUTCMonth() + 1, ist.getUTCDate()];
+      when = new Date(Date.UTC(dd[0], dd[1] - 1, dd[2]) + (m - IST) * 6e4);
+    }
+    var moon = liveSky(when);
 
     var day = Math.min(ramp(m, t.rise - 20, t.rise + 50), 1 - ramp(m, t.set - 50, t.set + 20));
     var warm = Math.max(0, 1 - Math.abs(m - t.rise) / 70, 1 - Math.abs(m - t.set) / 70);
@@ -980,11 +1160,168 @@ addEventListener('beforeprint', function () {
     scene.setAttribute('data-sky', phase);
     document.documentElement.setAttribute('data-sky', phase);
     var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', phase === 'day' ? '#CFE0F7' : '#080D0E');
-    if (label) label.textContent = fmt(m) + ' in Hyderabad · ' + mood;
+    if (label) label.textContent = fmt(m) + ' in Hyderabad · ' + mood + (moon ? ' · ' + moon : '');
   }
 
   update();
   if (!force && !forceTime) setInterval(update, 60000);
+})();
+</script>
+
+<script>
+/* Lineage hover: hovering, focusing or tapping a role in "Eight years, one line" draws glowing lines
+   to the tools and wins it led to, like a lineage graph. Hovering a tool or win traces it back to its roles.
+   Without scripts the tools and wins read as two plain lists. Lines appear without drawing when motion is reduced. */
+(function () {
+  var box = document.getElementById('lineage'), list = document.querySelector('.strip .stars');
+  if (!box || !list) return;
+  var wrap = box.parentNode, roles = [].slice.call(list.children), nodes = [].slice.call(box.querySelectorAll('.ln-nodes li'));
+  var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), pinned = null;
+  svg.setAttribute('class', 'ln-lines'); svg.setAttribute('aria-hidden', 'true');
+  wrap.insertBefore(svg, wrap.firstChild);
+  var hint = document.getElementById('ln-hint');
+  if (hint) hint.textContent = 'What each role led to. ' + (matchMedia('(hover:hover)').matches ? 'Hover or focus a role to trace its lines.' : 'Tap a role to trace its lines.');
+  function of(n) { return n.getAttribute('data-r').split(' ').map(Number); }
+  roles.forEach(function (li, i) {
+    var led = nodes.filter(function (n) { return of(n).indexOf(i) > -1; }).map(function (n) { return n.textContent; });
+    var s = document.createElement('span'); s.className = 'sr-only'; s.id = 'ln-d' + i;
+    s.textContent = 'Led to: ' + led.join(', ') + '.';
+    li.appendChild(s); li.setAttribute('tabindex', '0'); li.setAttribute('aria-describedby', s.id);
+  });
+
+  function clear() {
+    svg.classList.remove('on'); while (svg.firstChild) svg.removeChild(svg.firstChild);
+    box.classList.remove('on'); list.classList.remove('on');
+    roles.concat(nodes).forEach(function (e) { e.classList.remove('lit', 'src'); });
+  }
+  function trace(src) {
+    clear();
+    var isRole = roles.indexOf(src) > -1, pairs = [];
+    if (isRole) { var i = roles.indexOf(src); nodes.forEach(function (n) { if (of(n).indexOf(i) > -1) pairs.push([src, n]); }); }
+    else of(src).forEach(function (i) { pairs.push([roles[i], src]); });
+    var o = wrap.getBoundingClientRect();
+    pairs.forEach(function (p) {
+      var a = p[0].getBoundingClientRect(), pt = p[0].querySelector('.pt').getBoundingClientRect(), b = p[1].getBoundingClientRect();
+      var x1 = pt.left + pt.width / 2 - o.left, y1 = a.bottom + 6 - o.top, x2 = b.left + b.width / 2 - o.left, y2 = b.top - o.top, dy = Math.max(30, (y2 - y1) * .5);
+      var path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', 'M' + x1 + ' ' + y1 + 'C' + x1 + ' ' + (y1 + dy) + ' ' + x2 + ' ' + (y2 - dy) + ' ' + x2 + ' ' + y2);
+      path.setAttribute('pathLength', '1');
+      svg.appendChild(path);
+      p[0].classList.add('lit'); p[1].classList.add('lit');
+    });
+    src.classList.add('src', 'lit');
+    box.classList.add('on'); list.classList.add('on');
+    svg.getBoundingClientRect();                       // so the lines draw in rather than appear
+    requestAnimationFrame(function () { svg.classList.add('on'); });
+  }
+  function release() { if (pinned) trace(pinned); else clear(); }
+  roles.forEach(function (li) {
+    li.addEventListener('mouseenter', function () { trace(li); });
+    li.addEventListener('mouseleave', release);
+    li.addEventListener('focus', function () { trace(li); });
+    li.addEventListener('blur', function () { if (pinned === li) pinned = null; release(); });
+    li.addEventListener('click', function () { pinned = pinned === li ? null : li; release(); });
+    li.addEventListener('keydown', function (e) { if (e.key === 'Escape') { pinned = null; clear(); } });
+  });
+  nodes.forEach(function (n) {
+    n.addEventListener('mouseenter', function () { trace(n); });
+    n.addEventListener('mouseleave', release);
+  });
+  addEventListener('resize', function () { if (svg.firstChild) release(); });
+})();
+
+/* Shooting stars: now and then, at night, one crosses the hero sky. Catch it (click, or the "Make a wish" button
+   that follows for keyboard and screen-reader visitors) and the Keeper says a line you won't find anywhere else.
+   Rare by design: the first after half a minute or so, then every minute or two, four at most per visit.
+   None when motion is reduced, by day, while the scene is off screen or the tab is hidden. ?meteors=often for testing. */
+(function () {
+  var stage = document.querySelector('.scene .sky-stage'), cap = document.querySelector('.scene figcaption');
+  if (!stage || !cap || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var often = /meteors=often/.test(location.search), left = often ? 99 : 4, seen = true, said = 0;
+  var LINES = [
+    'Every star you see is old data. Always check the timestamp.',
+    'Make a wish, then give it an owner. Unowned wishes never ship.',
+    'That one left a trail. Your data should too.',
+    'Caught it. Now log it, or it never happened.',
+    'A falling star is just a record that failed validation.'
+  ];
+  var wish = document.createElement('span'); wish.className = 'wish'; wish.hidden = true;
+  wish.setAttribute('aria-live', 'polite'); wish.tabIndex = -1; cap.appendChild(wish);
+  var hideT;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(stage);
+
+  function say() {
+    clearTimeout(hideT);
+    wish.innerHTML = ''; var q = document.createElement('q'); q.textContent = LINES[said++ % LINES.length];
+    wish.appendChild(document.createTextNode('The Keeper: ')); wish.appendChild(q); wish.hidden = false;
+    hideT = setTimeout(function () { wish.hidden = true; }, 14000);
+  }
+  function offer() {
+    if (!wish.hidden && wish.querySelector('q')) return;
+    wish.innerHTML = '';
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = 'A shooting star just passed. Make a wish ✦';
+    b.addEventListener('click', function () { var f = document.activeElement === b; say(); if (f) wish.focus(); });
+    wish.appendChild(b); wish.hidden = false;
+    clearTimeout(hideT); hideT = setTimeout(function () { if (wish.contains(b)) wish.hidden = true; }, 10000);
+  }
+  function fly() {
+    if (!left || document.documentElement.getAttribute('data-sky') === 'day' || !seen || document.hidden) return;
+    left--;
+    var m = document.createElement('button'), a = 18 + Math.random() * 20;
+    m.type = 'button'; m.className = 'meteor'; m.tabIndex = -1; m.setAttribute('aria-label', 'Catch the shooting star');
+    m.style.left = (44 + Math.random() * 26) + '%'; m.style.top = (3 + Math.random() * 12) + '%';
+    m.style.setProperty('--a', a.toFixed(1) + 'deg'); m.style.setProperty('--d', (150 + Math.random() * 90).toFixed(0) + 'px');
+    m.style.setProperty('--t', (1.6 + Math.random() * .7).toFixed(2) + 's');
+    m.addEventListener('click', function () { m.classList.add('caught'); say(); setTimeout(function () { m.remove(); }, 500); });
+    m.addEventListener('animationend', function () { if (!m.classList.contains('caught')) { m.remove(); offer(); } });
+    stage.appendChild(m);
+  }
+  (function next(first) {
+    setTimeout(function () { fly(); if (left) next(false); }, often ? 5000 : (first ? 25000 + Math.random() * 20000 : 50000 + Math.random() * 60000));
+  })(true);
+  window.psMeteor = function () { left++; seen = true; fly(); };
+})();
+
+/* Telescope cursor (desktop with a mouse only): a soft lens follows the pointer over the hero sky
+   and shows what the naked eye misses: fainter stars, the names of the bright ones, and a few notes from the Keeper.
+   Purely decorative, so it is hidden from screen readers; buttons under it still work. */
+(function () {
+  var stage = document.querySelector('.scene .sky-stage');
+  if (!stage || !window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  var NS = 'http://www.w3.org/2000/svg', lens = document.createElement('div'), ring = document.createElement('div');
+  lens.className = 'lens'; ring.className = 'lens-ring'; lens.setAttribute('aria-hidden', 'true'); ring.setAttribute('aria-hidden', 'true');
+  var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 520 380'); svg.setAttribute('preserveAspectRatio', 'none');
+  lens.appendChild(svg); stage.appendChild(lens); stage.appendChild(ring);
+  function el(tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt) e.textContent = txt; return e; }
+  svg.appendChild(el('rect', { 'class': 'lens-dark', width: 520, height: 300 }));
+  var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  var faint = el('g', {});
+  for (var i = 0; i < 260; i++) faint.appendChild(el('circle', { 'class': 'fs', cx: (rnd() * 520).toFixed(1), cy: (rnd() * 290).toFixed(1), r: (.25 + rnd() * .5).toFixed(2), opacity: (.35 + rnd() * .6).toFixed(2) }));
+  svg.appendChild(faint);
+  [[244, 30, 'Polaris is behind you. Ask the catalog.'], [318, 112, 'An unowned record, drifting since 2018'], [24, 150, 'Here be undocumented columns'], [70, 210, 'A null, three light years out']].forEach(function (n) {
+    svg.appendChild(el('circle', { 'class': 'fs', cx: n[0] - 6, cy: n[1] - 4, r: .9 }));
+    svg.appendChild(el('text', { 'class': 'note', x: n[0], y: n[1] }, n[2]));
+  });
+  var names = el('g', {}); svg.appendChild(names);
+  function label() {
+    while (names.firstChild) names.removeChild(names.firstChild);
+    ((window.psSky && window.psSky.stars) || []).forEach(function (s) {
+      if (s.mag > 1.7 || s.y > 262) return;
+      names.appendChild(el('circle', { 'class': 'fs', cx: s.x.toFixed(1), cy: s.y.toFixed(1), r: 1.6 }));
+      names.appendChild(el('text', { 'class': 'nm', x: (s.x + 4).toFixed(1), y: (s.y - 3).toFixed(1) }, s.name));
+    });
+  }
+  label(); document.addEventListener('skyupdate', label);
+  var raf = 0, px = 0, py = 0;
+  function move() { raf = 0; lens.style.setProperty('--lx', px + 'px'); lens.style.setProperty('--ly', py + 'px'); ring.style.transform = 'translate(' + px + 'px,' + py + 'px)'; }
+  stage.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var r = stage.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top;
+    var on = py < r.height * .8 && !e.target.closest('.ask-card');   // the lens stays in the sky, not over the hill or the answer card
+    lens.classList.toggle('on', on); ring.classList.toggle('on', on); stage.classList.toggle('scoping', on);
+    if (!raf) raf = requestAnimationFrame(move);
+  });
+  stage.addEventListener('pointerleave', function () { lens.classList.remove('on'); ring.classList.remove('on'); stage.classList.remove('scoping'); });
 })();
 </script>
 
