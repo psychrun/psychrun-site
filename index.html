@@ -148,6 +148,32 @@
   html[data-sky="day"] .scene .seeker line{stroke:#5B67A3}
   @media(prefers-reduced-motion:reduce){html::before,html::after,body,body::before,.topbar,.scene *{transition:none!important}}
 
+  /* The Keeper answers: the six constellation stars are buttons that ask a question each (SITE-9).
+     Brass dots at night, deep gold by day, so they stay findable when the constellation fades. */
+  .sky-stage{position:relative}
+  .ask-star{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .ask-star::before{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#C2A264;box-shadow:0 0 0 3px rgba(194,162,100,.22),0 0 10px rgba(226,196,130,.55);transition:transform .2s ease,background-color 1.6s ease,box-shadow .2s ease}
+  .ask-star:hover::before,.ask-star:focus-visible::before{transform:scale(1.35)}
+  .ask-star[aria-expanded="true"]::before{background:#F1DDAE;box-shadow:0 0 0 4px rgba(226,196,130,.4),0 0 16px rgba(241,221,174,.8)}
+  .ask-star:focus-visible{outline:2px solid var(--accent);outline-offset:0}
+  html[data-sky="day"] .ask-star::before{background:#8A6A2E;box-shadow:0 0 0 3px rgba(138,106,46,.22),0 0 8px rgba(138,106,46,.35)}
+  html[data-sky="day"] .ask-star[aria-expanded="true"]::before{background:#6F5219;box-shadow:0 0 0 4px rgba(111,82,25,.35)}
+  .ask-star.hint::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;border:1.5px solid var(--accent);animation:ask-pulse 2.2s ease-out infinite}
+  @keyframes ask-pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+  .ask-card{position:absolute;left:4%;right:4%;bottom:4%;z-index:2;padding:14px 18px 14px;border:1px solid rgba(194,162,100,.45);border-radius:14px;background:rgba(8,18,16,.9);color:#F4F1E6;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .ask-card[hidden]{display:none}
+  html[data-sky="day"] .ask-card{background:rgba(255,255,255,.93);color:#2B2640;border-color:rgba(138,106,46,.45);box-shadow:0 10px 30px rgba(43,38,64,.18)}
+  .ask-card .ask-q{font-family:var(--display);font-style:italic;font-size:19px;line-height:1.25;color:#E2C482}
+  html[data-sky="day"] .ask-card .ask-q{color:#6F5219}
+  .ask-card .ask-a{margin-top:6px;font-size:14.5px;line-height:1.55}
+  .ask-card .ask-more{margin-top:8px;font-size:13px;font-weight:600}
+  .ask-card .ask-more a{margin-right:16px}
+  .ask-card .ask-x{position:absolute;top:6px;right:8px;width:32px;height:32px;border:0;background:transparent;color:inherit;font-size:20px;line-height:1;cursor:pointer;opacity:.7}
+  .ask-card .ask-x:hover{opacity:1}
+  .scene .ask-hint{display:block;margin-top:4px;font-family:var(--sans);font-style:normal;font-size:13px;color:var(--pale-2)}
+  @media(max-width:480px){.ask-star{width:30px;height:30px;margin:-15px 0 0 -15px}.ask-card{left:0;right:0;bottom:0;padding:12px 14px}.ask-card .ask-q{font-size:17px;padding-right:26px}.ask-card .ask-a{font-size:14px}}
+  @media(prefers-reduced-motion:reduce){.ask-star.hint::after{animation:none;transform:scale(2);opacity:.6}.ask-star::before{transition:none}}
+
   /* Record strip */
   .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .strip dl{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
@@ -276,7 +302,7 @@
   /* Print: plain black on white, every bullet shown, no scenery */
   @media print{
     :root,html[data-sky="day"],.closing{--bg:#fff;--panel:#fff;--ink:#000;--ink-2:#1a1a1a;--ink-3:#444;--line:#bbb;--accent:#000;--accent-2:#000;--on-accent:#fff}
-    html::before,html::after,body::before,.topbar,.scene,.egg,.closing .keeper-art,.closing .hill,.hero .cta,.more summary,.closing .actions{display:none!important}
+    html::before,html::after,body::before,.topbar,.scene,.egg,.closing .keeper-art,.closing .hill,.hero .cta,.ask-card,.more summary,.closing .actions{display:none!important}
     body{background:#fff;font-size:12pt}
     .closing{background:none;margin-top:20px}
     .hero{display:block;padding:0 0 20px}
@@ -332,6 +358,7 @@
       </div>
 
       <figure class="scene">
+        <div class="sky-stage">
         <svg viewBox="0 0 520 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scene-t">
         <title id="scene-t">A hooded wizard on a hill holds up a glowing book while travellers with lanterns climb the path to ask him questions, under a sky of stars</title>
         <defs>
@@ -435,7 +462,20 @@
         <g class="seeker" style="animation-delay:1.25s" transform="translate(202.0 338.8) scale(1.35)"><path d="M-7 0 L-4 -17 C -4 -26, 4 -26, 4 -17 L7 0 Z" fill="#336B5D"/><line x1="5" y1="-13" x2="10" y2="-9" stroke="#336B5D" stroke-width="2" stroke-linecap="round"/><circle class="lamp" cx="11" cy="-7" r="7" fill="url(#g-lamp)" style="animation-delay:0.6s"/><circle cx="11" cy="-7" r="1.8" fill="#F1DDAE"/></g>
         <g class="seeker" style="animation-delay:1.60s" transform="translate(303.1 320.5) scale(1.15)"><path d="M-7 0 L-4 -17 C -4 -26, 4 -26, 4 -17 L7 0 Z" fill="#336B5D"/><line x1="5" y1="-13" x2="10" y2="-9" stroke="#336B5D" stroke-width="2" stroke-linecap="round"/><circle class="lamp" cx="11" cy="-7" r="7" fill="url(#g-lamp)" style="animation-delay:1.2s"/><circle cx="11" cy="-7" r="1.8" fill="#F1DDAE"/></g>
         </svg>
-        <figcaption><a href="#contact">Ask the Keeper.</a> He answers only what the stars can trace.<span class="sky-time" id="sky-time" aria-live="off"></span></figcaption>
+        <button class="ask-star hint" type="button" data-q="0" aria-label="What do you do?" aria-expanded="false" aria-controls="ask-card" style="left:7.31%;top:16.84%" hidden></button>
+        <button class="ask-star" type="button" data-q="1" aria-label="Where have you done it?" aria-expanded="false" aria-controls="ask-card" style="left:16.15%;top:11.05%" hidden></button>
+        <button class="ask-star" type="button" data-q="2" aria-label="What do you work with?" aria-expanded="false" aria-controls="ask-card" style="left:25.38%;top:19.47%" hidden></button>
+        <button class="ask-star" type="button" data-q="3" aria-label="Something you fixed?" aria-expanded="false" aria-controls="ask-card" style="left:34.62%;top:13.16%" hidden></button>
+        <button class="ask-star" type="button" data-q="4" aria-label="How do you work?" aria-expanded="false" aria-controls="ask-card" style="left:43.46%;top:23.68%" hidden></button>
+        <button class="ask-star" type="button" data-q="5" aria-label="How do I reach you?" aria-expanded="false" aria-controls="ask-card" style="left:29.23%;top:31.05%" hidden></button>
+        <div class="ask-card" id="ask-card" role="region" aria-labelledby="ask-q" hidden>
+          <button class="ask-x" type="button" aria-label="Close">&times;</button>
+          <p class="ask-q" id="ask-q"></p>
+          <p class="ask-a" id="ask-a"></p>
+          <p class="ask-more" id="ask-more"></p>
+        </div>
+        </div>
+        <figcaption><a href="#contact">Ask the Keeper.</a> He answers only what the stars can trace.<span class="ask-hint" id="ask-hint" hidden>Tap a star to ask the Keeper.</span><span class="sky-time" id="sky-time" aria-live="off"></span></figcaption>
       </figure>
     </div>
   </div>
@@ -734,6 +774,56 @@ addEventListener('beforeprint', function () {
     el.style.opacity = 0;
     setTimeout(function () { i = (i + 1) % lines.length; el.textContent = lines[i]; el.style.opacity = 1; }, 350);
   }, 6000);
+})();
+
+/* The Keeper answers: each constellation star asks one question (SITE-9).
+   Tap or press Enter to open its answer; tap the same star again, press Esc or use the close button to shut it.
+   Without scripts the stars stay hidden and the page reads as before. */
+(function () {
+  var stars = [].slice.call(document.querySelectorAll('.ask-star'));
+  var card = document.getElementById('ask-card');
+  if (!stars.length || !card) return;
+  var A = [
+    { q: 'What do you do?', a: 'I own data for a consumer banking line of business. That means deciding which sources can be trusted, fixing the ones that can’t, and putting a name to every answer.', links: [['See the work', '#experience']] },
+    { q: 'Where have you done it?', a: 'Eight years across four roles. Now a Data Owner with Mphasis at a global bank. Before that, catalog lead at TCS for a pan-European insurer, and warehouse operations at Cognizant for a vehicle maker and a UK bank.', links: [['Experience', '#experience']] },
+    { q: 'What do you work with?', a: 'Data catalogs, data inventories, data quality tools and internal tooling.', links: [['Capabilities', '#capabilities']] },
+    { q: 'Something you fixed?', a: 'Something new every day. Right now I’m reshaping data so it fits what the business and its AI agents need.', links: [['Experience', '#experience']] },
+    { q: 'How do you work?', a: 'Analyse, assess, then build the full picture.', links: [['Approach', '#approach']] },
+    { q: 'How do I reach you?', a: 'Email hello@psychrun.com or connect on LinkedIn. I’m always happy to talk catalogs, lineage and owning data at scale.', links: [['Email', 'mailto:hello@psychrun.com'], ['LinkedIn', 'https://www.linkedin.com/in/PSYCHRUN']] }
+  ];
+  var qEl = document.getElementById('ask-q'), aEl = document.getElementById('ask-a'), more = document.getElementById('ask-more');
+  var hint = document.getElementById('ask-hint'), open = null;
+
+  function close(focusStar) {
+    if (!open) return;
+    var s = open; open = null;
+    card.hidden = true;
+    s.setAttribute('aria-expanded', 'false');
+    if (focusStar) s.focus();
+  }
+  function show(s) {
+    var d = A[+s.getAttribute('data-q')];
+    if (open) open.setAttribute('aria-expanded', 'false');
+    qEl.textContent = d.q; aEl.textContent = d.a; more.textContent = '';
+    d.links.forEach(function (l) {
+      var a = document.createElement('a');
+      a.href = l[1]; a.textContent = l[0] + ' →';
+      if (/^https?:/.test(l[1])) { a.target = '_blank'; a.rel = 'me noopener'; }
+      more.appendChild(a);
+    });
+    card.hidden = false;
+    s.setAttribute('aria-expanded', 'true');
+    open = s;
+    stars[0].classList.remove('hint');
+  }
+  stars.forEach(function (s) {
+    s.hidden = false;
+    s.addEventListener('click', function () { open === s ? close(false) : show(s); });
+  });
+  if (hint) hint.hidden = false;
+  card.querySelector('.ask-x').addEventListener('click', function () { close(true); });
+  card.addEventListener('click', function (e) { if (e.target.tagName === 'A' && e.target.getAttribute('href').charAt(0) === '#') close(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) close(true); });
 })();
 </script>
 <script>
