@@ -1,0 +1,4 @@
+# GitHub Pages settings for psychrun.com.
+# Files listed here stay in the repository but are not published on the website.
+exclude:
+  - SYNC-STEPS.md
