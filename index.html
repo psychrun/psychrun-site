@@ -1116,7 +1116,13 @@ addEventListener('beforeprint', function () {
     moonG.appendChild(el('circle', { r: 30, fill: 'url(#g-orb)', opacity: .22 }));
     moonG.appendChild(el('circle', { 'class': 'earthshine', r: r }));
     moonG.appendChild(el('path', { d: 'M0 ' + -r + 'A' + r + ' ' + r + ' 0 0 1 0 ' + r + 'A' + k.toFixed(2) + ' ' + r + ' 0 0 ' + sweep + ' 0 ' + -r + 'Z', fill: '#E9DFC6', transform: 'rotate(' + ang.toFixed(1) + ')' }));
-    moonG.setAttribute('transform', 'translate(' + Math.max(24, Math.min(496, xy.x)).toFixed(1) + ' ' + Math.max(22, Math.min(xy.y, 300)).toFixed(1) + ')');
+    // Keep the moon clear of the Keeper's six question stars so they always read and stay easy to tap: nudge it outwards if it would cover one
+    var mx = Math.max(24, Math.min(496, xy.x)), my = Math.max(22, Math.min(xy.y, 300));
+    for (var it = 0; it < 6; it++) [].forEach.call(scene.querySelectorAll('.cstar'), function (c) {
+      var cx = +c.getAttribute('cx'), cy = +c.getAttribute('cy'), dx = mx - cx, dy = my - cy, dd = Math.sqrt(dx * dx + dy * dy) || 1;
+      if (dd < 30) { mx = cx + dx / dd * 30; my = cy + dy / dd * 30; }
+    });
+    moonG.setAttribute('transform', 'translate(' + mx.toFixed(1) + ' ' + my.toFixed(1) + ')');
     moonG.classList.toggle('down', !up);
     scene.classList.add('live');
     window.psSky = { stars: out, moon: up ? xy : null };
