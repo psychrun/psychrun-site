@@ -213,6 +213,8 @@
   .note dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:15.5px}
   .note dt{color:var(--accent-2);font-weight:600}
   .note dd{color:var(--ink-2);margin:0}
+  .note .read{margin-top:auto;padding-top:4px;font-size:14.5px;font-weight:600}
+  @media(min-width:1100px){.notes{grid-template-columns:repeat(3,minmax(0,1fr))}.note{padding:24px}.note .fig{font-size:38px}}
   @media(max-width:760px){.notes{grid-template-columns:1fr}.note{padding:24px}}
 
   /* The traced line: one dashed line down the page, a ring where each section begins, a star for each role */
@@ -541,17 +543,25 @@
 
 <section id="notes">
   <div class="sec">
-    <div><h2>Field notes</h2><p class="lead">Two fixes, written up: the problem, what I did, and what changed.</p></div>
+    <div><h2>Field notes</h2><p class="lead">Three fixes, written up: the problem, what I did, and what changed. <a href="/notes/">Read them in full</a>.</p></div>
     <div class="notes">
       <article class="note">
         <p class="fig">70% → 98%</p>
         <h3>Getting a Teradata batch back on time</h3>
         <dl><dt>Problem</dt><dd>The nightly batch for a vehicle manufacturer's warehouse met its SLA only seven nights in ten.</dd><dt>Approach</dt><dd>Parameter optimisation, query tuning, process fixes, and ServiceNow alert automation so misses were caught early.</dd><dt>Impact</dt><dd>98% SLA within three months, with fewer escalations.</dd></dl>
+        <p class="read"><a href="/notes/#batch-sla">Read the full note<span class="sr-only"> on the Teradata batch</span> →</a></p>
       </article>
       <article class="note">
         <p class="fig">6–8 h → 1–2 h</p>
         <h3>Cutting catalog scans from a night to an hour or two</h3>
         <dl><dt>Problem</dt><dd>Informatica EDC scans on the heaviest databases, among 12M metadata assets, ran six to eight hours.</dd><dt>Approach</dt><dd>Reworked the scanning strategy across remote agents in ten countries.</dd><dt>Impact</dt><dd>Scans on those databases down to one to two hours.</dd></dl>
+        <p class="read"><a href="/notes/#catalog-scans">Read the full note<span class="sr-only"> on catalog scans</span> →</a></p>
+      </article>
+      <article class="note">
+        <p class="fig">3 days, not 5</p>
+        <h3>Moving a warehouse to the cloud ahead of plan</h3>
+        <dl><dt>Problem</dt><dd>On-premise Teradata and PowerCenter had to move to Teradata Cloud and Informatica Cloud.</dd><dt>Approach</dt><dd>Led the move, the last of three migrations on that estate after two PowerCenter upgrades.</dd><dt>Impact</dt><dd>Done in three days against a five-day plan.</dd></dl>
+        <p class="read"><a href="/notes/#cloud-migration">Read the full note<span class="sr-only"> on the cloud migration</span> →</a></p>
       </article>
     </div>
   </div>

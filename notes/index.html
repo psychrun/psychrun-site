@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field notes — Saikiran Chennuri</title>
+<meta name="description" content="Three fixes written up in full by Saikiran Chennuri: a Teradata batch SLA from 70% to 98%, catalog scans from 6–8 hours to 1–2, and a cloud migration in three days against a five-day plan.">
+<link rel="canonical" href="https://psychrun.com/notes/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#080D0E">
+<meta name="author" content="Saikiran Chennuri">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://psychrun.com/notes/">
+<meta property="og:title" content="Field notes — Saikiran Chennuri">
+<meta property="og:description" content="Three fixes, written up in full: the problem, what I did, and what changed.">
+<meta property="og:image" content="https://psychrun.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Field notes — Saikiran Chennuri">
+<meta name="twitter:description" content="Three fixes, written up in full: the problem, what I did, and what changed.">
+<meta name="twitter:image" content="https://psychrun.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Field notes: the same night sky as the home page (day colours while it is day in Hyderabad),
+     with one traced line running down through the three notes. */
+  :root{
+    --bg:#12302A; --bar:#080D0E; --panel:#183A32; --ink:#F4F1E6; --ink-2:#CBD8D1; --ink-3:#93AAA0; --line:rgba(143,167,156,.26);
+    --accent:#C2A264; --accent-2:#E2C482; --on-accent:#12302A;
+    --display:"Cormorant Garamond",Georgia,serif; --sans:"Manrope",system-ui,sans-serif;
+    --pad:32px; --gut:56px; --lx:8px;
+    --star:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+  }
+  html[data-sky="day"]{
+    --bg:#ECE7F6; --bar:#CFE0F7; --panel:#E4E0F4; --ink:#2B2640; --ink-2:#463F5E; --ink-3:#544D6E; --line:rgba(43,38,64,.2);
+    --accent:#8A6A2E; --accent-2:#6F5219; --on-accent:#FFFFFF;
+  }
+  @media(max-width:720px){:root{--pad:20px;--gut:34px;--lx:6px}}
+
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;transition:background-color 1.6s ease,color 1.6s ease}
+  html::before,html::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;transition:opacity 1.6s ease}
+  html::before{background:linear-gradient(180deg,#05080A 0%,rgba(5,8,10,.84) 30%,rgba(5,8,10,0) 100%)}
+  html::after{background:linear-gradient(180deg,#A9CDF5 0%,rgba(169,205,245,.72) 35%,rgba(169,205,245,0) 100%);opacity:0}
+  html[data-sky="day"]::before{opacity:0}
+  html[data-sky="day"]::after{opacity:1}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;transition:opacity 1.6s ease;background-size:560px 560px;
+    background-image:
+      radial-gradient(1.3px 1.3px at 42px 68px,#DCE6E0 50%,transparent 52%),
+      radial-gradient(1px 1px at 151px 212px,#DCE6E0 50%,transparent 52%),
+      radial-gradient(1.5px 1.5px at 248px 96px,#E2C482 50%,transparent 52%),
+      radial-gradient(1px 1px at 331px 318px,#DCE6E0 50%,transparent 52%),
+      radial-gradient(1.2px 1.2px at 420px 44px,#DCE6E0 50%,transparent 52%),
+      radial-gradient(1px 1px at 508px 236px,#DCE6E0 50%,transparent 52%),
+      radial-gradient(1.4px 1.4px at 96px 432px,#DCE6E0 50%,transparent 52%),
+      radial-gradient(1px 1px at 286px 498px,#E2C482 50%,transparent 52%),
+      radial-gradient(1.2px 1.2px at 462px 452px,#DCE6E0 50%,transparent 52%)}
+  html[data-sky="day"] body::before{opacity:0}
+  a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .15s,color .15s}
+  a:hover{border-bottom-color:var(--ink)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;border:0;border-radius:8px;background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:600}
+  .skip:focus{top:12px}
+  main:focus{outline:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 var(--pad)}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}html::before,html::after,body,body::before,.topbar{transition:none!important}}
+
+  /* Sticky header */
+  .topbar{position:sticky;top:0;z-index:50;background:var(--bar);background:color-mix(in srgb,var(--bar) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:background-color 1.6s ease}
+  header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:10px 0}
+  header .brand{font-family:var(--display);font-size:22px;font-weight:500;white-space:nowrap;border:0}
+  header nav{display:flex;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  header nav::-webkit-scrollbar{display:none}
+  header nav a{margin-left:26px;padding:10px 0;font-size:14px;font-weight:500;color:var(--ink-3);border:0}
+  header nav a:first-child{margin-left:0}
+  header nav a:hover{color:var(--ink)}
+  @media(max-width:720px){
+    html{scroll-padding-top:16px}
+    .topbar{position:relative}
+    header{flex-direction:column;align-items:flex-start;gap:2px;padding:12px 0 6px}header .brand{font-size:19px}
+    header nav{flex-wrap:wrap;overflow:visible;white-space:normal;column-gap:18px}
+    header nav a{margin-left:0;padding:8px 0;font-size:13.5px}
+  }
+
+  /* Intro */
+  .intro{padding:72px 0 40px}
+  .intro .eyebrow{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-2)}
+  .intro h1{margin-top:14px;font-family:var(--display);font-weight:400;font-size:clamp(44px,6vw,78px);line-height:1;letter-spacing:-.02em;max-width:14ch}
+  .intro h1 i{font-style:italic;color:var(--accent)}
+  .intro p{margin-top:24px;max-width:56ch;color:var(--ink-2);font-size:18px}
+  .toc{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .toc a{display:block;height:100%;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--panel) 55%,transparent)}
+  .toc a:hover{border-color:var(--accent)}
+  .toc b{display:block;font-family:var(--display);font-weight:500;font-size:26px;line-height:1.1;color:var(--accent-2);white-space:nowrap}
+  .toc span{display:block;margin-top:6px;font-size:14.5px;color:var(--ink-2)}
+  @media(max-width:760px){.toc{grid-template-columns:1fr}}
+
+  /* The traced line, with a ring where each note begins */
+  .trace{position:relative}
+  .trace::before{content:"";position:absolute;left:calc(var(--pad) + var(--lx));top:0;bottom:0;border-left:1px dashed var(--accent);opacity:.75}
+  article{position:relative;padding:72px 0 72px var(--gut);max-width:calc(74ch + var(--gut))}
+  article::before{content:"";position:absolute;left:calc(var(--lx) - 6px);top:80px;margin-left:2px;width:9px;height:9px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 0 5px rgba(194,162,100,.22)}
+  article .when{color:var(--ink-3);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+  article h2{margin-top:10px;font-family:var(--display);font-weight:400;font-size:clamp(36px,4.6vw,56px);line-height:1.04;letter-spacing:-.015em}
+  article .fig{margin-top:18px;font-family:var(--display);font-size:clamp(40px,5vw,60px);line-height:1;color:var(--accent-2)}
+  article .fig small{display:block;margin-top:8px;font-family:var(--sans);font-size:14.5px;line-height:1.4;color:var(--ink-3)}
+  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:30px 0 8px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--line)}
+  .facts div{padding:14px 16px;background:var(--panel);transition:background-color 1.6s ease}
+  .facts dt{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2)}
+  .facts dd{margin:4px 0 0;font-size:15px;color:var(--ink-2)}
+  @media(max-width:640px){.facts{grid-template-columns:1fr}}
+  article h3{margin-top:34px;font-family:var(--display);font-weight:500;font-size:28px;line-height:1.15}
+  article h3+p,article h3+ol{margin-top:10px}
+  article p{color:var(--ink-2)}
+  article p+p{margin-top:12px}
+  article ol{padding-left:0;list-style:none;counter-reset:step;display:grid;gap:12px}
+  article ol li{position:relative;padding-left:34px;color:var(--ink-2);counter-increment:step}
+  article ol li::before{content:counter(step);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;border:1px solid var(--accent);color:var(--accent-2);font-size:12px;font-weight:600;line-height:20px;text-align:center}
+  article ol li b{color:var(--ink);font-weight:600}
+  .lesson{margin-top:30px;padding:18px 20px;border-left:2px solid var(--accent);background:color-mix(in srgb,var(--panel) 60%,transparent);border-radius:0 12px 12px 0;font-family:var(--display);font-style:italic;font-size:22px;line-height:1.35;color:var(--ink)}
+  .back{margin-top:26px;font-size:14px;font-weight:600}
+  @media(max-width:860px){article{padding:56px 0 56px var(--gut)}article::before{top:64px}}
+
+  /* DRAFT ONLY: open questions and guesses, removed before this goes live */
+  .draft-banner{margin:24px 0 0;padding:14px 18px;border:1.5px dashed var(--accent);border-radius:12px;font-size:15px;color:var(--ink-2)}
+  .draft-banner b{color:var(--accent-2)}
+  .gap{display:block;margin-top:10px;padding:10px 14px;border:1.5px dashed #D98C6A;border-radius:10px;font-size:14.5px;font-style:normal;font-family:var(--sans);color:var(--ink-2);background:rgba(217,140,106,.08)}
+  .gap::before{content:"Ask " attr(data-q) " · ";font-weight:700;color:#D98C6A}
+  .guess{border-bottom:1.5px dashed #D98C6A;background:rgba(217,140,106,.1)}
+  .guess::after{content:" (guess " attr(data-q) ")";font-size:12px;font-weight:700;color:#D98C6A}
+  html[data-sky="day"] .gap::before,html[data-sky="day"] .guess::after{color:#A4502C}
+  html[data-sky="day"] .gap,html[data-sky="day"] .guess{border-color:#A4502C}
+
+  /* Closing */
+  .closing{margin-top:40px;padding:72px 24px 64px;background:#0D2520;color:#F4F1E6;text-align:center}
+  .closing h2{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(28px,4vw,42px);line-height:1.15;max-width:18em;margin:0 auto 14px;text-wrap:balance}
+  .closing p{max-width:46ch;margin:0 auto 26px;color:#CBD8D1}
+  .closing .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .closing .actions a{font-size:14.5px;font-weight:600;line-height:1;padding:16px 26px;border:0;border-radius:999px}
+  .closing .primary{background:#C2A264;color:#12302A}
+  .closing .primary:hover{filter:brightness(1.1)}
+  .closing .ghost{color:#F4F1E6;box-shadow:inset 0 0 0 1px rgba(244,241,230,.35)}
+  .closing .ghost:hover{background:rgba(244,241,230,.07)}
+  footer{max-width:1140px;margin:0 auto;padding:22px var(--pad) 30px;border-top:1px solid rgba(143,167,156,.26);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:#93AAA0;font-size:13.5px}
+  .closing-foot{background:#0D2520;margin-top:-1px}
+  footer a{border:0;color:#C2A264}
+
+  @media print{
+    :root,html[data-sky="day"]{--bg:#fff;--panel:#fff;--ink:#000;--ink-2:#1a1a1a;--ink-3:#444;--line:#bbb;--accent:#000;--accent-2:#000}
+    html::before,html::after,body::before,.topbar,.toc,.closing .actions,.back{display:none!important}
+    body{background:#fff;font-size:12pt}
+    .closing,.closing-foot{background:none;color:#000}
+    .closing p,footer{color:#444}
+    article{padding:26px 0 26px var(--gut);break-inside:avoid-page}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/">Saikiran Chennuri</a>
+      <nav aria-label="Field notes"><a href="#batch-sla">Batch SLA</a><a href="#catalog-scans">Catalog scans</a><a href="#cloud-migration">Cloud migration</a><a href="/">Home</a></nav>
+    </header>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+
+<div class="wrap">
+  <div class="intro">
+    <p class="eyebrow">Field notes</p>
+    <h1>Three fixes, written up <i>in full.</i></h1>
+    <p>Each one starts with what was going wrong, then what I did and what changed. The numbers are the ones I can stand behind.</p>
+    <p class="draft-banner"><b>Draft for review.</b> Dashed orange boxes are questions for you (Q1 to Q12), and dashed underlines are my guesses. Nothing marked goes live until you've answered or confirmed it.</p>
+    <ul class="toc">
+      <li><a href="#batch-sla"><b>70% → 98%</b><span>Getting a Teradata batch back on time</span></a></li>
+      <li><a href="#catalog-scans"><b>6–8 h → 1–2 h</b><span>Cutting catalog scans from a night to an hour or two</span></a></li>
+      <li><a href="#cloud-migration"><b>3 days, not 5</b><span>Moving a warehouse to the cloud ahead of plan</span></a></li>
+    </ul>
+  </div>
+</div>
+
+<div class="wrap trace">
+
+<article id="batch-sla" aria-labelledby="batch-sla-t">
+  <p class="when">Cognizant · 2021–2022 · Vehicle manufacturer</p>
+  <h2 id="batch-sla-t">Getting a Teradata batch back on time</h2>
+  <p class="fig">70% → 98%<small>nights the batch met its SLA, within three months</small></p>
+  <dl class="facts">
+    <div><dt>My role</dt><dd>Operations Lead</dd></div>
+    <div><dt>Team</dt><dd>12–15 people</dd></div>
+    <div><dt>Estate</dt><dd>Teradata warehouse fed by Informatica PowerCenter</dd></div>
+  </dl>
+
+  <h3>The problem</h3>
+  <p>The nightly batch for the warehouse met its SLA only seven nights in ten, and the misses turned into escalations.</p>
+  <p class="gap" data-q="Q1">What did the SLA promise, and to whom? For example "data loaded by 6 am for the reporting teams". And what did a miss cost them?</p>
+  <p class="gap" data-q="Q2">Were there two or three jobs that caused most of the misses, or was it spread across the whole batch?</p>
+
+  <h3>What I did</h3>
+  <p>I led a 12–15 member team covering system health, batch execution, database administration and deployments. The fix came in four parts.</p>
+  <ol>
+    <li><b>Parameter optimisation.</b> Tuned the settings that the batch ran with. <span class="gap" data-q="Q3">Which parameters, roughly? Session or workflow settings in PowerCenter, Teradata settings, or both?</span></li>
+    <li><b>Query tuning.</b> Reworked the slowest queries in the run. <span class="gap" data-q="Q4">One example of a query you tuned and what you changed.</span></li>
+    <li><b>Process fixes.</b> Changed how the run was handled night to night. <span class="gap" data-q="Q5">What changed in the process? For example scheduling, dependencies, restarts or hand-offs.</span></li>
+    <li><b>ServiceNow alert automation.</b> Added automated alerts so a slipping job was caught early instead of after the SLA had already passed. <span class="guess" data-q="G1">Alerts raised a ServiceNow ticket to the on-call person when a job ran late or failed</span></li>
+  </ol>
+  <p>Alongside it, I represented the team in the daily Scrum and ran the critical batch releases myself.</p>
+
+  <h3>What changed</h3>
+  <p>The SLA went from 70% to 98% within three months, with fewer misses and fewer escalations.</p>
+  <p class="gap" data-q="Q6">Did 98% hold after the three months? Any number on escalations, or how the client reacted? (Was the Cognizant Silver Award in 2022 for this?)</p>
+  <p class="lesson"><span class="guess" data-q="G2">A late batch is rarely one slow job. It is a run nobody is watching closely enough to catch early.</span></p>
+  <p class="back"><a href="/#notes">Back to the home page</a></p>
+</article>
+
+<article id="catalog-scans" aria-labelledby="catalog-scans-t">
+  <p class="when">Tata Consultancy Services · 2022–2026 · Pan-European insurance group</p>
+  <h2 id="catalog-scans-t">Cutting catalog scans from a night to an hour or two</h2>
+  <p class="fig">6–8 h → 1–2 h<small>scan time on the heaviest databases</small></p>
+  <dl class="facts">
+    <div><dt>My role</dt><dd>Lead EDC Developer</dd></div>
+    <div><dt>Scale</dt><dd>12M metadata assets, 700 application connections</dd></div>
+    <div><dt>Reach</dt><dd>Ten countries, nine database technologies</dd></div>
+  </dl>
+
+  <h3>The problem</h3>
+  <p>The programme used Informatica Enterprise Data Catalog to find and classify personal data for GDPR across ten countries, with remote agents scanning each region and curated metadata flowing on into Collibra. On the heaviest databases, a single scan ran six to eight hours.</p>
+  <p class="gap" data-q="Q7">Why did that hurt? For example scans overrunning their window, blocking other scans, or GDPR reports going out on stale metadata.</p>
+  <p class="gap" data-q="Q8">Which databases or technologies were the heaviest? A type is enough, for example "Oracle and SAP HANA", no client names.</p>
+
+  <h3>What I did</h3>
+  <p>I reworked the scanning strategy for those databases across the remote agents.</p>
+  <p class="gap" data-q="Q9">This is the heart of the story and the site doesn't say what you changed. What did the new strategy do? For example splitting one big resource into smaller ones, filtering schemas, moving to incremental scans, changing schedules, or how work was spread across the agents.</p>
+
+  <h3>What changed</h3>
+  <p>Scans on the heaviest databases came down from six to eight hours to one to two.</p>
+  <p class="gap" data-q="Q10">What did the time you got back make possible? For example more frequent scans, fresher GDPR reporting, or room to onboard more sources.</p>
+  <p>The same estate later ran on one person: as the team wound down from six to one, I kept the catalog running end to end until the project's sunset.</p>
+  <p class="lesson"><span class="guess" data-q="G3">A scan that takes all night is usually trying to read everything at once.</span></p>
+  <p class="back"><a href="/#notes">Back to the home page</a></p>
+</article>
+
+<article id="cloud-migration" aria-labelledby="cloud-migration-t">
+  <p class="when">Cognizant · 2021–2022 · Vehicle manufacturer</p>
+  <h2 id="cloud-migration-t">Moving a warehouse to the cloud ahead of plan</h2>
+  <p class="fig">3 days, not 5<small>on-premise to Teradata Cloud and Informatica Cloud</small></p>
+  <dl class="facts">
+    <div><dt>My role</dt><dd>Led the migration</dd></div>
+    <div><dt>Moved</dt><dd>Teradata and Informatica PowerCenter, on-premise</dd></div>
+    <div><dt>To</dt><dd>Teradata Cloud and Informatica Cloud</dd></div>
+  </dl>
+
+  <h3>The problem</h3>
+  <p>The same warehouse had to leave its on-premise home for Teradata Cloud and Informatica Cloud. The plan allowed five days for the move.</p>
+  <p class="gap" data-q="Q11">What did the five days cover? Was the warehouse down for the move, and did the nightly batch have to keep running through it?</p>
+
+  <h3>What I did</h3>
+  <p>It was the last of three migrations I led on that estate. The first two upgraded PowerCenter from 9.x to 10.x, <span class="guess" data-q="G4">so by the time of the cloud move the team had already rehearsed cutovers on this exact estate twice</span>.</p>
+  <p class="gap" data-q="Q12">What let you finish two days early? For example a runbook from the upgrades, running steps in parallel, testing before the cutover, or a smaller scope than planned.</p>
+
+  <h3>What changed</h3>
+  <p>The migration was done in three days against a five-day plan.</p>
+  <p class="lesson"><span class="guess" data-q="G5">The fastest migration is the one you've already practised.</span></p>
+  <p class="back"><a href="/#notes">Back to the home page</a></p>
+</article>
+
+</div>
+
+</main>
+
+<section class="closing" aria-labelledby="closing-t">
+  <h2 id="closing-t">Got a batch, a catalog or a migration that needs an owner?</h2>
+  <p>Always happy to talk catalogs, lineage, and getting data ready for AI.</p>
+  <div class="actions">
+    <a class="primary" href="mailto:hello@psychrun.com?subject=About%20your%20field%20notes">Email me</a>
+    <a class="ghost" href="https://www.linkedin.com/in/PSYCHRUN" rel="me noopener" target="_blank">Connect on LinkedIn</a>
+  </div>
+</section>
+<div class="closing-foot">
+  <footer>
+    <span>Saikiran Chennuri, Hyderabad · <a href="/">psychrun.com</a></span>
+    <span>Updated Nov 2026</span>
+  </footer>
+</div>
+
+<script>
+/* The page wears the home page's sky: day colours while it is day in Hyderabad (IST), night otherwise.
+   Testing: ?sky=day or ?sky=night forces one. Without scripts the page stays in night colours. */
+(function () {
+  var LAT = 17.385, LON = 78.4867, IST = 330, rad = Math.PI / 180;
+  var force = (new URLSearchParams(location.search).get('sky') || '').toLowerCase();
+  function update() {
+    var ist = new Date(Date.now() + IST * 6e4), m = ist.getUTCHours() * 60 + ist.getUTCMinutes();
+    var n = Math.floor((ist - Date.UTC(ist.getUTCFullYear(), 0, 1)) / 864e5) + 1, g = 2 * Math.PI / 365 * (n - 1);
+    var eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+    var dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+    var ha = Math.acos(Math.cos(90.833 * rad) / (Math.cos(LAT * rad) * Math.cos(dec)) - Math.tan(LAT * rad) * Math.tan(dec)) / rad;
+    var rise = 720 - 4 * (LON + ha) - eq + IST, set = 720 - 4 * (LON - ha) - eq + IST;
+    var day = force ? force === 'day' : (m > rise + 15 && m < set - 15);
+    document.documentElement.setAttribute('data-sky', day ? 'day' : 'night');
+    var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', day ? '#CFE0F7' : '#080D0E');
+  }
+  update();
+  if (!force) setInterval(update, 60000);
+})();
+</script>
+
+<script data-goatcounter="https://psychrun.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
