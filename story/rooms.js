@@ -72,7 +72,10 @@
   /* ----------------------------------------------------------------- rail */
   var rail = document.createElement('nav');
   rail.className = 'rooms-rail';
-  rail.setAttribute('aria-label', 'Rooms');
+  rail.setAttribute('aria-label', 'Chapters');
+  var railHead = document.createElement('span');
+  railHead.className = 'rail-head'; railHead.setAttribute('aria-hidden', 'true'); railHead.textContent = 'Chapters';
+  rail.appendChild(railHead);
   var ol = document.createElement('ol');
   var labelEl = document.createElement('span');
   labelEl.className = 'rail-label';
@@ -95,8 +98,9 @@
     });
   });
   rail.appendChild(ol);
+  rail.addEventListener('focusin', function () { root.classList.remove('rooms-tucked'); });
   rail.appendChild(labelEl);
-  rail.title = 'Rooms unlock as you read. Keys: ] next room, [ previous room, M sound.';
+  rail.title = 'Chapters unlock as you read. Keys: ] next chapter, [ previous chapter, M sound.';
 
   function paintLink(r, here) {
     var a = r.link;
@@ -287,18 +291,30 @@
   var visiblePanels = new Set();
   var sky = null, skyFar = null, skyNear = null;
 
+  var lastY = 0;
   function frame() {
     ticking = false;
     var y = window.scrollY || window.pageYOffset;
+
+    /* Read every position first, then write, so the browser lays the page out once per frame. */
+    var tops = rooms.map(function (r) { return r.sec.getBoundingClientRect().top; });
+    var doorTops = rooms.map(function (r) { return r.door ? r.door.getBoundingClientRect().top : 0; });
+    var panelOffs = [];
+    if (motion) visiblePanels.forEach(function (p) { var b = p.getBoundingClientRect(); panelOffs.push([p, (b.top + b.height / 2) - vh / 2]); });
+
+    /* The rail and sound button tuck away while you read down, and come back when you scroll up. */
+    if (y > lastY + 8 && y > vh * 0.5) root.classList.add('rooms-tucked');
+    else if (y < lastY - 8 || y < vh * 0.5) root.classList.remove('rooms-tucked');
+    if (Math.abs(y - lastY) > 8) lastY = y;
 
     /* Which room are we in; unlock each door as its title reaches the reading line. */
     var idx = 0;
     for (var i = 0; i < rooms.length; i++) {
       var r = rooms[i];
-      var top = r.sec.getBoundingClientRect().top;
+      var top = tops[i];
       if (top <= vh * 0.45) idx = i;
       if (r.door) {
-        var dt = r.door.getBoundingClientRect().top;
+        var dt = doorTops[i];
         if (motion) {
           /* The door swings with the scroll, so it closes again if you scroll back up. */
           var open = dt <= -200 ? 1 : Math.min(1, Math.max(0, (vh * 0.92 - dt) / (vh * 0.4)));
@@ -323,18 +339,10 @@
 
     if (!motion) return;
 
-    /* Parallax: background dust, cover wall, and layers inside visible panels. */
-    if (skyFar) {
-      skyFar.style.transform = 'translate3d(0,' + (-(y * 0.06) % 240).toFixed(1) + 'px,0)';
-      skyNear.style.transform = 'translate3d(0,' + (-(y * 0.16) % 360).toFixed(1) + 'px,0)';
-    }
+    /* Parallax: the cover wall and layers inside visible panels (the dust stays still). */
     if (y < vh * 1.2) wallGrid.style.transform = 'translate3d(0,' + (y * 0.35).toFixed(1) + 'px,0) scale(' + (1 + y / vh * 0.08).toFixed(3) + ')';
 
-    visiblePanels.forEach(function (p) {
-      var b = p.getBoundingClientRect();
-      var off = (b.top + b.height / 2) - vh / 2;
-      p.style.setProperty('--py', off.toFixed(0));
-    });
+    panelOffs.forEach(function (po) { po[0].style.setProperty('--py', po[1].toFixed(0)); });
   }
 
   function requestFrame() {

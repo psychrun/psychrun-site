@@ -16,6 +16,9 @@
 .rooms-sound:hover { color: #f4ecd8; border-color: #8a8f9c; }
 .rooms-sound[aria-pressed="true"] { color: #e8b923; border-color: #e8b923; }
 .rooms-sound svg { width: 16px; height: 16px; flex: 0 0 auto; }
+.rooms-sound, .rooms-rail { transition: transform .3s ease, opacity .3s ease; }
+.rooms-tucked .rooms-rail { transform: translate(-50%, calc(100% + 24px)); }
+.rooms-tucked .rooms-sound { transform: translateY(calc(-100% - 24px)); opacity: 0; }
 .rooms-sound .wave { opacity: 0; }
 .rooms-sound[aria-pressed="true"] .wave { opacity: 1; }
 .rooms-sound[aria-pressed="true"] .mute { opacity: 0; }
@@ -35,6 +38,13 @@
   background: #14213d; border: 2px solid #2b2f3a; border-bottom-width: 3px;
   border-radius: 2px 2px 0 0;
   transition: background-color .3s, border-color .3s, box-shadow .3s;
+}
+.rooms-rail a::before { /* a bigger target than the little door */
+  content: ""; position: absolute; left: -3px; right: -3px; top: -12px; bottom: -12px;
+}
+.rooms-rail .rail-head {
+  font-family: 'Special Elite', 'Courier New', monospace; color: #8a8f9c;
+  font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
 }
 .rooms-rail a::after { /* knob */
   content: ""; position: absolute; right: 2px; top: 9px;
@@ -102,7 +112,7 @@ html:not(.fx) .room-door { --open: 0.85 !important; }
 }
 .door-wall .grid {
   display: grid; grid-template-columns: repeat(7, 34px); gap: 22px 18px;
-  opacity: 0.3;
+  opacity: 0.14;
 }
 .door-wall i {
   display: block; width: 34px; height: 54px; position: relative;
@@ -141,16 +151,16 @@ html:not(.fx) .room-door { --open: 0.85 !important; }
 
 /* ================= MOTION (only when html.fx) ================= */
 .fx .room-panel {
-  opacity: 0; translate: 0 48px;
-  transition: opacity .8s ease, translate .9s cubic-bezier(.2,.75,.2,1);
+  opacity: 0; translate: 0 24px;
+  transition: opacity .4s ease, translate .5s cubic-bezier(.2,.75,.2,1);
 }
 .fx .room-panel.in { opacity: 1; translate: 0 0; }
 
 .fx .room-panel .bubble,
 .fx .room-panel .caption:not(.top) {
-  opacity: 0; translate: 0 14px;
-  transition: opacity .55s ease, translate .6s cubic-bezier(.2,.75,.2,1);
-  transition-delay: calc(var(--i, 0) * 140ms + 300ms);
+  opacity: 0; translate: 0 8px;
+  transition: opacity .3s ease, translate .35s cubic-bezier(.2,.75,.2,1);
+  transition-delay: min(calc(var(--i, 0) * 40ms + 60ms), 150ms);
 }
 .fx .room-panel.in .bubble,
 .fx .room-panel.in .caption:not(.top) { opacity: 1; translate: 0 0; }
@@ -158,35 +168,30 @@ html:not(.fx) .room-door { --open: 0.85 !important; }
 .fx .room-panel .sfx {
   opacity: 0; scale: 1.9;
   transition: opacity .2s ease, scale .45s cubic-bezier(.3,1.6,.45,1);
-  transition-delay: calc(var(--i, 0) * 140ms + 300ms);
+  transition-delay: min(calc(var(--i, 0) * 40ms + 60ms), 150ms);
 }
 .fx .room-panel.in .sfx { opacity: 1; scale: 1; }
 
 /* Parallax inside panels: rooms.js sets --py (px offset from viewport centre). */
 .fx .room-panel .figure-row { translate: 0 clamp(-14px, calc(var(--py, 0) * var(--pk, 1) * -0.04px), 14px); }
 .fx .room-panel .glow       { translate: 0 calc(var(--py, 0) * var(--pk, 1) * 0.12px); }
-.fx .room-panel .sfx        { translate: 0 clamp(-12px, calc(var(--py, 0) * var(--pk, 1) * -0.03px), 12px); }
 /* Words always sit above the moving art. */
 .fx .room-panel .caption:not(.top) { position: relative; }
 .fx .room-panel .caption, .fx .room-panel .bubble { z-index: 2; }
+.room-panel .sfx { position: relative; z-index: 3; }
 .fx .door-wall .grid        { will-change: transform; }
 
-.fx .chapter-head .chapter-kicker,
-.fx .chapter-head .chapter-title,
-.fx .chapter-head .chapter-sub {
-  opacity: 0.25; transition: opacity .6s ease;
-}
-.fx .chapter-head.unlocked .chapter-kicker,
-.fx .chapter-head.unlocked .chapter-title,
-.fx .chapter-head.unlocked .chapter-sub { opacity: 1; }
 
 @media (max-width: 760px) {
   .rooms-rail { padding: 6px 12px; gap: 8px; }
   .rooms-rail ol { gap: 3px; }
   .rooms-rail a { width: 12px; height: 19px; }
   .rooms-rail a::after { top: 7px; }
-  .rooms-rail .rail-label { display: none; }
-  .rooms-sound { top: 10px; right: 10px; padding: 6px 11px 6px 9px; font-size: 0.72rem; }
+  .rooms-rail .rail-label, .rooms-rail .rail-head { display: none; }
+  .rooms-rail { background: #0b0b0f; }
+  .rooms-sound { top: 8px; right: 8px; width: 44px; height: 44px; padding: 0; justify-content: center; background: #0b0b0f; }
+  .rooms-sound span { display: none; }
+  .rooms-sound svg { width: 18px; height: 18px; }
   .door-wall .grid { grid-template-columns: repeat(7, 24px); gap: 16px 12px; }
   .door-wall i { width: 24px; height: 38px; }
   .door-wall i::after { top: 18px; right: 4px; }
