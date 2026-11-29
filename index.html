@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#080D0E">
 <meta name="author" content="Saikiran Chennuri">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="psychrun.com">
 <meta property="og:url" content="https://psychrun.com/">
 <meta property="og:image" content="https://psychrun.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +24,7 @@
 <meta property="og:description" content="Data you can trace, name, and answer for. Data Owner, Hyderabad.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;500;600&family=Bangers&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* One night, one line.
      The whole page shares the hero's sky: night colours by default, a light lavender set while it is day in Hyderabad
@@ -44,7 +45,7 @@
 
   *{box-sizing:border-box;margin:0}
   html{scroll-behavior:smooth;scroll-padding-top:76px}
-  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;transition:background-color 1.6s ease,color 1.6s ease}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased;transition:background-color 1.6s ease,color 1.6s ease}
   /* Two skies over the page colour, fixed to the window so the top of the screen is always sky:
      at night black sky settles into green; by day blue sky settles into lavender. They cross-fade with the hour. */
   html::before,html::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;transition:opacity 1.6s ease}
@@ -74,14 +75,15 @@
   .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   main:focus{outline:none}
   .wrap{max-width:1140px;margin:0 auto;padding:0 var(--pad)}
+  h1,h2,h3{text-wrap:balance}
 
   /* Sticky header */
   .topbar{position:sticky;top:0;z-index:50;background:var(--bar);background:color-mix(in srgb,var(--bar) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:background-color 1.6s ease}
   header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:10px 0}
-  header .brand{font-family:var(--display);font-size:22px;font-weight:500;white-space:nowrap}
+  header .brand{font-family:var(--display);font-size:22px;font-weight:500;white-space:nowrap;border:0}
   header nav{display:flex;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
   header nav::-webkit-scrollbar{display:none}
-  header nav a{margin-left:26px;padding:10px 0;font-size:14px;font-weight:500;color:var(--ink-3);border:0}
+  header nav a{margin-left:26px;padding:12px 0;font-size:14px;font-weight:500;color:var(--ink-3);border:0}
   header nav a:first-child{margin-left:0}
   header nav a:hover{color:var(--ink)}
   /* Phones: the menu wraps under the name instead of hiding links in a sideways scroll, and the bar scrolls away with the page */
@@ -90,7 +92,7 @@
     .topbar{position:relative}
     header{flex-direction:column;align-items:flex-start;gap:2px;padding:12px 0 6px}header .brand{font-size:19px}
     header nav{flex-wrap:wrap;overflow:visible;white-space:normal;column-gap:18px}
-    header nav a{margin-left:0;padding:8px 0;font-size:13.5px}
+    header nav a{margin-left:0;padding:11px 0;font-size:14px}header nav a.opt{display:none}
   }
 
   /* Hero */
@@ -103,9 +105,12 @@
   .hero h1{font-family:var(--display);font-weight:400;font-size:clamp(46px,6.2vw,84px);line-height:1;letter-spacing:-.02em;max-width:12ch}
   .hero h1 i{font-style:italic;color:var(--accent)}
   .hero .lede{margin-top:28px;max-width:46ch;color:var(--ink-2);font-size:18px}
-  .hero .cta{margin-top:32px;display:flex;gap:26px;align-items:center;font-size:14.5px;font-weight:600}
+  .hero .cta{margin-top:32px;display:flex;gap:26px;align-items:center;font-size:15px;font-weight:600}
   .hero .cta .primary{background:var(--accent);color:var(--on-accent);padding:14px 24px;border:0;border-radius:999px;transition:filter .15s}
   .hero .cta .primary:hover{filter:brightness(1.1)}
+  .hero .cta .ghost{padding:13px 22px;border:0;border-radius:999px;color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 35%,transparent);transition:background .15s}
+  .hero .cta .ghost:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+  .hero .kicker{margin-bottom:20px;font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--accent-2)}
   @media(max-width:860px){.hero{grid-template-columns:1fr;gap:36px;padding:40px 0 60px}}
 
   /* Hero scene */
@@ -128,7 +133,7 @@
   @keyframes blink{0%,92%,100%{opacity:1}95%{opacity:0}}
   @keyframes spark{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-  @media(max-width:860px){.scene{justify-self:start;order:-1;max-width:400px}}
+  @media(max-width:860px){.scene{justify-self:center;max-width:560px}}
   .scene figcaption a{color:inherit}
   @keyframes draw{to{stroke-dashoffset:0}}
   @keyframes appear{to{opacity:1}}
@@ -144,7 +149,8 @@
   .scene .night{opacity:calc((1 - var(--day)) * (1 - var(--warm) * .55));transition:opacity 2s ease}
   .scene .moon{opacity:calc(1 - max(var(--day), var(--warm)));transition:opacity 2s ease}
   .scene .sun{opacity:max(var(--day), var(--warm));transition:opacity 2s ease,transform 2s ease}
-  .scene .sky-time{display:block;margin-top:6px;font-family:var(--sans);font-style:normal;font-size:12.5px;letter-spacing:.02em;color:var(--pale-2);min-height:1.4em}
+  .scene .sky-time span{white-space:nowrap}
+  .scene .sky-time{display:block;margin-top:6px;font-family:var(--sans);font-style:normal;font-size:13px;letter-spacing:.02em;color:var(--pale-2);min-height:1.4em}
   @media(prefers-reduced-motion:reduce){.scene .sky-day,.scene .sky-warm,.scene .night,.scene .moon,.scene .sun{transition:none}}
   .scene path[fill="#17392F"],.scene path[fill="#0D2520"]{transition:fill 1.6s ease}
   html[data-sky="day"] .scene path[fill="#17392F"]{fill:#CFC6E6}
@@ -160,40 +166,41 @@
   /* The Keeper answers: the six constellation stars are buttons that ask a question each (SITE-9).
      Brass dots at night, deep gold by day, so they stay findable when the constellation fades. */
   .sky-stage{position:relative}
-  .ask-star{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .ask-star{position:absolute;z-index:3;width:34px;height:34px;margin:-17px 0 0 -17px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .ask-star::before{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#C2A264;box-shadow:0 0 0 3px rgba(194,162,100,.22),0 0 10px rgba(226,196,130,.55);transition:transform .2s ease,background-color 1.6s ease,box-shadow .2s ease}
   .ask-star:hover::before,.ask-star:focus-visible::before{transform:scale(1.35)}
   .ask-star[aria-expanded="true"]::before{background:#F1DDAE;box-shadow:0 0 0 4px rgba(226,196,130,.4),0 0 16px rgba(241,221,174,.8)}
   .ask-star:focus-visible{outline:2px solid var(--accent);outline-offset:0}
-  html[data-sky="day"] .ask-star::before{background:#8A6A2E;box-shadow:0 0 0 3px rgba(138,106,46,.22),0 0 8px rgba(138,106,46,.35)}
-  html[data-sky="day"] .ask-star[aria-expanded="true"]::before{background:#6F5219;box-shadow:0 0 0 4px rgba(111,82,25,.35)}
+  html[data-sky="day"] .ask-star::before{width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:0;clip-path:var(--star);background:#8A6A2E;box-shadow:none}
+  html[data-sky="day"] .ask-star[aria-expanded="true"]::before{background:#4F3A10;box-shadow:none}
   .ask-star.hint::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;border:1.5px solid var(--accent);animation:ask-pulse 2.2s ease-out infinite}
   @keyframes ask-pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.4);opacity:0}}
-  .ask-card{position:absolute;left:4%;right:4%;bottom:4%;z-index:2;padding:14px 18px 14px;border:1px solid rgba(194,162,100,.45);border-radius:14px;background:rgba(8,18,16,.9);color:#F4F1E6;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .ask-card{position:absolute;left:4%;right:4%;bottom:4%;z-index:4;padding:14px 18px 14px;border:1px solid rgba(194,162,100,.45);border-radius:14px;background:rgba(8,18,16,.9);color:#F4F1E6;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
   .ask-card[hidden]{display:none}
   html[data-sky="day"] .ask-card{background:rgba(255,255,255,.93);color:#2B2640;border-color:rgba(138,106,46,.45);box-shadow:0 10px 30px rgba(43,38,64,.18)}
   .ask-card .ask-q{font-family:var(--display);font-style:italic;font-size:19px;line-height:1.25;color:#E2C482}
   html[data-sky="day"] .ask-card .ask-q{color:#6F5219}
-  .ask-card .ask-a{margin-top:6px;font-size:14.5px;line-height:1.55}
+  .ask-card .ask-a{margin-top:6px;font-size:15px;line-height:1.55}
   .ask-card .ask-more{margin-top:8px;font-size:13px;font-weight:600}
   .ask-card .ask-more a{margin-right:16px}
   .ask-card .ask-x{position:absolute;top:6px;right:8px;width:32px;height:32px;border:0;background:transparent;color:inherit;font-size:20px;line-height:1;cursor:pointer;opacity:.7}
   .ask-card .ask-x:hover{opacity:1}
+  .scene .ask-hint[hidden]{display:none}
   .scene .ask-hint{display:block;margin-top:4px;font-family:var(--sans);font-style:normal;font-size:13px;color:var(--pale-2)}
-  @media(max-width:480px){.ask-star{width:30px;height:30px;margin:-15px 0 0 -15px}.ask-card{left:0;right:0;bottom:0;padding:12px 14px}.ask-card .ask-q{font-size:17px;padding-right:26px}.ask-card .ask-a{font-size:14px}}
+  @media(max-width:480px){.ask-star{width:30px;height:30px;margin:-15px 0 0 -15px}.ask-card{position:relative;left:auto;right:auto;bottom:auto;margin-top:10px;padding:12px 14px}.ask-card .ask-q{font-size:17px;padding-right:26px}.ask-card .ask-a{font-size:14px}}
   @media(prefers-reduced-motion:reduce){.ask-star.hint::after{animation:none;transform:scale(2);opacity:.6}.ask-star::before{transition:none}}
 
   /* Career constellation: each role a star on one line, the next one still dashed */
   .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:36px 0 34px}
   .strip-t{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.1}
-  .strip-sub{color:var(--ink-3);font-size:15.5px;margin-top:4px}
+  .strip-sub{color:var(--ink-3);font-size:16px;margin-top:4px}
   .stars{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
   .stars::before{content:"";position:absolute;left:10%;right:10%;top:13px;border-top:1px solid var(--accent);opacity:.7}
   .stars li{position:relative;padding:0 8px;text-align:center;display:flex;flex-direction:column;align-items:center}
   .stars .pt{display:block;width:26px;height:26px;margin-bottom:14px;background:var(--accent-2);clip-path:var(--star)}
   .stars .cur .pt{width:32px;height:32px;margin:-3px 0 11px}
   .stars .next .pt{background:none;clip-path:none;border:1.5px dashed var(--accent);border-radius:50%;width:22px;height:22px;margin:2px 0 16px}
-  .stars .yr{font-size:13.5px;font-weight:600;color:var(--accent-2);white-space:nowrap}
+  .stars .yr{font-size:14px;font-weight:600;color:var(--accent-2);white-space:nowrap}
   .stars .ro{font-family:var(--display);font-size:21px;font-weight:500;line-height:1.15;margin-top:2px}
   .stars .wh{font-size:14px;color:var(--ink-3);margin-top:4px}
   @media(max-width:640px){.stars{grid-template-columns:minmax(0,1fr);gap:18px}.stars::before{left:12px;right:auto;top:8px;bottom:8px;border-top:0;border-left:1px solid var(--accent)}.stars li{text-align:left;align-items:flex-start;padding:0 0 0 42px}.stars .pt,.stars .cur .pt,.stars .next .pt{position:absolute;left:0;top:0;margin:0}.stars .next .pt{left:2px}}
@@ -201,9 +208,11 @@
   /* Now panel in the hero */
   .now-card{margin-top:34px;display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--panel) 55%,transparent);max-width:48ch}
   .now-card svg{flex:none;margin-top:3px;fill:var(--accent-2)}
-  .now-card h2{font-family:var(--sans);font-size:13.5px;font-weight:600;color:var(--accent-2)}
+  .now-card .ic-sun,html[data-sky="day"] .now-card .ic-moon{display:none}
+  html[data-sky="day"] .now-card .ic-sun{display:inline}
+  .now-card h2{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--accent-2)}
   .now-card p{font-size:15px;color:var(--ink-2)}
-  .now-card .now-more{margin-top:8px;font-size:13.5px;font-weight:600}
+  .now-card .now-more{margin-top:8px;font-size:14px;font-weight:600}
   .now-card .now-more a{color:var(--ink);border-bottom-color:var(--accent)}
 
   /* Field notes: short case studies */
@@ -211,8 +220,8 @@
   .note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px;transition:background-color 1.6s ease,border-color .2s ease}
   .note:hover{border-color:var(--accent)}
   .note .fig{font-family:var(--display);font-size:clamp(36px,4vw,48px);line-height:1;color:var(--accent-2);white-space:nowrap}
-  .note h3{font-size:19px;line-height:1.3;font-weight:600}
-  .note dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:15.5px}
+  .note h3{font-family:var(--display);font-size:26px;line-height:1.15;font-weight:500}
+  .note dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:16px}
   .note dt{color:var(--accent-2);font-weight:600}
   .note dd{color:var(--ink-2);margin:0}
   @media(max-width:760px){.notes{grid-template-columns:1fr}.note{padding:24px}}
@@ -234,21 +243,24 @@
   .role:last-child{padding-bottom:0}
   .role::before{content:"";position:absolute;left:calc(var(--lx) - var(--gut) - 7.5px);top:3px;width:16px;height:16px;background:var(--accent);clip-path:var(--star)}
   .role.now::before{left:calc(var(--lx) - var(--gut) - 10.5px);top:0;width:22px;height:22px;background:var(--accent-2)}
-  .role .when{color:var(--ink-3);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+  .role .when{color:var(--ink-3);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
   .role h3{font-family:var(--display);font-weight:500;font-size:clamp(28px,3.4vw,38px);line-height:1.1;margin-top:8px}
-  .role .org{color:var(--ink-2);font-size:15.5px;margin:8px 0 16px}
+  .role .org{color:var(--ink-2);font-size:16px;margin:8px 0 16px}
   .role .client{color:var(--ink-3)}
   .role p{color:var(--ink-2)}
   .role p+p{margin-top:8px}
   .role ul{list-style:none;padding:0;margin:14px 0 0}
-  .role li{position:relative;padding-left:20px;margin-bottom:8px;font-size:15.5px;color:var(--ink-2)}
+  .role li{position:relative;padding-left:20px;margin-bottom:8px;font-size:16px;color:var(--ink-2)}
   .role li::before{content:"";position:absolute;left:0;top:12px;width:9px;height:1px;background:var(--accent)}
   .metrics{display:flex;gap:26px 46px;flex-wrap:wrap;margin-top:24px;padding:26px 0 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .metrics div{font-size:13.5px;color:var(--ink-3);max-width:24ch}
+  .metrics div{font-size:14px;color:var(--ink-3);max-width:24ch}
   .metrics b{display:block;font-family:var(--display);font-weight:500;font-size:44px;color:var(--accent-2);line-height:1;white-space:nowrap;margin-bottom:6px}
   .metrics .big{max-width:none;flex:1 0 100%}
   .metrics .big b{font-size:clamp(42px,8.4vw,78px);letter-spacing:-.01em;margin-bottom:8px}
   @media(max-width:600px){.metrics{display:grid;grid-template-columns:1fr 1fr;gap:20px}.metrics .big{grid-column:1/-1}.metrics b{font-size:34px}}
+  .to-note{margin-top:14px;font-size:14px;font-weight:600}
+  .to-note a{border-bottom-color:var(--accent)}
+  .to-note a::after{content:" \2193"}
   .more{margin-top:16px}
   .more summary{display:inline-block;cursor:pointer;list-style:none;padding:8px 0;font-size:14px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--accent)}
   .more summary::-webkit-details-marker{display:none}
@@ -282,9 +294,9 @@
 
   /* Credentials */
   .creds{display:grid;grid-template-columns:1.2fr 1fr;gap:36px 56px}
-  .creds h3{font-family:var(--display);font-weight:500;font-size:25px;margin-bottom:12px}
+  .creds h3{font-family:var(--display);font-weight:500;font-size:26px;margin-bottom:12px}
   .creds ul{list-style:none;padding:0}
-  .creds li{padding:11px 0;border-top:1px solid var(--line);font-size:15.5px}
+  .creds li{padding:11px 0;border-top:1px solid var(--line);font-size:16px}
   .creds li:last-child{border-bottom:1px solid var(--line)}
   .creds li span{display:block;font-size:13px;color:var(--ink-3);margin-top:1px}
   .creds p{color:var(--ink-2);font-size:16px;max-width:42ch}
@@ -297,11 +309,11 @@
   .closing .hill{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:96px;display:block}
   .closing .inner{max-width:700px;margin:0 auto;padding:24px 24px 72px}
   .closing .keeper-art svg{display:block;width:100%;max-width:480px;height:auto;margin:0 auto 6px}
-  .closing .eyebrow{font-family:var(--sans);font-size:11px;font-weight:600;line-height:1;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-2);margin-bottom:16px}
+  .closing .eyebrow{font-family:var(--sans);font-size:12px;font-weight:600;line-height:1;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-2);margin-bottom:16px}
   .closing blockquote{margin:0 auto 16px;max-width:15em;min-height:2.3em;font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(30px,4.8vw,48px);line-height:1.15;text-wrap:balance;transition:opacity .35s ease}
   .closing .sub{max-width:46ch;margin:0 auto 28px;color:var(--ink-2)}
   .closing .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .closing .actions a{font-size:14.5px;font-weight:600;line-height:1;padding:16px 26px;border:0;border-radius:999px;transition:background .15s,filter .15s}
+  .closing .actions a{font-size:15px;font-weight:600;line-height:1;padding:16px 26px;border:0;border-radius:999px;transition:background .15s,filter .15s}
   .closing .primary{background:var(--accent);color:var(--on-accent)}
   .closing .primary:hover{filter:brightness(1.1)}
   .closing .ghost{color:var(--ink);box-shadow:inset 0 0 0 1px rgba(244,241,230,.35)}
@@ -320,7 +332,7 @@
   @keyframes kp-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
   @keyframes kp-float{50%{transform:translateY(-3px)}}
   @keyframes kp-spark{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(-18px)}}
-  footer{max-width:1140px;margin:0 auto;padding:22px var(--pad) 30px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--ink-3);font-size:13.5px;text-align:left}
+  footer{max-width:1140px;margin:0 auto;padding:22px var(--pad) 30px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--ink-3);font-size:14px;text-align:left}
   .closing-foot{--ink-3:#93AAA0;--line:rgba(143,167,156,.26);--accent:#C2A264;--accent-2:#E2C482;background:#0D2520;margin-top:-1px}
   footer a{border:0;color:var(--accent)}
   footer a:hover{color:var(--accent-2)}
@@ -362,9 +374,9 @@
   /* Lineage hover: each role in the career line traces to the tools and wins it led to */
   .strip .wrap{position:relative}
   .lineage{margin-top:30px;display:grid;grid-template-columns:auto 1fr;gap:12px 18px;align-items:baseline}
-  .ln-t{font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .ln-t{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
   .ln-nodes{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
-  .ln-nodes li{position:relative;z-index:1;padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;color:var(--ink-2);background:var(--bg);transition:opacity .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease}
+  .ln-nodes li{position:relative;z-index:1;padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--ink-2);background:var(--bg);transition:opacity .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease}
   .ln-nodes .win{font-family:var(--display);font-size:16px;font-style:italic;padding:3px 13px 4px}
   .ln-hint{grid-column:1/-1;font-size:13px;color:var(--ink-3);margin-top:-4px}
   .ln-lines{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
@@ -386,16 +398,16 @@
   @media(prefers-reduced-motion:reduce){.ln-lines path{transition:none}.ln-nodes li,.stars li,.stars .pt{transition:none}}
 
   /* Shooting stars: rare, night only, and each one carries a hidden line from the Keeper */
-  .meteor{position:absolute;z-index:1;width:150px;height:34px;margin:-17px 0 0 0;padding:0;border:0;background:none;cursor:pointer;transform-origin:0 50%;transform:rotate(var(--a)) translateX(0);opacity:0;animation:meteor var(--t,1.9s) cubic-bezier(.35,.1,.6,1) forwards;-webkit-tap-highlight-color:transparent}
+  .meteor{position:absolute;z-index:2;width:150px;height:34px;margin:-17px 0 0 0;padding:0;border:0;background:none;cursor:pointer;transform-origin:0 50%;transform:rotate(var(--a)) translateX(0);opacity:0;animation:meteor var(--t,1.9s) cubic-bezier(.35,.1,.6,1) forwards;-webkit-tap-highlight-color:transparent}
   .meteor::before{content:"";position:absolute;right:0;top:50%;width:110px;height:2px;margin-top:-1px;border-radius:2px;background:linear-gradient(90deg,rgba(241,221,174,0),rgba(241,221,174,.55) 70%,#FFF6DD);box-shadow:0 0 6px rgba(241,221,174,.6)}
   .meteor::after{content:"";position:absolute;right:-2px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#FFF6DD;box-shadow:0 0 8px 2px rgba(255,246,221,.8)}
   .meteor.caught{animation-play-state:paused}
   .meteor.caught::after{box-shadow:0 0 14px 6px rgba(255,246,221,.9)}
   @keyframes meteor{0%{opacity:0;transform:rotate(var(--a)) translateX(0)}12%{opacity:1}75%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d,220px))}}
-  .scene .wish{display:block;margin-top:6px;font-family:var(--sans);font-style:normal;font-size:13px;color:var(--pale-2)}
+  .scene .wish{position:absolute;left:50%;bottom:3%;z-index:3;transform:translateX(-50%);width:max-content;max-width:94%;padding:7px 14px;border-radius:999px;background:rgba(8,18,16,.88);box-shadow:0 0 0 1px rgba(194,162,100,.35);font-family:var(--sans);font-style:normal;font-size:13px;line-height:1.4;color:#CBD8D1;text-align:center}
   .scene .wish[hidden]{display:none}
-  .scene .wish button{padding:2px 0;border:0;border-bottom:1px solid var(--accent);background:none;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
-  .scene .wish q{font-family:var(--display);font-style:italic;font-size:17px;color:var(--accent-2);quotes:"\201C" "\201D"}
+  .scene .wish button{padding:2px 0;border:0;border-bottom:1px solid #C2A264;background:none;color:#F4F1E6;font:inherit;font-weight:600;cursor:pointer}
+  .scene .wish q{font-family:var(--display);font-style:italic;font-size:16px;color:#E2C482;quotes:"\201C" "\201D"}
 
   /* Telescope cursor (desktop only): a soft lens over the sky that shows fainter stars, star names and the Keeper's notes */
   .lens{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .35s ease;
@@ -403,7 +415,7 @@
   .lens.on{opacity:1}
   .lens svg{display:block;width:100%;height:100%}
   .lens .lens-dark{fill:#071311;opacity:.35}
-  html[data-sky="day"] .lens .lens-dark{opacity:.88}
+  html[data-sky="day"] .lens,html[data-sky="day"] .lens-ring{display:none}
   .lens .fs{fill:#EEF3EF}
   .lens .nm{font-family:var(--sans);font-size:7.5px;letter-spacing:.04em;fill:#CBD8D1}
   .lens .note{font-family:var(--display);font-style:italic;font-size:11px;fill:#E2C482}
@@ -436,8 +448,8 @@
 <div class="band topbar">
   <div class="wrap">
     <header>
-      <div class="brand">Saikiran Chennuri</div>
-      <nav aria-label="Sections"><a href="#notes">Field notes</a><a href="#experience">Experience</a><a href="#approach">Approach</a><a href="#capabilities">Capabilities</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav>
+      <a class="brand" href="/">Saikiran Chennuri</a>
+      <nav aria-label="Site"><a href="#experience">Experience</a><a href="#notes">Field notes</a><a class="opt" href="#capabilities">Capabilities</a><a href="/now/">Now</a><a href="#contact">Contact</a></nav>
     </header>
   </div>
 </div>
@@ -452,14 +464,15 @@
         <!-- Portrait hidden for now. To bring it back, remove this comment wrapper:
         <span class="portrait"><img src="portrait.jpg" alt="Saikiran Chennuri" width="76" height="76"></span>
         -->
+        <p class="kicker">Saikiran Chennuri · Data Owner, data quality &amp; governance · Hyderabad</p>
         <h1>Data you can trace, name, and <i>answer for.</i></h1>
         <p class="lede">I own data for a consumer banking line of business at a global bank: deciding which sources can be trusted, fixing the ones that can't, and shaping it for business reporting and agentic AI. Eight years across warehouses, catalogs and governance, at Mphasis, TCS and Cognizant.</p>
         <div class="cta">
-          <a class="primary" href="#notes">See the work</a>
-          <a href="mailto:hello@psychrun.com">Get in touch</a>
+          <a class="primary" href="#experience">See the work</a>
+          <a class="ghost" href="mailto:hello@psychrun.com">Get in touch</a>
         </div>
         <aside class="now-card" id="now" aria-labelledby="now-t">
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path class="ic-moon" d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/><g class="ic-sun"><circle cx="12" cy="12" r="4.5"/><path d="M11 1.5h2v4h-2zM11 18.5h2v4h-2zM1.5 11h4v2h-4zM18.5 11h4v2h-4zM4.2 5.6l1.4-1.4 2.8 2.8-1.4 1.4zM15.6 17l1.4-1.4 2.8 2.8-1.4 1.4zM4.2 18.4l2.8-2.8 1.4 1.4-2.8 2.8zM15.6 7l2.8-2.8 1.4 1.4-2.8 2.8z"/></g></svg>
           <div><h2 id="now-t">Now, November 2026</h2><p>Reshaping consumer banking data domains so agentic AI can use them safely, and keeping them validated and governed through a cloud migration.</p><p class="now-more"><a href="/now/">More on what I’m doing now</a></p></div>
         </aside>
       </div>
@@ -602,8 +615,8 @@
       <li class="next"><span class="pt" aria-hidden="true"></span><span class="yr">Next</span><span class="ro">Agentic AI data</span><span class="wh">Where this is heading</span></li>
     </ol>
     <div class="lineage" id="lineage">
-      <p class="ln-hint" id="ln-hint">What each role led to.</p>
-      <h3 class="ln-t">Tools</h3>
+      <p class="ln-hint" id="ln-hint">The tools each role led to.</p>
+      <p class="ln-t">Tools</p>
       <ul class="ln-nodes">
         <li data-r="0">Unix and Oracle</li>
         <li data-r="0">Ab Initio</li>
@@ -618,44 +631,15 @@
         <li data-r="3 4">Data quality tools</li>
         <li data-r="2 3 4">Lineage and metadata</li>
       </ul>
-      <h3 class="ln-t">Wins</h3>
-      <ul class="ln-nodes">
-        <li class="win" data-r="0">A major escalation, settled in one thread</li>
-        <li class="win" data-r="1">Batch SLA 70% → 98%</li>
-        <li class="win" data-r="1">Cloud move in 3 days, not 5</li>
-        <li class="win" data-r="2">Scans 6–8 h → 1–2 h</li>
-        <li class="win" data-r="2">12M assets, 10 countries</li>
-        <li class="win" data-r="2">Six to one, run to sunset</li>
-        <li class="win" data-r="3">Domains reshaped for AI agents</li>
-        <li class="win" data-r="3 4">Data ready for the cloud and for agents</li>
-      </ul>
     </div>
   </div>
 </div>
 
 <div class="wrap trace">
 
-<section id="notes">
-  <div class="sec">
-    <div><h2>Field notes</h2><p class="lead">Two fixes, written up: the problem, what I did, and what changed.</p></div>
-    <div class="notes">
-      <article class="note">
-        <p class="fig">70% → 98%</p>
-        <h3>Getting a Teradata batch back on time</h3>
-        <dl><dt>Problem</dt><dd>The nightly batch for a vehicle manufacturer's warehouse met its SLA only seven nights in ten.</dd><dt>Approach</dt><dd>Parameter optimisation, query tuning, process fixes, and ServiceNow alert automation so misses were caught early.</dd><dt>Impact</dt><dd>98% SLA within three months, with fewer escalations.</dd></dl>
-      </article>
-      <article class="note">
-        <p class="fig">6–8 h → 1–2 h</p>
-        <h3>Cutting catalog scans from a night to an hour or two</h3>
-        <dl><dt>Problem</dt><dd>Informatica EDC scans on the heaviest databases, among 12M metadata assets, ran six to eight hours.</dd><dt>Approach</dt><dd>Reworked the scanning strategy across remote agents in ten countries.</dd><dt>Impact</dt><dd>Scans on those databases down to one to two hours.</dd></dl>
-      </article>
-    </div>
-  </div>
-</section>
-
 <section id="experience">
   <div class="sec">
-    <div><h2>Experience</h2><p class="lead">Four roles, one arc: from running warehouses, to governing what they hold, to getting it ready for AI.</p></div>
+    <div><h2>Experience</h2><p class="lead">Four roles across three firms, newest first.</p></div>
     <div class="roles">
 
       <div class="role now">
@@ -680,19 +664,18 @@
         <div class="org">Tata Consultancy Services &middot; <span class="client">pan-European insurance group, GDPR governance programme</span></div>
         <p>Led Informatica Enterprise Data Catalog delivery across ten countries: catalog administration, resource and connection design, remote-agent scanning across regions, profiling, and data-domain discovery, with curated metadata flowing into Collibra for enterprise stewardship.</p>
         <div class="metrics">
-          <div class="big"><b>6–8 h → 1–2 h</b>scan time on the heaviest databases</div>
           <div><b>12M</b>metadata assets</div>
           <div><b>700</b>application connections</div>
           <div><b>10</b>countries</div>
           <div><b>9</b>database technologies</div>
         </div>
+        <p class="to-note"><a href="#note-scan">Read the field note on the scan fix</a></p>
         <ul>
           <li>Stayed on as the team wound down from six to one, running the catalog end to end until project sunset: development, deployment, support, and every stakeholder conversation.</li>
         </ul>
         <details class="more"><summary>More from this role</summary>
         <ul>
           <li>Built custom mapplets with regex-based data-domain rules that classified sensitive columns automatically for GDPR reporting.</li>
-          <li>Reworked the scanning strategy for the heaviest databases, cutting scan time from 6–8 hours to 1–2.</li>
           <li>Onboarded Azure SQL Data Warehouse as a cloud resource in EDC to meet EU residency requirements, an out-of-scope request delivered on priority.</li>
           <li>Ran the EDC-to-Collibra REST integration as power user, from metadata pushes to debugging the early issues.</li>
           <li>After the programme wound down, moved to a manufacturing client as L2 support and migration liaison for their OBIEE reporting estate, through to leaving TCS in May 2026.</li>
@@ -706,13 +689,12 @@
         <div class="org">Cognizant &middot; <span class="client">vehicle manufacturer, Teradata data warehouse</span></div>
         <p>Led a 12–15 member operations team covering system health, batch execution, database administration, and deployments for a Teradata warehouse fed by Informatica PowerCenter.</p>
         <div class="metrics">
-          <div class="big"><b>70% → 98%</b>batch SLA, within three months</div>
           <div><b>3 days</b>cloud migration, against a five-day plan</div>
           <div><b>12–15</b>member operations team</div>
         </div>
+        <p class="to-note"><a href="#note-sla">Read the field note on the batch SLA</a></p>
         <details class="more"><summary>More from this role</summary>
         <ul>
-          <li>Raised batch SLA from 70% to 98% within three months through parameter optimisation, query tuning, and process fixes.</li>
           <li>Led three migrations: two PowerCenter upgrades (9.x to 10.x) and an on-premise move to Teradata Cloud and Informatica Cloud, completed in three days against a five-day plan.</li>
           <li>Introduced ServiceNow alert automation that reduced SLA misses and escalations; represented the team in daily Scrum and executed critical batch releases personally.</li>
         </ul>
@@ -736,6 +718,24 @@
   </div>
 </section>
 
+<section id="notes">
+  <div class="sec">
+    <div><h2>Field notes</h2><p class="lead">Two fixes, written up: the problem, what I did, and what changed.</p></div>
+    <div class="notes">
+      <article class="note" id="note-sla">
+        <p class="fig">70% → 98%</p>
+        <h3>Getting a Teradata batch back on time</h3>
+        <dl><dt>Problem</dt><dd>The nightly batch for a vehicle manufacturer's warehouse met its SLA only seven nights in ten.</dd><dt>Approach</dt><dd>Parameter optimisation, query tuning, process fixes, and ServiceNow alert automation so misses were caught early.</dd><dt>Impact</dt><dd>98% SLA within three months, with fewer escalations.</dd></dl>
+      </article>
+      <article class="note" id="note-scan">
+        <p class="fig">6–8 h → 1–2 h</p>
+        <h3>Cutting catalog scans from a night to an hour or two</h3>
+        <dl><dt>Problem</dt><dd>Informatica EDC scans on the heaviest databases, among 12M metadata assets, ran six to eight hours.</dd><dt>Approach</dt><dd>Reworked the scanning strategy across remote agents in ten countries.</dd><dt>Impact</dt><dd>Scans on those databases down to one to two hours.</dd></dl>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="approach">
   <div class="sec">
     <div><h2>Approach</h2><p class="lead">Three habits that have held up across every estate.</p></div>
@@ -746,7 +746,7 @@
       </div>
       <div>
         <h3>Lineage before dashboards</h3>
-        <p>A report nobody can trace is an opinion with a chart. I start from where the data enters and work forward, so every number downstream, and every AI answer built on it, has a path back.</p>
+        <p>I start from where the data enters and work forward, so every number downstream, and every AI answer built on it, has a path back.</p>
       </div>
       <div>
         <h3>Owners, not custodians</h3>
@@ -873,11 +873,11 @@
 </svg>
     </div>
     <p class="egg" id="egg" hidden>You found the side door. <a href="/story/">Twenty-One Rooms</a></p>
-    <h2 class="eyebrow">Contact · The Keeper speaks</h2>
+    <h2 class="eyebrow">Contact</h2>
     <blockquote id="keeper-line">A report nobody can trace is an opinion with a chart.</blockquote>
     <p class="sub">Got a question about data that needs an owner? Always happy to talk catalogs, lineage, and getting data ready for AI.</p>
     <div class="actions">
-      <a class="primary" href="mailto:hello@psychrun.com?subject=A%20question%20for%20the%20Keeper">Ask the Keeper</a>
+      <a class="primary" href="mailto:hello@psychrun.com?subject=Hello%20from%20psychrun.com">Email me</a>
       <a class="ghost" href="https://www.linkedin.com/in/PSYCHRUN" rel="me noopener" target="_blank">Connect on LinkedIn</a>
     </div>
     <a class="mail" href="mailto:hello@psychrun.com">hello@psychrun.com</a>
@@ -900,6 +900,10 @@
   door.addEventListener('click', function () {
     egg.hidden = !egg.hidden;
     door.setAttribute('aria-expanded', String(!egg.hidden));
+    if (!egg.hidden && !document.getElementById('egg-font')) {
+      var f = document.createElement('link'); f.id = 'egg-font'; f.rel = 'stylesheet';
+      f.href = 'https://fonts.googleapis.com/css2?family=Bangers&display=swap'; document.head.appendChild(f);
+    }
   });
 })();
 
@@ -937,9 +941,9 @@ addEventListener('beforeprint', function () {
   }
   addEventListener('scroll', draw, { passive: true });
   addEventListener('resize', draw);
+  addEventListener('load', draw);
+  addEventListener('hashchange', function () { setTimeout(draw, 50); });
   draw();
-  /* Safety net: keep checking until everything on the page has been revealed */
-  var timer = setInterval(function () { draw(); if (!pending.length) clearInterval(timer); }, 700);
 })();
 
 /* The Keeper's line in the closing band rotates through four sayings (still when motion is reduced).
@@ -1009,12 +1013,15 @@ addEventListener('beforeprint', function () {
     s.setAttribute('aria-expanded', 'true');
     open = s;
     stars[0].classList.remove('hint');
+    if (hint) hint.hidden = true;
+    [].forEach.call(document.querySelectorAll('.lens, .lens-ring'), function (x) { x.classList.remove('on'); });
+    var w = document.querySelector('.scene .wish'); if (w) w.hidden = true;
   }
   stars.forEach(function (s) {
     s.hidden = false;
     s.addEventListener('click', function () { open === s ? close(false) : show(s); });
   });
-  if (hint) hint.hidden = false;
+  if (hint) { hint.textContent = (matchMedia('(hover:hover)').matches ? 'Click' : 'Tap') + ' a star to ask the Keeper.'; hint.hidden = false; }
   card.querySelector('.ask-x').addEventListener('click', function () { close(true); });
   card.addEventListener('click', function (e) { if (e.target.tagName === 'A' && e.target.getAttribute('href').charAt(0) === '#') close(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) close(true); });
@@ -1086,21 +1093,25 @@ addEventListener('beforeprint', function () {
     var d = when / 864e5 + 2440587.5 - 2451545, T = d / 36525;
     var lst = ((280.46061837 + 360.98564736629 * d + LON) % 360 + 360) % 360;
     var placed = {}, out = [];
-    while (real.firstChild) real.removeChild(real.firstChild);
-    var lines = el('g', {}), dots = el('g', {});
+    var cache = real._c || (real._c = { lines: el('g', {}), dots: el('g', {}), c: {} }), lines = cache.lines;
+    if (!lines.parentNode) { real.appendChild(lines); real.appendChild(cache.dots); }
+    while (lines.firstChild) lines.removeChild(lines.firstChild);
     CAT.forEach(function (s, i) {
-      var p = altaz(s.ra, s.dec, lst); if (p.alt < 0.5 || (cos(p.az) > 0.25 && p.alt < 60)) return;   // the northern sky is behind you
+      var p = altaz(s.ra, s.dec, lst), c = cache.c[s.name];
+      if (p.alt < 0.5 || (cos(p.az) > 0.25 && p.alt < 60)) { if (c) c.style.display = 'none'; return; }   // the northern sky is behind you
       var xy = project(p);
       placed[s.name] = xy; out.push({ name: s.name, x: xy.x, y: xy.y, mag: s.mag });
-      var c = el('circle', { 'class': 'star', cx: xy.x.toFixed(1), cy: xy.y.toFixed(1), r: Math.max(.6, Math.min(2.3, 1.9 - .42 * s.mag)).toFixed(2) });
-      c.style.animationDelay = (i * 0.37 % 4).toFixed(2) + 's'; c.style.animationDuration = (2.6 + i * 0.29 % 2.2).toFixed(2) + 's';
-      dots.appendChild(c);
+      if (!c) {
+        c = cache.c[s.name] = el('circle', { 'class': 'star', r: Math.max(.6, Math.min(2.3, 1.9 - .42 * s.mag)).toFixed(2) });
+        c.style.animationDelay = (i * 0.37 % 4).toFixed(2) + 's'; c.style.animationDuration = (2.6 + i * 0.29 % 2.2).toFixed(2) + 's';
+        cache.dots.appendChild(c);
+      }
+      c.style.display = ''; c.setAttribute('cx', xy.x.toFixed(1)); c.setAttribute('cy', xy.y.toFixed(1));
     });
     LINES.forEach(function (l) {
       var a = placed[l[0]], b = placed[l[1]]; if (!a || !b) return;
       lines.appendChild(el('line', { 'class': 'rl', x1: a.x.toFixed(1), y1: a.y.toFixed(1), x2: b.x.toFixed(1), y2: b.y.toFixed(1) }));
     });
-    real.appendChild(lines); real.appendChild(dots);
 
     // The moon: ecliptic position (low-precision series), then the same projection; the lit limb faces the sun
     var Lm = 218.32 + 481267.881 * T + 6.29 * sin(134.9 + 477198.85 * T) - 1.27 * sin(259.2 - 413335.38 * T) + 0.66 * sin(235.7 + 890534.23 * T) + 0.21 * sin(269.9 + 954397.70 * T) - 0.19 * sin(357.5 + 35999.05 * T) - 0.11 * sin(186.6 + 966404.05 * T);
@@ -1160,11 +1171,17 @@ addEventListener('beforeprint', function () {
     scene.setAttribute('data-sky', phase);
     document.documentElement.setAttribute('data-sky', phase);
     var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', phase === 'day' ? '#CFE0F7' : '#080D0E');
-    if (label) label.textContent = fmt(m) + ' in Hyderabad · ' + mood + (moon ? ' · ' + moon : '');
+    if (label) {
+      var segs = [fmt(m) + ' in Hyderabad', mood].concat(moon ? [moon] : []);
+      label.innerHTML = segs.map(function (s, i) { return '<span>' + s + (i < segs.length - 1 ? ' ·' : '') + '</span>'; }).join(' ');
+    }
   }
 
   update();
-  if (!force && !forceTime) setInterval(update, 60000);
+  if (!force && !forceTime) {
+    setInterval(function () { if (!document.hidden) update(); }, 60000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) update(); });
+  }
 })();
 </script>
 
@@ -1246,7 +1263,8 @@ addEventListener('beforeprint', function () {
     'A falling star is just a record that failed validation.'
   ];
   var wish = document.createElement('span'); wish.className = 'wish'; wish.hidden = true;
-  wish.setAttribute('aria-live', 'polite'); wish.tabIndex = -1; cap.appendChild(wish);
+  wish.setAttribute('aria-live', 'polite'); wish.tabIndex = -1; stage.appendChild(wish);
+  var card = document.getElementById('ask-card');
   var hideT;
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(stage);
 
@@ -1257,7 +1275,7 @@ addEventListener('beforeprint', function () {
     hideT = setTimeout(function () { wish.hidden = true; }, 14000);
   }
   function offer() {
-    if (!wish.hidden && wish.querySelector('q')) return;
+    if ((!wish.hidden && wish.querySelector('q')) || (card && !card.hidden)) return;
     wish.innerHTML = '';
     var b = document.createElement('button'); b.type = 'button'; b.textContent = 'A shooting star just passed. Make a wish ✦';
     b.addEventListener('click', function () { var f = document.activeElement === b; say(); if (f) wish.focus(); });
@@ -1265,7 +1283,7 @@ addEventListener('beforeprint', function () {
     clearTimeout(hideT); hideT = setTimeout(function () { if (wish.contains(b)) wish.hidden = true; }, 10000);
   }
   function fly() {
-    if (!left || document.documentElement.getAttribute('data-sky') === 'day' || !seen || document.hidden) return;
+    if (!left || document.documentElement.getAttribute('data-sky') === 'day' || !seen || document.hidden || (card && !card.hidden)) return;
     left--;
     var m = document.createElement('button'), a = 18 + Math.random() * 20;
     m.type = 'button'; m.className = 'meteor'; m.tabIndex = -1; m.setAttribute('aria-label', 'Catch the shooting star');
@@ -1287,7 +1305,8 @@ addEventListener('beforeprint', function () {
    Purely decorative, so it is hidden from screen readers; buttons under it still work. */
 (function () {
   var stage = document.querySelector('.scene .sky-stage');
-  if (!stage || !window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  if (!stage || !window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var card = document.getElementById('ask-card');
   var NS = 'http://www.w3.org/2000/svg', lens = document.createElement('div'), ring = document.createElement('div');
   lens.className = 'lens'; ring.className = 'lens-ring'; lens.setAttribute('aria-hidden', 'true'); ring.setAttribute('aria-hidden', 'true');
   var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 520 380'); svg.setAttribute('preserveAspectRatio', 'none');
@@ -1298,7 +1317,8 @@ addEventListener('beforeprint', function () {
   var faint = el('g', {});
   for (var i = 0; i < 260; i++) faint.appendChild(el('circle', { 'class': 'fs', cx: (rnd() * 520).toFixed(1), cy: (rnd() * 290).toFixed(1), r: (.25 + rnd() * .5).toFixed(2), opacity: (.35 + rnd() * .6).toFixed(2) }));
   svg.appendChild(faint);
-  [[244, 30, 'Polaris is behind you. Ask the catalog.'], [318, 112, 'An unowned record, drifting since 2018'], [24, 150, 'Here be undocumented columns'], [70, 210, 'A null, three light years out']].forEach(function (n) {
+  var NOTES = [[244, 30, 'Polaris is behind you. Ask the catalog.'], [318, 112, 'An unowned record, drifting since 2018'], [24, 150, 'Here be undocumented columns'], [70, 210, 'A null, three light years out']];
+  NOTES.forEach(function (n) {
     svg.appendChild(el('circle', { 'class': 'fs', cx: n[0] - 6, cy: n[1] - 4, r: .9 }));
     svg.appendChild(el('text', { 'class': 'note', x: n[0], y: n[1] }, n[2]));
   });
@@ -1307,6 +1327,7 @@ addEventListener('beforeprint', function () {
     while (names.firstChild) names.removeChild(names.firstChild);
     ((window.psSky && window.psSky.stars) || []).forEach(function (s) {
       if (s.mag > 1.7 || s.y > 262) return;
+      if (NOTES.some(function (n) { return s.x > n[0] - 60 && s.x < n[0] + n[2].length * 5 && Math.abs(s.y - n[1]) < 16; })) return;   // a star name never prints over a note
       names.appendChild(el('circle', { 'class': 'fs', cx: s.x.toFixed(1), cy: s.y.toFixed(1), r: 1.6 }));
       names.appendChild(el('text', { 'class': 'nm', x: (s.x + 4).toFixed(1), y: (s.y - 3).toFixed(1) }, s.name));
     });
@@ -1317,7 +1338,7 @@ addEventListener('beforeprint', function () {
   stage.addEventListener('pointermove', function (e) {
     if (e.pointerType !== 'mouse') return;
     var r = stage.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top;
-    var on = py < r.height * .8 && !e.target.closest('.ask-card');   // the lens stays in the sky, not over the hill or the answer card
+    var on = py < r.height * .8 && (!card || card.hidden) && document.documentElement.getAttribute('data-sky') !== 'day';   // night sky only, and never while an answer is open
     lens.classList.toggle('on', on); ring.classList.toggle('on', on); stage.classList.toggle('scoping', on);
     if (!raf) raf = requestAnimationFrame(move);
   });
