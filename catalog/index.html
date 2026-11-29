@@ -43,7 +43,7 @@
 
   *{box-sizing:border-box;margin:0}
   html{scroll-padding-top:20px}
-  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;transition:background-color 1.6s ease,color 1.6s ease}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased;transition:background-color 1.6s ease,color 1.6s ease}
   html::before,html::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;transition:opacity 1.6s ease}
   html::before{background:linear-gradient(180deg,#05080A 0%,rgba(5,8,10,.84) 30%,rgba(5,8,10,0) 100%)}
   html::after{background:linear-gradient(180deg,#A9CDF5 0%,rgba(169,205,245,.72) 35%,rgba(169,205,245,0) 100%);opacity:0}
@@ -68,29 +68,30 @@
   .skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;border:0;border-radius:8px;background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:600}
   .skip:focus{top:12px}
   main:focus{outline:none}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 var(--pad)}
 
   /* Header, as on the homepage */
   .topbar{position:sticky;top:0;z-index:50;background:var(--bar);background:color-mix(in srgb,var(--bar) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:background-color 1.6s ease}
   header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:10px 0}
   header .brand{font-family:var(--display);font-size:22px;font-weight:500;white-space:nowrap;border:0}
   header nav{display:flex;flex-wrap:wrap;column-gap:26px}
-  header nav a{padding:10px 0;font-size:14px;font-weight:500;color:var(--ink-3);border:0}
+  header nav a{padding:12px 0;font-size:14px;font-weight:500;color:var(--ink-3);border:0}
   header nav a:hover,header nav a[aria-current="page"]{color:var(--ink)}
   header nav a[aria-current="page"]{box-shadow:inset 0 -1px 0 var(--accent)}
   @media(max-width:600px){
     .topbar{position:relative}
     header{flex-direction:column;align-items:flex-start;gap:2px;padding:12px 0 6px}header .brand{font-size:19px}
-    header nav{column-gap:18px}header nav a{padding:8px 0;font-size:13.5px}
+    header nav{column-gap:18px}header nav a{padding:11px 0;font-size:14px}header nav a.opt{display:none}
   }
 
   /* Opening */
   .intro{padding:70px 0 34px;max-width:66ch}
-  .stamp{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:var(--accent-2)}
+  .stamp{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--accent-2)}
   .stamp::before{content:"";width:15px;height:15px;background:var(--accent-2);clip-path:var(--star)}
-  .intro h1{margin-top:18px;font-family:var(--display);font-weight:400;font-size:clamp(44px,6vw,80px);line-height:1;letter-spacing:-.02em}
+  .intro h1{margin-top:18px;font-family:var(--display);font-weight:400;font-size:clamp(46px,6.2vw,84px);line-height:1;letter-spacing:-.02em}
   .intro h1 i{font-style:italic;color:var(--accent)}
   .intro .lede{margin-top:24px;color:var(--ink-2);font-size:18px;max-width:56ch}
+  .intro .lede.plain{margin-top:12px;font-size:16px;color:var(--ink-3)}
   @media(max-width:860px){.intro{padding:40px 0 26px}}
 
   /* Profile summary: counts and the catalog's own quality checks, worked out in the browser */
@@ -99,18 +100,18 @@
   .profile b{font-family:var(--display);font-weight:500;font-size:34px;line-height:1.05;color:var(--accent-2)}
   .profile span{font-size:13px;color:var(--ink-3)}
   .profile .dq{margin-left:auto;max-width:34ch;justify-content:center}
-  .profile .dq p{font-size:13.5px;color:var(--ink-2)}
+  .profile .dq p{font-size:14px;color:var(--ink-2)}
   @media(max-width:760px){.profile{gap:10px 24px}.profile b{font-size:28px}.profile .dq{margin-left:0;max-width:none}}
 
   /* Search and facets */
   .tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:22px 0 18px}
   .search{position:relative;flex:1 1 280px;max-width:420px}
-  .search input{width:100%;padding:11px 44px 11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-size:15.5px;transition:background-color 1.6s ease,border-color .15s}
+  .search input{width:100%;padding:11px 44px 11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-size:16px;transition:background-color 1.6s ease,border-color .15s}
   .search input::placeholder{color:var(--ink-3)}
   .search input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 1px var(--accent)}
   .search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);padding:1px 7px;border:1px solid var(--line);border-radius:5px;font-family:var(--mono);font-size:12px;color:var(--ink-3)}
   .facets{display:flex;flex-wrap:wrap;gap:8px}
-  .facets button{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink-2);font:inherit;font-size:13.5px;cursor:pointer;transition:border-color .15s,color .15s,background-color .15s}
+  .facets button{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;cursor:pointer;transition:border-color .15s,color .15s,background-color .15s}
   .facets button:hover{border-color:var(--accent);color:var(--ink)}
   .facets button[aria-pressed="true"]{border-color:var(--accent-2);color:var(--ink);background:color-mix(in srgb,var(--accent) 18%,transparent)}
   .facets .n{font-size:12px;color:var(--ink-3)}
@@ -128,6 +129,8 @@
   .row[aria-current="true"]{border-color:var(--accent-2);background:var(--panel-2);box-shadow:0 0 0 1px var(--accent-2)}
   .row .nm{display:block;font-weight:600;font-size:15px;line-height:1.3}
   .row .sub{display:block;font-size:13px;color:var(--ink-3);line-height:1.35;margin-top:2px}
+  .row[aria-current="true"] .sub{color:var(--ink-2)}
+  @media(max-width:520px){.row{grid-template-columns:22px minmax(0,1fr)}.row>.badge{grid-column:2;justify-self:start}.facets button{min-height:44px}}
   .empty{padding:20px;border:1px dashed var(--line);border-radius:10px;color:var(--ink-3);font-size:15px}
   .empty button{border:0;border-bottom:1px solid var(--accent);background:none;color:var(--ink);font:inherit;cursor:pointer;padding:0}
 
@@ -156,7 +159,7 @@
   @media(max-width:900px){
     .asset{position:fixed;inset:0;z-index:60;overflow:auto;-webkit-overflow-scrolling:touch;border:0;border-radius:0;padding:0 20px 40px;display:none}
     .asset.open{display:block}
-    .asset .close{display:inline-flex;align-items:center;gap:8px;position:sticky;top:0;z-index:2;margin:0 -20px 12px;width:calc(100% + 40px);padding:14px 20px;border:0;border-bottom:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;text-align:left}
+    .asset .close{display:inline-flex;align-items:center;gap:8px;position:sticky;top:0;z-index:2;margin:0 -20px 12px;width:calc(100% + 40px);padding:14px 20px;border:0;border-bottom:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-align:left}
     .asset .close::before{content:"←";color:var(--accent-2)}
     body.sheet{overflow:hidden}
   }
@@ -178,9 +181,9 @@
   .meta dd{font-size:15px;margin-top:2px}
   .meta dd a{border-bottom-color:var(--accent)}
   @media(max-width:520px){.meta{grid-template-columns:minmax(0,1fr)}}
-  .asset h3{margin-top:26px;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2)}
+  .asset h3{margin-top:26px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2)}
   .asset h3 + .hint{margin-top:4px;font-size:13px;color:var(--ink-3)}
-  .points{margin-top:10px;padding-left:20px;color:var(--ink-2);font-size:15.5px}
+  .points{margin-top:10px;padding-left:20px;color:var(--ink-2);font-size:16px}
   .points li+li{margin-top:6px}
   .points li::marker{color:var(--accent)}
 
@@ -189,9 +192,10 @@
   .lg-col{display:flex;flex-direction:column;gap:8px;min-width:0}
   .lg-col.up{align-items:flex-end}
   .lg-col.down{align-items:flex-start}
-  .lg-lab{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .lg-col .nd{align-self:stretch}
+  .lg-lab{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
   .lg-none{font-size:13px;color:var(--ink-3);font-style:italic}
-  .nd{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:5px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);font-size:13.5px;line-height:1.3;color:var(--ink-2);transition:border-color .2s,color .2s,box-shadow .2s,background-color 1.6s ease}
+  .nd{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:5px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);font-size:14px;line-height:1.3;color:var(--ink-2);transition:border-color .2s,color .2s,box-shadow .2s,background-color 1.6s ease}
   .nd .mk{transform:scale(.8)}
   .nd .mk.win{transform:rotate(45deg) scale(.8)}
   a.nd:hover,a.nd:focus-visible{border-color:var(--accent-2);color:var(--ink);box-shadow:0 0 12px rgba(226,196,130,.3)}
@@ -202,7 +206,7 @@
   .lg path.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .8s cubic-bezier(.3,.7,.2,1) forwards}
   .lg path.inf{stroke-dasharray:.02 .02;animation:none;opacity:.6}
   @keyframes draw{to{stroke-dashoffset:0}}
-  .lg-key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-3)}
+  .lg-key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--ink-3)}
   .lg-key span::before{content:"";display:inline-block;width:22px;margin-right:7px;vertical-align:middle;border-top:1.5px solid var(--accent-2)}
   .lg-key span.i::before{border-top-style:dashed}
   @media(max-width:640px){
@@ -214,20 +218,20 @@
   }
 
   /* Quality checks for the open asset */
-  .checks{list-style:none;padding:0;margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px;font-size:14.5px}
+  .checks{list-style:none;padding:0;margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px;font-size:15px}
   .checks li{display:flex;gap:9px;align-items:baseline;color:var(--ink-2)}
   .checks li::before{content:"✓";flex:none;font-weight:600;color:var(--ok)}
   .checks li.no::before{content:"–";color:var(--warn)}
-  .checks li small{display:block;font-size:12.5px;color:var(--ink-3)}
+  .checks li small{display:block;font-size:13px;color:var(--ink-3)}
   @media(max-width:520px){.checks{grid-template-columns:minmax(0,1fr)}}
   .more{margin-top:22px;font-size:15px}
   .more a{border-bottom-color:var(--accent)}
 
   .back{padding:10px 0 70px;font-size:15px;color:var(--ink-3)}
   .back a{color:var(--ink);border-bottom-color:var(--accent)}
-  .back .why{margin-top:12px;font-size:13.5px;max-width:70ch}
+  .back .why{margin-top:12px;font-size:14px;max-width:70ch}
   noscript p{padding:20px;border:1px dashed var(--line);border-radius:10px;color:var(--ink-2)}
-  footer{max-width:1180px;margin:0 auto;padding:22px var(--pad) 30px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--ink-3);font-size:13.5px}
+  footer{max-width:1140px;margin:0 auto;padding:22px var(--pad) 30px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--ink-3);font-size:14px}
 
   @media(prefers-reduced-motion:reduce){
     html::before,html::after,body,body::before,.topbar,.asset,.nd{transition:none!important}
@@ -248,7 +252,7 @@
   <div class="wrap">
     <header>
       <a class="brand" href="/">Saikiran Chennuri</a>
-      <nav aria-label="Site"><a href="/">Home</a><a href="/#notes">Field notes</a><a href="/catalog/" aria-current="page">Catalog</a><a href="/now/">Now</a><a href="/#contact">Contact</a></nav>
+      <nav aria-label="Site"><a href="/#experience">Experience</a><a href="/#notes">Field notes</a><a class="opt" href="/#capabilities">Capabilities</a><a href="/catalog/" aria-current="page">Catalog</a><a href="/now/">Now</a><a href="/#contact">Contact</a></nav>
     </header>
   </div>
 </div>
@@ -256,9 +260,10 @@
 <main id="main" tabindex="-1">
   <div class="wrap">
     <div class="intro">
-      <p class="stamp"><span>Last profiled <time datetime="2026-11-28">28 November 2026</time></span></p>
+      <p class="stamp"><span>Updated <time datetime="2026-11-28">28 November 2026</time></span></p>
       <h1>The career <i>catalog.</i></h1>
       <p class="lede">I spend my days making data findable, traceable and owned. So here is my own career, catalogued the same way: every role, tool, win and credential is an asset, with an owner, a source, lineage and a quality check.</p>
+      <p class="lede plain">It’s the same career as the homepage, just browsable by role, tool, win and credential.</p>
     </div>
 
     <div class="profile" id="profile" aria-label="Catalog profile"></div>
@@ -308,8 +313,12 @@
   }
   function update() {
     var ist = new Date(Date.now() + IST * 6e4), t = sunTimes(ist), m = ist.getUTCHours() * 60 + ist.getUTCMinutes();
-    var day = force ? force === 'day' : (m > t.rise + 15 && m < t.set - 15);
-    document.documentElement.setAttribute('data-sky', day ? 'day' : 'night');
+    function ramp(x, a, b) { return Math.max(0, Math.min(1, (x - a) / (b - a))); }
+    var d = Math.min(ramp(m, t.rise - 20, t.rise + 50), 1 - ramp(m, t.set - 50, t.set + 20));
+    var warm = Math.max(0, 1 - Math.abs(m - t.rise) / 70, 1 - Math.abs(m - t.set) / 70);
+    var phase = /^(night|dawn|day|dusk)$/.test(force) ? force : warm > 0.35 ? (m < 720 ? 'dawn' : 'dusk') : (d > 0.5 ? 'day' : 'night');
+    var day = phase === 'day';
+    document.documentElement.setAttribute('data-sky', phase);
     var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', day ? '#CFE0F7' : '#080D0E');
   }
   update();
@@ -332,26 +341,26 @@ var TYPES = {
 };
 var ASSETS = [
   /* Roles */
-  { id: 'system-analyst', type: 'role', name: 'System Analyst', sys: 'Cognizant · UK banking institution', when: 'July 2018 – June 2021', status: ['Historical', 'dim'],
-    desc: 'Programmer Analyst Trainee, then System Analyst. The first project, and still the foundation: application and production support for banking systems on Unix and Oracle.',
-    points: ['Batch jobs, server maintenance, uptime monitoring, incident troubleshooting, and user provisioning across Ab Initio and PowerCenter.', 'Became the team’s cross-functional resource across all three project domains, deployed by management on high-priority issues.'],
-    tags: ['banking', 'production support', 'cognizant'], src: '/#experience' },
-  { id: 'operations-lead', type: 'role', name: 'Operations Lead', sys: 'Cognizant · vehicle manufacturer', when: 'June 2021 – September 2022', status: ['Historical', 'dim'],
-    desc: 'Senior System Analyst and Operations Lead for a Teradata data warehouse fed by Informatica PowerCenter, leading a 12–15 member team across system health, batch execution, database administration and deployments.',
-    points: ['Represented the team in daily Scrum and executed critical batch releases personally.', 'Led three migrations: two PowerCenter upgrades (9.x to 10.x) and an on-premise move to Teradata Cloud and Informatica Cloud.'],
-    tags: ['teradata', 'operations', 'team lead', 'cognizant', 'warehouse'], src: '/#experience' },
-  { id: 'lead-edc-developer', type: 'role', name: 'Lead EDC Developer', sys: 'Tata Consultancy Services · pan-European insurance group', when: 'October 2022 – May 2026', status: ['Historical', 'dim'],
-    desc: 'Led Informatica Enterprise Data Catalog delivery across ten countries for a GDPR governance programme: catalog administration, resource and connection design, remote-agent scanning, profiling and data-domain discovery, with curated metadata flowing into Collibra.',
-    points: ['Stayed on as the team wound down from six to one, running the catalog end to end until project sunset.', 'Afterwards, L2 support and migration liaison for a manufacturing client’s OBIEE reporting estate, through to leaving TCS in May 2026.'],
-    tags: ['gdpr', 'insurance', 'catalog', 'metadata', 'tcs'], src: '/#experience' },
+  { id: 'agentic-ai-data', type: 'role', name: 'Agentic AI data', sys: 'Where this is heading', when: null, status: ['Direction', 'plan'], next: true,
+    desc: 'Not a new job: the direction of the current one. Getting data domains ready for agentic AI use, so agents (and the people checking them) can find it, trace it and trust it.',
+    points: ['Learning how AI agents work, through a Coursera course on AI agents.'],
+    tags: ['ai', 'agents', 'future'], src: '/now/', srcLabel: 'Now page' },
   { id: 'data-owner', type: 'role', name: 'Data Owner', sys: 'Mphasis · embedded at a global bank', when: 'August 2026 – present', status: ['Current', 'gold'],
     desc: 'Data Owner for a consumer banking line of business, accountable for the accuracy, consistency and completeness of an assigned set of data domains. The role sits between business stakeholders, data engineering, architecture and governance.',
     points: ['Analysing data in SQL to surface quality issues, tracing them to root cause, and leading remediation through to corrective action.', 'Defining and enforcing governance standards for owned domains, aligned with the enterprise framework.', 'Ensuring data readiness, validation and governance across the cloud migration lifecycle.', 'Contributing to lineage, metadata management and master data management initiatives.'],
     tags: ['banking', 'data quality', 'governance', 'ownership', 'mphasis', 'ai', 'cloud'], src: '/#experience' },
-  { id: 'agentic-ai-data', type: 'role', name: 'Agentic AI data', sys: 'Where this is heading', when: null, status: ['Planned', 'plan'], next: true,
-    desc: 'Not a new job: the direction of the current one. Getting data domains ready for agentic AI use, so agents (and the people checking them) can find it, trace it and trust it.',
-    points: ['Learning how AI agents work, through a Coursera course on AI agents.'],
-    tags: ['ai', 'agents', 'future'], src: '/now/', srcLabel: 'Now page' },
+  { id: 'lead-edc-developer', type: 'role', name: 'Lead EDC Developer', sys: 'Tata Consultancy Services · pan-European insurance group', when: 'October 2022 – May 2026', status: ['Historical', 'dim'],
+    desc: 'Led Informatica Enterprise Data Catalog delivery across ten countries for a GDPR governance programme: catalog administration, resource and connection design, remote-agent scanning, profiling and data-domain discovery, with curated metadata flowing into Collibra.',
+    points: ['Stayed on as the team wound down from six to one, running the catalog end to end until project sunset.', 'Afterwards, L2 support and migration liaison for a manufacturing client’s OBIEE reporting estate, through to leaving TCS in May 2026.'],
+    tags: ['gdpr', 'insurance', 'catalog', 'metadata', 'tcs'], src: '/#experience' },
+  { id: 'operations-lead', type: 'role', name: 'Senior System Analyst, Operations Lead', sys: 'Cognizant · vehicle manufacturer', when: 'June 2021 – September 2022', status: ['Historical', 'dim'],
+    desc: 'Senior System Analyst and Operations Lead for a Teradata data warehouse fed by Informatica PowerCenter, leading a 12–15 member team across system health, batch execution, database administration and deployments.',
+    points: ['Represented the team in daily Scrum and executed critical batch releases personally.', 'Led three migrations: two PowerCenter upgrades (9.x to 10.x) and an on-premise move to Teradata Cloud and Informatica Cloud.'],
+    tags: ['teradata', 'operations', 'team lead', 'cognizant', 'warehouse'], src: '/#experience' },
+  { id: 'system-analyst', type: 'role', name: 'Programmer Analyst Trainee, then System Analyst', sys: 'Cognizant · UK banking institution', when: 'July 2018 – June 2021', status: ['Historical', 'dim'],
+    desc: 'Programmer Analyst Trainee, then System Analyst. The first project, and still the foundation: application and production support for banking systems on Unix and Oracle.',
+    points: ['Batch jobs, server maintenance, uptime monitoring, incident troubleshooting, and user provisioning across Ab Initio and PowerCenter.', 'Became the team’s cross-functional resource across all three project domains, deployed by management on high-priority issues.'],
+    tags: ['banking', 'production support', 'cognizant'], src: '/#experience' },
 
   /* Tools */
   { id: 'unix-oracle', type: 'tool', name: 'Unix and Oracle', sys: 'Cognizant', when: '2018 – 2021', desc: 'The platform under the banking systems of the first project: batch jobs, server maintenance and incident troubleshooting.', tags: ['database', 'platform'], src: '/#experience' },
@@ -472,7 +481,7 @@ var EDGES = [
     var d = el('div'); d.appendChild(el('b', '', p[0])); d.appendChild(el('span', '', p[1])); prof.appendChild(d);
   });
   var dq = el('div', 'dq'), dqp = el('p');
-  dqp.textContent = fails.length ? fails.map(function (f) { return f[0].name + ': not ' + f[1].k.toLowerCase() + '. ' + (f[1].why ? f[1].why(f[0]) : ''); }).join(' ') : 'Every asset passes every check.';
+  dqp.textContent = fails.length ? 'Failing check: ' + fails.map(function (f) { return f[0].name + ': not ' + f[1].k.toLowerCase() + '. ' + (f[1].why ? f[1].why(f[0]) : ''); }).join(' ') : 'Every asset passes every check.';
   dq.appendChild(dqp); prof.appendChild(dq);
 
   /* Facets */
@@ -564,7 +573,7 @@ var EDGES = [
     a.checks.forEach(function (c) { var li = el('li', c.ok ? '' : 'no'); var s = el('span', '', c.k); if (c.why) s.appendChild(el('small', '', c.why)); li.appendChild(s); li.setAttribute('aria-label', c.k + (c.ok ? ': passes' : ': does not pass. ' + c.why)); cl.appendChild(li); });
     box.appendChild(cl);
 
-    if (a.note) { var p = el('p', 'more'), l = el('a', '', 'Read the field note: ' + a.note); l.href = '/#notes'; p.appendChild(l); box.appendChild(p); }
+    if (a.note) { var p = el('p', 'more'), l = el('a', '', 'Read the field note: ' + a.note); l.href = a.id === 'batch-sla' ? '/#note-sla' : a.id === 'scan-time' ? '/#note-scan' : '/#notes'; p.appendChild(l); box.appendChild(p); }
 
     var ul2 = $('results');
     [].forEach.call(document.querySelectorAll('.row'), function (r) {
@@ -573,7 +582,7 @@ var EDGES = [
       var top = r.offsetTop - ul2.offsetTop;   /* keep the open asset visible in the scrolling list, without moving the page */
       if (ul2.scrollHeight > ul2.clientHeight && (top < ul2.scrollTop || top + r.offsetHeight > ul2.scrollTop + ul2.clientHeight)) ul2.scrollTop = top - 8;
     });
-    document.title = a.name + ' — Career catalog — Saikiran Chennuri';
+    if (user) document.title = a.name + ' — Career catalog — Saikiran Chennuri';
     if (narrow() && user) { box.classList.add('open'); document.body.classList.add('sheet'); box.scrollTop = 0; }
     if (user) {
       h.focus({ preventScroll: true });
@@ -581,9 +590,12 @@ var EDGES = [
     }
   }
 
+  var ro = window.ResizeObserver ? new ResizeObserver(function (es) { es.forEach(function (e) { if (e.target.isConnected) draw(e.target); }); }) : null;
   function draw(g) {
     var old = g.querySelector('svg'); if (old) old.remove();
-    if (matchMedia('(max-width:640px)').matches) return;
+    if (ro && !g._watched) { g._watched = true; ro.observe(g); }
+    if (matchMedia('(max-width:640px)').matches || !g.offsetWidth) return;
+    var first = !g._drawn; g._drawn = true;
     var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('aria-hidden', 'true');
     g.insertBefore(svg, g.firstChild);
     var o = g.getBoundingClientRect(), me = g.querySelector('.nd.me').getBoundingClientRect();
@@ -595,8 +607,8 @@ var EDGES = [
       var dx = Math.max(16, (x2 - x1) * .5), p = document.createElementNS(NS, 'path');
       p.setAttribute('d', 'M' + x1 + ' ' + y1 + 'C' + (x1 + dx) + ' ' + y1 + ' ' + (x2 - dx) + ' ' + y2 + ' ' + x2 + ' ' + y2);
       p.setAttribute('pathLength', '1');
-      p.setAttribute('class', n._inf ? 'inf' : (reduce ? '' : 'draw'));
-      if (!reduce) p.style.animationDelay = (i * 40) + 'ms';
+      p.setAttribute('class', n._inf ? 'inf' : (reduce || !first ? '' : 'draw'));
+      if (!reduce && first) p.style.animationDelay = (i * 40) + 'ms';
       svg.appendChild(p);
     });
   }
@@ -621,15 +633,15 @@ var EDGES = [
   });
   addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && $('asset').classList.contains('open')) { closeSheet(); return; }
-    if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName) && !$('asset').classList.contains('open')) { e.preventDefault(); $('q').focus(); }
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !/input|textarea/i.test(document.activeElement.tagName) && !$('asset').classList.contains('open')) { e.preventDefault(); $('q').focus(); }
   });
   addEventListener('hashchange', function () { route(true); });
   matchMedia('(max-width:900px)').addEventListener('change', function (m) { if (!m.matches) { $('asset').classList.remove('open'); document.body.classList.remove('sheet'); } });
-  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { var g = document.querySelector('.lg'); if (g) draw(g); }, 120); });
+  if (!ro) { var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { var g = document.querySelector('.lg'); if (g) draw(g); }, 120); }); }
 
   list(); route(false);
   /* Lines need final font metrics */
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { var g = document.querySelector('.lg'); if (g) draw(g); });
+  if (!ro && document.fonts && document.fonts.ready) document.fonts.ready.then(function () { var g = document.querySelector('.lg'); if (g) draw(g); });
 })();
 </script>
 
