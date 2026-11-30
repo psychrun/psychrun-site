@@ -303,7 +303,7 @@
   .creds .block+.block{margin-top:32px}
   @media(max-width:760px){.creds{grid-template-columns:1fr;gap:28px}}
 
-  /* Closing scene: the line arrives at the Keeper's hill. Always night, whatever the hour. */
+  /* Closing scene: the line arrives at the Keeper's hill. Night colours here; the day set follows the .kp rules below. */
   .closing{--ink:#F4F1E6;--ink-2:#CBD8D1;--ink-3:#93AAA0;--line:rgba(143,167,156,.26);--accent:#C2A264;--accent-2:#E2C482;--on-accent:#12302A;
     margin-top:96px;padding:0;background:#0D2520;color:var(--ink);text-align:center}
   .closing .hill{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:96px;display:block}
@@ -345,6 +345,22 @@
   html.js-draw .rv.in{opacity:1;transform:none}
   .still *,.still *::before,.still *::after{animation-play-state:paused!important}
   @media(prefers-reduced-motion:reduce){.kp *{animation:none!important}.kp .cline{stroke-dashoffset:0}.closing blockquote{transition:none}}
+  /* By day the Keeper's hill turns lavender like the hero's hills, and he wears the same midnight indigo */
+  .closing,.closing-foot{transition:background-color 1.6s ease,color 1.6s ease}
+  .closing .hill path,.kp .star,.kp .cstar,.kp .cline,.kp .robe,.kp .face{transition:fill 1.6s ease,stroke 1.6s ease}
+  html[data-sky="day"] .closing{--ink:#2B2640;--ink-2:#463F5E;--ink-3:#544D6E;--line:rgba(43,38,64,.2);--accent:#8A6A2E;--accent-2:#6F5219;--on-accent:#FFFFFF;background:#D9D2EC}
+  html[data-sky="day"] .closing .hill path{fill:#D9D2EC}
+  html[data-sky="day"] .closing .ghost{box-shadow:inset 0 0 0 1px rgba(43,38,64,.4)}
+  html[data-sky="day"] .closing .ghost:hover{background:rgba(43,38,64,.06)}
+  html[data-sky="day"] .closing-foot{--ink-3:#544D6E;--line:rgba(43,38,64,.2);--accent:#6F5219;--accent-2:#4F3A10;background:#D9D2EC}
+  html[data-sky="day"] .kp .star{fill:#6E6590;opacity:.55}
+  html[data-sky="day"] .kp .cstar{fill:#8A6A2E}
+  html[data-sky="day"] .kp .cline{stroke:#8A6A2E}
+  html[data-sky="day"] .kp .robe{fill:#2C3566;stroke:#A3ACD9;stroke-opacity:.8}
+  html[data-sky="day"] .kp .face{fill:#1B2147}
+  html[data-sky="day"] .egg-door:hover+svg .cstar,html[data-sky="day"] .egg-door:focus-visible+svg .cstar{fill:#4F3A10}
+  html[data-sky="day"] .egg a{color:#8A5A00;border-bottom-color:rgba(138,90,0,.5)}
+  @media(prefers-reduced-motion:reduce){.closing,.closing-foot,.closing .hill path,.kp *{transition:none!important}}
 
   /* Print: plain black on white, every bullet shown, no scenery */
   @media print{
@@ -863,15 +879,15 @@
 <circle class="cstar" cx="126" cy="116" r="2.2"/><circle class="cstar" cx="125" cy="140" r="3"/>
 <path d="M150 150 C 190 185, 215 215, 236 244" fill="none" stroke="#C2A264" stroke-opacity=".35" stroke-dasharray="2 5"/>
 <g mask="url(#kpA-m)">
-<path d="M170 300 C 172 230 190 150 260 112 C 330 150 348 230 350 300 Z" fill="#1A3E36" stroke="#8FA79C" stroke-opacity=".55"/>
+<path class="robe" d="M170 300 C 172 230 190 150 260 112 C 330 150 348 230 350 300 Z" fill="#1A3E36" stroke="#8FA79C" stroke-opacity=".55"/>
 <path d="M214 300 C 220 250 232 222 260 214 C 288 222 300 250 306 300" fill="none" stroke="#8FA79C" stroke-opacity=".3"/>
 </g>
-<ellipse cx="260" cy="182" rx="30" ry="38" fill="#0A1C18"/>
+<ellipse class="face" cx="260" cy="182" rx="30" ry="38" fill="#0A1C18"/>
 <circle class="eye" cx="249" cy="180" r="2.2"/><circle class="eye" cx="271" cy="180" r="2.2"/>
 <circle class="glow" cx="260" cy="244" r="54" fill="url(#kpA-g)"/>
 <g class="float"><polygon points="218,262 260,274 260,244 218,232" fill="#F4F1E6" stroke="#C2A264"/><polygon points="260,274 302,262 302,232 260,244" fill="#F4F1E6" stroke="#C2A264"/>
 <path d="M226 244 L250 251 M226 251 L250 258 M226 258 L244 263 M270 251 L294 244 M270 258 L294 251 M276 263 L294 258" stroke="#C2A264" stroke-width=".9"/></g>
-<ellipse cx="214" cy="258" rx="12" ry="9" fill="#1A3E36" stroke="#8FA79C" stroke-opacity=".55"/><ellipse cx="306" cy="258" rx="12" ry="9" fill="#1A3E36" stroke="#8FA79C" stroke-opacity=".55"/>
+<ellipse class="robe" cx="214" cy="258" rx="12" ry="9" fill="#1A3E36" stroke="#8FA79C" stroke-opacity=".55"/><ellipse class="robe" cx="306" cy="258" rx="12" ry="9" fill="#1A3E36" stroke="#8FA79C" stroke-opacity=".55"/>
 <circle class="spark" cx="246" cy="230" r="1.4"/><circle class="spark" cx="274" cy="226" r="1.4" style="animation-delay:.9s"/><circle class="spark" cx="260" cy="236" r="1.4" style="animation-delay:1.8s"/>
 </svg>
     </div>
