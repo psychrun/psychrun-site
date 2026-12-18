@@ -1,0 +1,206 @@
+/* psychrun.com, night quest edition (December 2026).
+   An original 8-bit role-playing look: a title screen over a night city, then the career as a quest log,
+   the field notes as foes beaten, skills as a skill tree, credentials as achievements.
+   Every picture is drawn here, pixel by pixel. Built for phones first; wider screens add columns. */
+:root{
+  color-scheme:dark;
+  --ink:#0d0b1e; --win:#17143a; --win2:#221d4d; --line:#f2e9d0; --text:#f2e9d0; --muted:#b4aed3;
+  --amber:#ffb03a; --teal:#3fd6c1; --pink:#ff5c8a; --green:#7be05a; --purple:#5b3fa8;
+  --pix:"Silkscreen",ui-monospace,monospace; --body:"VT323",ui-monospace,monospace;
+}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--text);font:21px/1.3 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--pix);font-weight:400;line-height:1.2;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+main:focus{outline:none}
+.skip{position:absolute;left:12px;top:-80px;z-index:9;padding:8px 14px;background:var(--amber);color:var(--ink);font-family:var(--pix);font-size:13px}
+.skip:focus{top:12px}
+.in{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sp{display:block;image-rendering:pixelated;flex:none}
+
+/* A window: the one frame everything sits in. The frame is drawn with shadows so its corners stay square-cut. */
+.win{position:relative;background:var(--win);padding:16px;margin:4px;
+  box-shadow:-4px 0 0 0 var(--line),4px 0 0 0 var(--line),0 -4px 0 0 var(--line),0 4px 0 0 var(--line),inset 0 0 0 3px var(--win2)}
+.tag{font:12px/1.3 var(--pix);letter-spacing:.04em;color:var(--teal);text-transform:uppercase}
+
+/* Top bar */
+.bar{background:var(--ink);border-bottom:4px solid var(--win2)}
+.bar .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;padding-top:12px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font:15px/1 var(--pix);color:var(--amber)}
+.brand .sp{width:16px;height:16px}
+nav{display:flex;flex-wrap:wrap;gap:2px 14px}
+nav a{font:20px/1 var(--body);color:var(--muted);text-decoration:none;padding:8px 0}
+nav a:hover{color:var(--amber)}
+
+/* Title screen */
+.title{position:relative;overflow:hidden;background:linear-gradient(#0d0b1e,#1a1446 70%,#2a1d5c)}
+.title::before{content:"";position:absolute;left:0;top:0;width:2px;height:2px;background:transparent;box-shadow:1146px 476px 0 #ffe27a,1040px 194px 0 #ffe27a,1048px 487px 0 #f2e9d0,192px 457px 0 #f2e9d0,290px 92px 0 #a9a3c9,1219px 405px 0 #f2e9d0,1339px 161px 0 #ffe27a,1082px 64px 0 #f2e9d0,73px 194px 0 #f2e9d0,1228px 30px 0 #f2e9d0,668px 451px 0 #ffe27a,1063px 239px 0 #f2e9d0,1023px 4px 0 #a9a3c9,936px 284px 0 #f2e9d0,1128px 85px 0 #ffe27a,645px 235px 0 #a9a3c9,60px 71px 0 #a9a3c9,820px 110px 0 #f2e9d0,791px 68px 0 #a9a3c9,1px 218px 0 #f2e9d0,107px 481px 0 #f2e9d0,813px 429px 0 #ffe27a,1159px 203px 0 #f2e9d0,689px 89px 0 #a9a3c9,681px 15px 0 #a9a3c9,241px 137px 0 #ffe27a,206px 11px 0 #f2e9d0,952px 498px 0 #f2e9d0,1396px 192px 0 #f2e9d0,1042px 195px 0 #ffe27a,858px 392px 0 #f2e9d0,808px 430px 0 #f2e9d0,0px 276px 0 #f2e9d0,40px 215px 0 #a9a3c9,807px 102px 0 #f2e9d0,299px 218px 0 #f2e9d0,528px 9px 0 #ffe27a,606px 395px 0 #a9a3c9,152px 92px 0 #f2e9d0,1193px 248px 0 #f2e9d0,1231px 377px 0 #f2e9d0,1274px 464px 0 #a9a3c9,1202px 495px 0 #f2e9d0,790px 187px 0 #f2e9d0,636px 233px 0 #f2e9d0,388px 162px 0 #f2e9d0}
+.title .moon{position:absolute;right:max(16px,6vw);top:22px;width:40px;height:40px}
+.title .in{position:relative;padding-top:84px;padding-bottom:28px}
+.title h1{font-size:clamp(26px,6.4vw,52px);margin-top:14px;max-width:16ch;color:#fff;text-shadow:3px 3px 0 var(--purple)}
+.lede{margin-top:16px;max-width:46ch;color:var(--text)}
+.start{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:22px}
+.press{font:15px/1 var(--pix);color:var(--amber);text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.press::before{content:"";width:0;height:0;border-left:10px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
+@media(prefers-reduced-motion:no-preference){.press{animation:blink 1.2s steps(2,jump-none) infinite}}
+@keyframes blink{50%{opacity:.25}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;font:13px/1.2 var(--pix);text-decoration:none;color:var(--ink);background:var(--teal);margin:3px;
+  box-shadow:-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),inset 0 -4px 0 rgba(0,0,0,.25)}
+.btn.alt{background:var(--line)}
+.btn:active{translate:0 2px}
+.skyline{display:block;width:100%;height:clamp(56px,10vw,96px);margin-top:-8px}
+.ground{height:10px;background:var(--win2);border-top:2px solid #3a3270}
+
+/* Save file (the Now note) and the Keeper sit side by side on wide screens */
+.duo{display:grid;gap:22px;margin-top:28px}
+.save .head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.save b{font:14px/1.3 var(--pix);color:var(--amber)}
+.save p{margin-top:8px}
+.save a{color:var(--teal)}
+.keeper header{display:flex;gap:14px;align-items:center}
+.keeper header .sp{width:56px;height:56px;box-shadow:0 0 0 3px var(--line);background:var(--ink)}
+.keeper h2{font-size:16px;color:var(--amber)}
+.keeper header p{color:var(--muted);margin-top:4px;line-height:1.1}
+.keeper details{border-top:2px dashed #3a3270}
+.keeper details:first-of-type{margin-top:12px}
+.keeper summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center;min-height:46px;padding:4px 0}
+.keeper summary::-webkit-details-marker{display:none}
+.keeper summary::before{content:"";flex:none;width:0;height:0;border-left:8px solid var(--muted);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.keeper details[open] summary{color:var(--amber)}
+.keeper details[open] summary::before{border-left-color:var(--amber)}
+.keeper details p{padding:0 0 12px 18px;color:var(--text)}
+.keeper details p a{color:var(--teal);white-space:nowrap}
+
+/* Sections */
+.sec{padding:52px 0 8px}
+.sec>.in>header{margin-bottom:22px}
+.sec h2{font-size:clamp(22px,5vw,34px);margin-top:6px;color:#fff}
+.sec header p{color:var(--muted);margin-top:8px;max-width:52ch}
+.sec h3{font-size:17px;color:#fff}
+
+/* Character sheet */
+.sheet{display:grid;gap:18px}
+.sheet dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.sheet dt{font:13px/1.6 var(--pix);color:var(--teal)}
+.sheet dd{margin:0}
+.stats{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stats li{background:var(--ink);padding:10px 12px;line-height:1.1;color:var(--muted)}
+.stats b{display:block;font:20px/1.2 var(--pix);color:var(--amber);margin-bottom:4px}
+
+/* Quest log: a dotted path down the left, newest quest at the top */
+.quests{list-style:none;padding:0 0 0 30px;position:relative;display:grid;gap:26px}
+.quests::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:4px;background:repeating-linear-gradient(180deg,var(--muted) 0 6px,transparent 6px 12px)}
+.quest{position:relative}
+.quest::before{content:"";position:absolute;left:-28px;top:18px;width:16px;height:16px;background:var(--muted);box-shadow:inset -3px -3px 0 rgba(0,0,0,.35)}
+.quest.active::before{background:var(--amber)}
+.quest.next::before{background:var(--ink);box-shadow:inset 0 0 0 3px var(--muted)}
+.quest .tag{color:var(--muted)}
+.quest.active .tag{color:var(--amber)}
+.quest h3{font-size:clamp(17px,4.4vw,22px);margin-top:8px}
+.org{margin-top:4px;color:var(--teal)}
+.org span{color:var(--muted)}
+.quest>.win>p{margin-top:10px;max-width:62ch}
+.quest ul.points{margin-top:10px;padding-left:18px;max-width:62ch}
+.quest ul.points li{margin-top:4px}
+.quest ul.points li::marker{content:"▪ ";color:var(--amber)}
+.inv{margin-top:14px}
+.inv p{font:12px/1 var(--pix);color:var(--muted)}
+.inv ul{list-style:none;padding:0;margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.inv li{background:var(--ink);padding:2px 10px;font-size:19px;line-height:1.3;border:2px solid #3a3270}
+.active .inv li{border-color:var(--amber)}
+.quest.next .win{background:transparent;box-shadow:-4px 0 0 0 #3a3270,4px 0 0 0 #3a3270,0 -4px 0 0 #3a3270,0 4px 0 0 #3a3270}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.figs div{background:var(--ink);padding:10px;line-height:1.1;color:var(--muted)}
+.figs b{display:block;font:17px/1.2 var(--pix);color:var(--amber);margin-bottom:4px}
+.tonote{margin-top:12px}
+.tonote a{color:var(--teal)}
+details.more{margin-top:8px}
+details.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--muted)}
+details.more summary:hover{color:var(--text)}
+.catlink{margin-top:26px;color:var(--muted)}
+.catlink a{color:var(--amber)}
+
+/* Foes beaten (field notes) */
+.foes{display:grid;gap:22px}
+.foe .head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.foe .sp{width:48px;height:40px}
+.foe .fig{font:clamp(17px,4.6vw,26px)/1.2 var(--pix);color:var(--amber);margin-top:6px}
+.foe h3{margin-top:10px}
+.hp{margin-top:14px;display:grid;gap:6px}
+.hp div{display:grid;grid-template-columns:4em minmax(0,1fr);gap:10px;align-items:center;color:var(--muted)}
+.hp span:last-child{height:16px;background:var(--ink);padding:3px;box-shadow:inset 0 0 0 2px #3a3270}
+.hp i{display:block;height:100%;background:var(--pink)}
+.hp .aft i{background:var(--green)}
+.foe dl{margin-top:14px;display:grid;gap:8px}
+.foe dt{font:12px/1.4 var(--pix);color:var(--teal)}
+.foe dd{margin:0}
+
+/* Strategy (approach) */
+.moves{list-style:none;padding:0;display:grid;gap:22px;counter-reset:m}
+.moves li{display:flex;gap:14px;align-items:flex-start}
+.moves .sp{width:30px;height:30px;margin-top:2px}
+.moves p{margin-top:6px;color:var(--muted)}
+
+/* Skill tree (capabilities) */
+.skills{display:grid;gap:22px}
+.skill header{display:flex;gap:12px;align-items:center}
+.skill .sp{width:28px;height:28px}
+.skill p{margin-top:8px;color:var(--muted)}
+
+/* Achievements (credentials) */
+.ach{display:grid;gap:22px;align-items:start}
+.ach h3{color:var(--amber)}
+.ach ul{list-style:none;padding:0;margin-top:8px}
+.ach li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:2px dashed #3a3270}
+.ach li:last-child{border:0}
+.ach li .sp{width:14px;height:14px;margin-top:5px}
+.ach li span{display:block;color:var(--muted);font-size:18px}
+.ach p{margin-top:8px}
+.ach .small{color:var(--muted);font-size:18px}
+
+/* Continue? (contact) */
+.cont{margin-top:52px}
+.cont .in{padding-top:48px;padding-bottom:20px}
+.cont h2{font-size:clamp(26px,7vw,44px);color:#fff;text-shadow:3px 3px 0 var(--purple)}
+.cont blockquote{margin-top:16px;min-height:2.7em;font-size:24px;color:var(--amber);max-width:34ch;transition:opacity .4s}
+.cont .sub{margin-top:12px;max-width:48ch;color:var(--muted)}
+.reach{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:22px}
+/* Easter egg: a faint question mark among the stars, near the moon. It brightens on hover or focus. */
+.qdoor{position:absolute;z-index:1;top:18px;right:calc(max(16px,6vw) + 60px);width:44px;height:52px;padding:8px;border:0;background:none;cursor:pointer;opacity:.35;transition:opacity .3s}
+.qdoor .sp{width:100%;height:100%}
+.qdoor:hover,.qdoor:focus-visible,.qdoor[aria-expanded="true"]{opacity:1}
+.egg{font-size:24px}
+.egg a{color:var(--teal)}
+footer{background:var(--win2)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding-top:12px;padding-bottom:max(16px,env(safe-area-inset-bottom,0px));color:var(--muted)}
+
+/* Now page */
+.title.page .in{padding-bottom:36px}
+.prose p{max-width:60ch}
+.prose p+p{margin-top:12px}
+.shelf{display:grid;gap:22px}
+.shelf p{margin-top:8px;color:var(--muted)}
+.shelf h3{color:var(--amber)}
+
+/* Wider screens add columns; the phone layout above is the base. */
+@media(min-width:720px){
+  body{font-size:22px}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .foes,.ach,.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .moves{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .moves li{flex-direction:column}
+  .figs{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:960px){
+  .duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .sheet{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}
+  .skills{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .quests{padding-left:40px}
+  .quest::before{left:-38px}
+  .quests::before{left:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media print{.bar,.start,.keeper,.qdoor,.egg,.skyline,.title::before,.moon{display:none}body,.title,.win,footer{background:#fff!important;color:#000!important;box-shadow:none!important}}
