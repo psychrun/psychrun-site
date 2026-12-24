@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="claude:search" content="The now page of an 8-bit night-time role-playing style personal site: a starry title screen with a pixel moon and night city skyline, then cream-framed pixel windows on what the owner is doing this month at work, how, and what he is learning and reading.">
+<meta name="claude:search" content="The now page of a personal site styled as a Unix terminal: a dark window where cat now.md prints markdown front matter with the update date, then sections on work, approach, learning, building and reading, and what is not on the roadmap, with a green tmux-style status bar for navigation. Near-black background, soft green text, JetBrains Mono type.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Now — Saikiran Chennuri</title>
 <meta name="description" content="What Saikiran Chennuri, Data Owner in Hyderabad, is focused on right now: reshaping banking data for business and agentic AI use.">
 <link rel="canonical" href="https://psychrun.com/now/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0d0b1e">
+<meta name="theme-color" content="#070a08">
 <meta name="author" content="Saikiran Chennuri">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="psychrun.com">
@@ -25,84 +25,74 @@
 <meta name="twitter:image" content="https://psychrun.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="bar">
-  <div class="in">
-    <a class="brand" href="/"><svg class="sp orb" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="4" y="0" width="2" height="1" fill="#3fd6c1"/><rect x="3" y="1" width="1" height="1" fill="#3fd6c1"/><rect x="4" y="1" width="1" height="1" fill="#f2e9d0"/><rect x="5" y="1" width="2" height="1" fill="#3fd6c1"/><rect x="2" y="2" width="1" height="1" fill="#3fd6c1"/><rect x="3" y="2" width="1" height="1" fill="#f2e9d0"/><rect x="4" y="2" width="4" height="1" fill="#3fd6c1"/><rect x="1" y="3" width="1" height="1" fill="#3fd6c1"/><rect x="2" y="3" width="1" height="1" fill="#f2e9d0"/><rect x="3" y="3" width="5" height="1" fill="#3fd6c1"/><rect x="8" y="3" width="1" height="1" fill="#1f8f84"/><rect x="0" y="4" width="8" height="1" fill="#3fd6c1"/><rect x="8" y="4" width="2" height="1" fill="#1f8f84"/><rect x="0" y="5" width="1" height="1" fill="#1f8f84"/><rect x="1" y="5" width="6" height="1" fill="#3fd6c1"/><rect x="7" y="5" width="3" height="1" fill="#1f8f84"/><rect x="1" y="6" width="1" height="1" fill="#1f8f84"/><rect x="2" y="6" width="4" height="1" fill="#3fd6c1"/><rect x="6" y="6" width="3" height="1" fill="#1f8f84"/><rect x="2" y="7" width="1" height="1" fill="#1f8f84"/><rect x="3" y="7" width="2" height="1" fill="#3fd6c1"/><rect x="5" y="7" width="3" height="1" fill="#1f8f84"/><rect x="3" y="8" width="4" height="1" fill="#1f8f84"/><rect x="4" y="9" width="2" height="1" fill="#1f8f84"/></svg>psychrun</a>
-    <nav aria-label="Site"><a href="/#experience">Experience</a><a href="/#notes">Field notes</a><a href="/#capabilities">Skills</a><a href="/catalog/">Catalog</a><a href="/now/">Now</a><a href="/#contact">Contact</a></nav>
+<div class="win">
+<div class="titlebar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>saikiran@psychrun: ~/now — zsh</span></div>
+<main class="screen" id="main" tabindex="-1">
+
+<p class="cmd" style="margin-top:6px"><span class="ps1">saikiran@psychrun<b>:~$</b></span> <span class="c">cat now.md</span></p>
+<div class="out">
+  <div class="front">
+    <p>---</p>
+    <p><b>updated:</b> <time datetime="2026-11-28">28 November 2026</time></p>
+    <p>---</p>
   </div>
+  <h1>What I’m doing now.</h1>
+  <p class="lede">A snapshot of where my attention is this month, rather than a CV. If you’re reading this much later, the date above tells you how stale it is.</p>
 </div>
 
-<main id="main" tabindex="-1">
-<div class="title page">
-  <svg class="sp moon" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="2" y="0" width="4" height="1" fill="#f2e9d0"/><rect x="1" y="1" width="5" height="1" fill="#f2e9d0"/><rect x="6" y="1" width="1" height="1" fill="#a9a3c9"/><rect x="0" y="2" width="4" height="1" fill="#f2e9d0"/><rect x="4" y="2" width="2" height="1" fill="#a9a3c9"/><rect x="0" y="3" width="4" height="1" fill="#f2e9d0"/><rect x="4" y="3" width="1" height="1" fill="#a9a3c9"/><rect x="0" y="4" width="4" height="1" fill="#f2e9d0"/><rect x="4" y="4" width="1" height="1" fill="#a9a3c9"/><rect x="0" y="5" width="4" height="1" fill="#f2e9d0"/><rect x="4" y="5" width="2" height="1" fill="#a9a3c9"/><rect x="1" y="6" width="5" height="1" fill="#f2e9d0"/><rect x="6" y="6" width="1" height="1" fill="#a9a3c9"/><rect x="2" y="7" width="4" height="1" fill="#f2e9d0"/></svg>
-  <div class="in">
-    <p class="tag">Updated <time datetime="2026-11-28">28 November 2026</time></p>
-    <h1>What I’m doing now.</h1>
-    <p class="lede">A snapshot of where my attention is this month, rather than a CV. If you’re reading this much later, the date above tells you how stale it is.</p>
+<section id="work" aria-labelledby="work-h">
+  <h2 id="work-h">At work</h2>
+  <div class="out box">
+    <p>I’m a Data Owner with Mphasis at a global bank, looking after the data for a consumer banking line of business.</p>
+    <p>Most of my time goes on reshaping that data so it fits what the business and its AI agents actually need: which sources are fit to feed them, what each field really means, and how it stays validated and governed while the platform moves to the cloud.</p>
   </div>
-  <svg class="skyline" viewBox="0 0 160 32" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="0" y="18" width="12" height="14" fill="#1c1840"/><rect x="5" y="21" width="1" height="2" fill="#ffb03a"/><rect x="2" y="25" width="1" height="2" fill="#ffb03a"/><rect x="2" y="29" width="1" height="2" fill="#ffb03a"/><rect x="5" y="29" width="1" height="2" fill="#ffb03a"/><rect x="12" y="5" width="8" height="27" fill="#1c1840"/><rect x="14" y="12" width="1" height="2" fill="#ffb03a"/><rect x="17" y="12" width="1" height="2" fill="#ffb03a"/><rect x="17" y="24" width="1" height="2" fill="#ffb03a"/><rect x="17" y="28" width="1" height="2" fill="#ffb03a"/><rect x="20" y="4" width="8" height="28" fill="#1c1840"/><rect x="22" y="11" width="1" height="2" fill="#ffb03a"/><rect x="25" y="19" width="1" height="2" fill="#ffb03a"/><rect x="22" y="23" width="1" height="2" fill="#ffb03a"/><rect x="25" y="23" width="1" height="2" fill="#ffb03a"/><rect x="29" y="4" width="14" height="28" fill="#1c1840"/><rect x="37" y="7" width="1" height="2" fill="#ffb03a"/><rect x="40" y="7" width="1" height="2" fill="#ffb03a"/><rect x="34" y="11" width="1" height="2" fill="#ffb03a"/><rect x="40" y="15" width="1" height="2" fill="#ffb03a"/><rect x="34" y="19" width="1" height="2" fill="#ffb03a"/><rect x="37" y="23" width="1" height="2" fill="#ffb03a"/><rect x="44" y="20" width="14" height="12" fill="#1c1840"/><rect x="46" y="27" width="1" height="2" fill="#ffb03a"/><rect x="59" y="10" width="12" height="22" fill="#1c1840"/><rect x="61" y="21" width="1" height="2" fill="#ffb03a"/><rect x="64" y="21" width="1" height="2" fill="#ffb03a"/><rect x="61" y="29" width="1" height="2" fill="#ffb03a"/><rect x="67" y="29" width="1" height="2" fill="#ffb03a"/><rect x="71" y="5" width="14" height="27" fill="#1c1840"/><rect x="73" y="8" width="1" height="2" fill="#ffb03a"/><rect x="76" y="12" width="1" height="2" fill="#ffb03a"/><rect x="79" y="12" width="1" height="2" fill="#ffb03a"/><rect x="82" y="12" width="1" height="2" fill="#ffb03a"/><rect x="73" y="16" width="1" height="2" fill="#ffb03a"/><rect x="82" y="16" width="1" height="2" fill="#ffb03a"/><rect x="73" y="20" width="1" height="2" fill="#ffb03a"/><rect x="76" y="28" width="1" height="2" fill="#ffb03a"/><rect x="87" y="10" width="14" height="22" fill="#1c1840"/><rect x="92" y="13" width="1" height="2" fill="#ffb03a"/><rect x="98" y="13" width="1" height="2" fill="#ffb03a"/><rect x="89" y="17" width="1" height="2" fill="#ffb03a"/><rect x="92" y="17" width="1" height="2" fill="#ffb03a"/><rect x="95" y="17" width="1" height="2" fill="#ffb03a"/><rect x="89" y="21" width="1" height="2" fill="#ffb03a"/><rect x="92" y="21" width="1" height="2" fill="#ffb03a"/><rect x="95" y="21" width="1" height="2" fill="#ffb03a"/><rect x="98" y="21" width="1" height="2" fill="#ffb03a"/><rect x="92" y="25" width="1" height="2" fill="#ffb03a"/><rect x="89" y="29" width="1" height="2" fill="#ffb03a"/><rect x="92" y="29" width="1" height="2" fill="#ffb03a"/><rect x="101" y="7" width="8" height="25" fill="#1c1840"/><rect x="106" y="14" width="1" height="2" fill="#ffb03a"/><rect x="103" y="18" width="1" height="2" fill="#ffb03a"/><rect x="103" y="22" width="1" height="2" fill="#ffb03a"/><rect x="103" y="26" width="1" height="2" fill="#ffb03a"/><rect x="106" y="26" width="1" height="2" fill="#ffb03a"/><rect x="111" y="18" width="12" height="14" fill="#1c1840"/><rect x="113" y="25" width="1" height="2" fill="#ffb03a"/><rect x="119" y="25" width="1" height="2" fill="#ffb03a"/><rect x="124" y="5" width="10" height="27" fill="#1c1840"/><rect x="126" y="20" width="1" height="2" fill="#ffb03a"/><rect x="129" y="20" width="1" height="2" fill="#ffb03a"/><rect x="126" y="28" width="1" height="2" fill="#ffb03a"/><rect x="136" y="22" width="8" height="10" fill="#1c1840"/><rect x="138" y="29" width="1" height="2" fill="#ffb03a"/><rect x="145" y="11" width="14" height="21" fill="#1c1840"/><rect x="153" y="14" width="1" height="2" fill="#ffb03a"/><rect x="156" y="14" width="1" height="2" fill="#ffb03a"/><rect x="147" y="18" width="1" height="2" fill="#ffb03a"/><rect x="150" y="18" width="1" height="2" fill="#ffb03a"/><rect x="147" y="26" width="1" height="2" fill="#ffb03a"/><rect x="159" y="17" width="14" height="15" fill="#1c1840"/><rect x="167" y="20" width="1" height="2" fill="#ffb03a"/><rect x="170" y="24" width="1" height="2" fill="#ffb03a"/><rect x="161" y="28" width="1" height="2" fill="#ffb03a"/><rect x="167" y="28" width="1" height="2" fill="#ffb03a"/></svg>
-  <div class="ground" aria-hidden="true"></div>
+</section>
+
+<section id="approach" aria-labelledby="app-h">
+  <h2 id="app-h">How I’m going about it</h2>
+  <p class="dim">One habit, in three steps: analyse, assess, then build the full picture.</p>
+  <ol class="out md">
+    <li><h3><span class="n">1.</span> Analyse</h3><p>Find out where each number comes from and who relies on it, before changing anything.</p></li>
+    <li><h3><span class="n">2.</span> Assess</h3><p>Decide which source should answer each question, by grain, refresh and certification status.</p></li>
+    <li><h3><span class="n">3.</span> Build the full picture</h3><p>Fix and document the whole domain, so people and agents can find it and trust it, not just patch the one report.</p></li>
+  </ol>
+</section>
+
+<section id="outside" aria-labelledby="out-h">
+  <h2 id="out-h">Learning, building, reading</h2>
+  <ul class="out ls">
+    <li><div class="head"><span class="perm">-rw-r--r--</span><h3>learning</h3></div><p>How AI agents work, through a Coursera course on AI agents, and data engineering concepts through DataCamp.</p></li>
+    <li><div class="head"><span class="perm">-rw-r--r--</span><h3>building</h3></div><p>Bonds with AI agents. We’re still at the stage of checking each other’s work, which, as a Data Owner, is how I like every relationship to start.</p></li>
+    <li><div class="head"><span class="perm">-rw-r--r--</span><h3>reading</h3></div><p>Novels, mostly. I like stories where the world has gone wrong and someone has to make sense of it, which may explain the day job. Myths retold, Indian writers and a good thriller round it out.</p></li>
+  </ul>
+</section>
+
+<section id="not-now" aria-labelledby="not-h">
+  <h2 id="not-h">Not on the roadmap</h2>
+  <div class="out"><p><span class="r">[wontfix]</span> A new role. My current one still has open tickets, and I don’t leave those.</p></div>
+</section>
+
+<p class="cmd"><span class="ps1">saikiran@psychrun<b>:~$</b></span> <span class="c">cd ~</span></p>
+<div class="out">
+  <p><a href="/">Back to the homepage</a> · <a href="mailto:hello@psychrun.com">hello@psychrun.com</a></p>
+  <p class="dim">This is a <a href="https://nownownow.com/about" rel="noopener">now page</a>, an idea from Derek Sivers.</p>
 </div>
 
-<section class="sec" id="work">
-  <div class="in">
-    <header><p class="tag">Save file</p><h2>At work</h2></header>
-    <div class="win prose">
-      <p>I’m a Data Owner with Mphasis at a global bank, looking after the data for a consumer banking line of business.</p>
-      <p>Most of my time goes on reshaping that data so it fits what the business and its AI agents actually need: which sources are fit to feed them, what each field really means, and how it stays validated and governed while the platform moves to the cloud.</p>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="approach">
-  <div class="in">
-    <header><p class="tag">Strategy</p><h2>How I’m going about it</h2><p>One habit, in three steps: analyse, assess, then build the full picture.</p></header>
-    <ol class="moves">
-      <li class="win"><svg class="sp lens" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="2" y="0" width="4" height="1" fill="#3fd6c1"/><rect x="1" y="1" width="1" height="1" fill="#3fd6c1"/><rect x="6" y="1" width="1" height="1" fill="#3fd6c1"/><rect x="0" y="2" width="1" height="1" fill="#3fd6c1"/><rect x="7" y="2" width="1" height="1" fill="#3fd6c1"/><rect x="0" y="3" width="1" height="1" fill="#3fd6c1"/><rect x="7" y="3" width="1" height="1" fill="#3fd6c1"/><rect x="0" y="4" width="1" height="1" fill="#3fd6c1"/><rect x="7" y="4" width="1" height="1" fill="#3fd6c1"/><rect x="1" y="5" width="1" height="1" fill="#3fd6c1"/><rect x="6" y="5" width="1" height="1" fill="#3fd6c1"/><rect x="2" y="6" width="4" height="1" fill="#3fd6c1"/><rect x="6" y="6" width="2" height="1" fill="#c4741a"/><rect x="6" y="7" width="2" height="1" fill="#c4741a"/><rect x="7" y="8" width="2" height="1" fill="#c4741a"/><rect x="8" y="9" width="2" height="1" fill="#c4741a"/></svg><div><h3>Analyse</h3><p>Find out where each number comes from and who relies on it, before changing anything.</p></div></li>
-      <li class="win"><svg class="sp scroll" viewBox="0 0 12 10" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="0" y="0" width="2" height="1" fill="#c4741a"/><rect x="2" y="0" width="8" height="1" fill="#f2e9d0"/><rect x="10" y="0" width="2" height="1" fill="#c4741a"/><rect x="0" y="1" width="1" height="1" fill="#c4741a"/><rect x="2" y="1" width="8" height="1" fill="#f2e9d0"/><rect x="11" y="1" width="1" height="1" fill="#c4741a"/><rect x="2" y="2" width="1" height="1" fill="#f2e9d0"/><rect x="3" y="2" width="6" height="1" fill="#a9a3c9"/><rect x="9" y="2" width="1" height="1" fill="#f2e9d0"/><rect x="2" y="3" width="8" height="1" fill="#f2e9d0"/><rect x="2" y="4" width="1" height="1" fill="#f2e9d0"/><rect x="3" y="4" width="5" height="1" fill="#a9a3c9"/><rect x="8" y="4" width="2" height="1" fill="#f2e9d0"/><rect x="2" y="5" width="8" height="1" fill="#f2e9d0"/><rect x="2" y="6" width="1" height="1" fill="#f2e9d0"/><rect x="3" y="6" width="6" height="1" fill="#a9a3c9"/><rect x="9" y="6" width="1" height="1" fill="#f2e9d0"/><rect x="2" y="7" width="8" height="1" fill="#f2e9d0"/><rect x="0" y="8" width="1" height="1" fill="#c4741a"/><rect x="2" y="8" width="8" height="1" fill="#f2e9d0"/><rect x="11" y="8" width="1" height="1" fill="#c4741a"/><rect x="0" y="9" width="2" height="1" fill="#c4741a"/><rect x="2" y="9" width="8" height="1" fill="#f2e9d0"/><rect x="10" y="9" width="2" height="1" fill="#c4741a"/></svg><div><h3>Assess</h3><p>Decide which source should answer each question, by grain, refresh and certification status.</p></div></li>
-      <li class="win"><svg class="sp key" viewBox="0 0 12 5" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="1" y="0" width="3" height="1" fill="#ffb03a"/><rect x="0" y="1" width="1" height="1" fill="#ffb03a"/><rect x="4" y="1" width="1" height="1" fill="#ffb03a"/><rect x="0" y="2" width="1" height="1" fill="#ffb03a"/><rect x="4" y="2" width="8" height="1" fill="#ffb03a"/><rect x="0" y="3" width="1" height="1" fill="#ffb03a"/><rect x="4" y="3" width="1" height="1" fill="#ffb03a"/><rect x="8" y="3" width="1" height="1" fill="#ffb03a"/><rect x="10" y="3" width="1" height="1" fill="#ffb03a"/><rect x="1" y="4" width="3" height="1" fill="#ffb03a"/><rect x="8" y="4" width="1" height="1" fill="#ffb03a"/><rect x="10" y="4" width="1" height="1" fill="#ffb03a"/></svg><div><h3>Build the full picture</h3><p>Fix and document the whole domain, so people and agents can find it and trust it, not just patch the one report.</p></div></li>
-    </ol>
-  </div>
-</section>
-
-<section class="sec" id="outside">
-  <div class="in">
-    <header><p class="tag">Side quests</p><h2>Learning, building, reading</h2></header>
-    <div class="shelf">
-      <article class="win"><h3>Learning</h3><p>How AI agents work, through a Coursera course on AI agents, and data engineering concepts through DataCamp.</p></article>
-      <article class="win"><h3>Building</h3><p>Bonds with AI agents. We’re still at the stage of checking each other’s work, which, as a Data Owner, is how I like every relationship to start.</p></article>
-      <article class="win"><h3>Reading</h3><p>Novels, mostly. I like stories where the world has gone wrong and someone has to make sense of it, which may explain the day job. Myths retold, Indian writers and a good thriller round it out.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="not-now">
-  <div class="in">
-    <header><p class="tag">Locked</p><h2>Not on the roadmap</h2></header>
-    <div class="win prose"><p>A new role. My current one still has open tickets, and I don’t leave those.</p></div>
-  </div>
-</section>
-
-<section class="title cont">
-  <svg class="sp moon" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="2" y="0" width="4" height="1" fill="#f2e9d0"/><rect x="1" y="1" width="5" height="1" fill="#f2e9d0"/><rect x="6" y="1" width="1" height="1" fill="#a9a3c9"/><rect x="0" y="2" width="4" height="1" fill="#f2e9d0"/><rect x="4" y="2" width="2" height="1" fill="#a9a3c9"/><rect x="0" y="3" width="4" height="1" fill="#f2e9d0"/><rect x="4" y="3" width="1" height="1" fill="#a9a3c9"/><rect x="0" y="4" width="4" height="1" fill="#f2e9d0"/><rect x="4" y="4" width="1" height="1" fill="#a9a3c9"/><rect x="0" y="5" width="4" height="1" fill="#f2e9d0"/><rect x="4" y="5" width="2" height="1" fill="#a9a3c9"/><rect x="1" y="6" width="5" height="1" fill="#f2e9d0"/><rect x="6" y="6" width="1" height="1" fill="#a9a3c9"/><rect x="2" y="7" width="4" height="1" fill="#f2e9d0"/></svg>
-  <div class="in">
-    <div class="prose">
-      <p><a href="/">Back to the homepage</a> · <a href="mailto:hello@psychrun.com">hello@psychrun.com</a></p>
-      <p class="sub">This is a <a href="https://nownownow.com/about" rel="noopener">now page</a>, an idea from Derek Sivers.</p>
-    </div>
-  </div>
-  <svg class="skyline" viewBox="0 0 160 32" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="0" y="18" width="12" height="14" fill="#1c1840"/><rect x="5" y="21" width="1" height="2" fill="#ffb03a"/><rect x="2" y="25" width="1" height="2" fill="#ffb03a"/><rect x="2" y="29" width="1" height="2" fill="#ffb03a"/><rect x="5" y="29" width="1" height="2" fill="#ffb03a"/><rect x="12" y="5" width="8" height="27" fill="#1c1840"/><rect x="14" y="12" width="1" height="2" fill="#ffb03a"/><rect x="17" y="12" width="1" height="2" fill="#ffb03a"/><rect x="17" y="24" width="1" height="2" fill="#ffb03a"/><rect x="17" y="28" width="1" height="2" fill="#ffb03a"/><rect x="20" y="4" width="8" height="28" fill="#1c1840"/><rect x="22" y="11" width="1" height="2" fill="#ffb03a"/><rect x="25" y="19" width="1" height="2" fill="#ffb03a"/><rect x="22" y="23" width="1" height="2" fill="#ffb03a"/><rect x="25" y="23" width="1" height="2" fill="#ffb03a"/><rect x="29" y="4" width="14" height="28" fill="#1c1840"/><rect x="37" y="7" width="1" height="2" fill="#ffb03a"/><rect x="40" y="7" width="1" height="2" fill="#ffb03a"/><rect x="34" y="11" width="1" height="2" fill="#ffb03a"/><rect x="40" y="15" width="1" height="2" fill="#ffb03a"/><rect x="34" y="19" width="1" height="2" fill="#ffb03a"/><rect x="37" y="23" width="1" height="2" fill="#ffb03a"/><rect x="44" y="20" width="14" height="12" fill="#1c1840"/><rect x="46" y="27" width="1" height="2" fill="#ffb03a"/><rect x="59" y="10" width="12" height="22" fill="#1c1840"/><rect x="61" y="21" width="1" height="2" fill="#ffb03a"/><rect x="64" y="21" width="1" height="2" fill="#ffb03a"/><rect x="61" y="29" width="1" height="2" fill="#ffb03a"/><rect x="67" y="29" width="1" height="2" fill="#ffb03a"/><rect x="71" y="5" width="14" height="27" fill="#1c1840"/><rect x="73" y="8" width="1" height="2" fill="#ffb03a"/><rect x="76" y="12" width="1" height="2" fill="#ffb03a"/><rect x="79" y="12" width="1" height="2" fill="#ffb03a"/><rect x="82" y="12" width="1" height="2" fill="#ffb03a"/><rect x="73" y="16" width="1" height="2" fill="#ffb03a"/><rect x="82" y="16" width="1" height="2" fill="#ffb03a"/><rect x="73" y="20" width="1" height="2" fill="#ffb03a"/><rect x="76" y="28" width="1" height="2" fill="#ffb03a"/><rect x="87" y="10" width="14" height="22" fill="#1c1840"/><rect x="92" y="13" width="1" height="2" fill="#ffb03a"/><rect x="98" y="13" width="1" height="2" fill="#ffb03a"/><rect x="89" y="17" width="1" height="2" fill="#ffb03a"/><rect x="92" y="17" width="1" height="2" fill="#ffb03a"/><rect x="95" y="17" width="1" height="2" fill="#ffb03a"/><rect x="89" y="21" width="1" height="2" fill="#ffb03a"/><rect x="92" y="21" width="1" height="2" fill="#ffb03a"/><rect x="95" y="21" width="1" height="2" fill="#ffb03a"/><rect x="98" y="21" width="1" height="2" fill="#ffb03a"/><rect x="92" y="25" width="1" height="2" fill="#ffb03a"/><rect x="89" y="29" width="1" height="2" fill="#ffb03a"/><rect x="92" y="29" width="1" height="2" fill="#ffb03a"/><rect x="101" y="7" width="8" height="25" fill="#1c1840"/><rect x="106" y="14" width="1" height="2" fill="#ffb03a"/><rect x="103" y="18" width="1" height="2" fill="#ffb03a"/><rect x="103" y="22" width="1" height="2" fill="#ffb03a"/><rect x="103" y="26" width="1" height="2" fill="#ffb03a"/><rect x="106" y="26" width="1" height="2" fill="#ffb03a"/><rect x="111" y="18" width="12" height="14" fill="#1c1840"/><rect x="113" y="25" width="1" height="2" fill="#ffb03a"/><rect x="119" y="25" width="1" height="2" fill="#ffb03a"/><rect x="124" y="5" width="10" height="27" fill="#1c1840"/><rect x="126" y="20" width="1" height="2" fill="#ffb03a"/><rect x="129" y="20" width="1" height="2" fill="#ffb03a"/><rect x="126" y="28" width="1" height="2" fill="#ffb03a"/><rect x="136" y="22" width="8" height="10" fill="#1c1840"/><rect x="138" y="29" width="1" height="2" fill="#ffb03a"/><rect x="145" y="11" width="14" height="21" fill="#1c1840"/><rect x="153" y="14" width="1" height="2" fill="#ffb03a"/><rect x="156" y="14" width="1" height="2" fill="#ffb03a"/><rect x="147" y="18" width="1" height="2" fill="#ffb03a"/><rect x="150" y="18" width="1" height="2" fill="#ffb03a"/><rect x="147" y="26" width="1" height="2" fill="#ffb03a"/><rect x="159" y="17" width="14" height="15" fill="#1c1840"/><rect x="167" y="20" width="1" height="2" fill="#ffb03a"/><rect x="170" y="24" width="1" height="2" fill="#ffb03a"/><rect x="161" y="28" width="1" height="2" fill="#ffb03a"/><rect x="167" y="28" width="1" height="2" fill="#ffb03a"/></svg>
-  <div class="ground" aria-hidden="true"></div>
-</section>
+<footer><p>Saikiran Chennuri, Hyderabad · psychrun.com · Updated Dec 2026</p></footer>
 </main>
-<footer>
-  <div class="in"><span>Saikiran Chennuri, Hyderabad</span><span>psychrun.com · Updated Dec 2026</span></div>
-</footer>
+</div>
+
+<nav class="status" aria-label="Site">
+  <span class="s">[psychrun]</span>
+  <a href="/#experience">1:experience</a><a href="/#notes">2:field-notes</a><a href="/#capabilities">3:skills</a><a href="/catalog/">4:catalog</a><a href="/now/" aria-current="page">5:now</a><a href="/#contact">6:contact</a>
+  <span class="right">Hyderabad</span>
+</nav>
+<script src="/snow.js" defer></script>
 <script data-goatcounter="https://psychrun.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Saikiran Chennuri — Data Owner, Data Quality &amp; Governance</title>
-<meta name="claude:search" content="A personal portfolio website styled as an original 8-bit night-time role-playing game. A title screen with stars, a pixel moon and a night city skyline; a save-file box and a dialogue window with a hooded keeper portrait; a character sheet with real career numbers; the career as a quest log with inventory chips for tools; field notes as foes beaten with before and after bars; a skill tree, achievements and a Continue? screen for contact. Deep indigo, cream window frames, amber, teal and pink accents, Silkscreen and VT323 pixel type.">
+<meta name="claude:search" content="A personal portfolio website styled as a Unix terminal window: a dark window with three title-bar dots, an ASCII psychrun banner and message of the day, a blinking cursor, sections presented as shell commands and their output (whoami, a neofetch-style profile with a database ASCII logo, git log of the career with hashes and a HEAD marker, field-note log files with block-character progress bars, ls -l of skills, cat of credentials), a working command prompt at the end with a hidden dot-directory easter egg, and a green tmux-style status bar for navigation. Near-black background, soft green text, cyan, yellow and pink accents, JetBrains Mono type.">
 <meta name="description" content="Saikiran Chennuri, Data Owner in Hyderabad. Eight years across warehouses, catalogs and data governance, now owning and shaping banking data for business and agentic AI use.">
 <link rel="canonical" href="https://psychrun.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0d0b1e">
+<meta name="theme-color" content="#070a08">
 <meta name="author" content="Saikiran Chennuri">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="psychrun.com">
@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://psychrun.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">
 {
@@ -45,311 +45,397 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="bar">
-  <div class="in">
-    <a class="brand" href="/"><svg class="sp orb" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="4" y="0" width="2" height="1" fill="#3fd6c1"/><rect x="3" y="1" width="1" height="1" fill="#3fd6c1"/><rect x="4" y="1" width="1" height="1" fill="#f2e9d0"/><rect x="5" y="1" width="2" height="1" fill="#3fd6c1"/><rect x="2" y="2" width="1" height="1" fill="#3fd6c1"/><rect x="3" y="2" width="1" height="1" fill="#f2e9d0"/><rect x="4" y="2" width="4" height="1" fill="#3fd6c1"/><rect x="1" y="3" width="1" height="1" fill="#3fd6c1"/><rect x="2" y="3" width="1" height="1" fill="#f2e9d0"/><rect x="3" y="3" width="5" height="1" fill="#3fd6c1"/><rect x="8" y="3" width="1" height="1" fill="#1f8f84"/><rect x="0" y="4" width="8" height="1" fill="#3fd6c1"/><rect x="8" y="4" width="2" height="1" fill="#1f8f84"/><rect x="0" y="5" width="1" height="1" fill="#1f8f84"/><rect x="1" y="5" width="6" height="1" fill="#3fd6c1"/><rect x="7" y="5" width="3" height="1" fill="#1f8f84"/><rect x="1" y="6" width="1" height="1" fill="#1f8f84"/><rect x="2" y="6" width="4" height="1" fill="#3fd6c1"/><rect x="6" y="6" width="3" height="1" fill="#1f8f84"/><rect x="2" y="7" width="1" height="1" fill="#1f8f84"/><rect x="3" y="7" width="2" height="1" fill="#3fd6c1"/><rect x="5" y="7" width="3" height="1" fill="#1f8f84"/><rect x="3" y="8" width="4" height="1" fill="#1f8f84"/><rect x="4" y="9" width="2" height="1" fill="#1f8f84"/></svg>psychrun</a>
-    <nav aria-label="Site"><a href="#experience">Experience</a><a href="#notes">Field notes</a><a href="#capabilities">Skills</a><a href="/catalog/">Catalog</a><a href="/now/">Now</a><a href="#contact">Contact</a></nav>
-  </div>
+<div class="win">
+<div class="titlebar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>saikiran@psychrun: ~ — zsh</span></div>
+<main class="screen" id="main" tabindex="-1">
+
+<pre class="banner" aria-hidden="true">                 _
+ _ __ ____  _ __| |_  _ _ _  _ _ _
+| '_ (_-&lt; || / _| ' \| '_| || | ' \
+| .__/__/\_, \__|_||_|_|  \_,_|_||_|
+|_|      |__/</pre>
+<div class="motd">
+  <p>psychrun 8.0 (8 years in data) · Hyderabad</p>
+  <p>Type <span class="g">help</span> at the prompt at the bottom, or just scroll.</p>
+  <p class="holiday">* Season’s greetings. It’s snowing. Type <span class="y">snow</span> to stop or start it.</p>
 </div>
 
-<main id="main" tabindex="-1">
-<div class="title">
-  <svg class="sp moon" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="2" y="0" width="4" height="1" fill="#f2e9d0"/><rect x="1" y="1" width="5" height="1" fill="#f2e9d0"/><rect x="6" y="1" width="1" height="1" fill="#a9a3c9"/><rect x="0" y="2" width="4" height="1" fill="#f2e9d0"/><rect x="4" y="2" width="2" height="1" fill="#a9a3c9"/><rect x="0" y="3" width="4" height="1" fill="#f2e9d0"/><rect x="4" y="3" width="1" height="1" fill="#a9a3c9"/><rect x="0" y="4" width="4" height="1" fill="#f2e9d0"/><rect x="4" y="4" width="1" height="1" fill="#a9a3c9"/><rect x="0" y="5" width="4" height="1" fill="#f2e9d0"/><rect x="4" y="5" width="2" height="1" fill="#a9a3c9"/><rect x="1" y="6" width="5" height="1" fill="#f2e9d0"/><rect x="6" y="6" width="1" height="1" fill="#a9a3c9"/><rect x="2" y="7" width="4" height="1" fill="#f2e9d0"/></svg>
-  <div class="in">
-    <p class="tag">Saikiran Chennuri · Data Owner · Hyderabad</p>
+<section id="whoami" aria-labelledby="who-h">
+  <p class="cmd"><span class="ps1">saikiran@psychrun<b>:~$</b></span> <span class="c">whoami</span></p>
+  <div class="out">
+    <p class="y" id="who-h">Saikiran Chennuri · Data Owner · Hyderabad</p>
     <h1>Data you can trace, name, and answer for.</h1>
     <p class="lede">I own data for a consumer banking line of business at a global bank: deciding which sources can be trusted, fixing the ones that can’t, and shaping it for business reporting and agentic AI. Eight years across warehouses, catalogs and governance, at Mphasis, TCS and Cognizant.</p>
-    <div class="start">
-      <a class="press" href="#experience">Press start</a>
-      <a class="btn alt" href="#contact">Get in touch</a>
+    <div class="btns"><a class="btn" href="#experience">git log</a><a class="btn" href="#contact">mail me</a></div>
+  </div>
+</section>
+
+<section id="now-short">
+  <p class="cmd"><span class="ps1">saikiran@psychrun<b>:~$</b></span> <span class="c">cat now.txt</span></p>
+  <div class="out box">
+    <p class="dim">## Now, November 2026</p>
+    <p>Reshaping consumer banking data domains so agentic AI can use them safely, and keeping them validated and governed through a cloud migration. <a href="/now/">More on what I’m doing now</a></p>
+  </div>
+</section>
+
+<section id="keeper" class="keeper" aria-labelledby="keeper-h">
+  <h2 id="keeper-h">Ask the Keeper</h2>
+  <p class="cmd"><span class="ps1">saikiran@psychrun<b>:~$</b></span> <span class="c">./ask-the-keeper</span></p>
+  <div class="out">
+    <p class="dim">The Keeper answers only what he can trace. Pick a question.</p>
+    <details name="keeper" open><summary>What do you do?</summary><p>I own data for a consumer banking line of business. That means deciding which sources can be trusted, fixing the ones that can’t, and putting a name to every answer. <a href="#experience">See the work</a></p></details>
+    <details name="keeper"><summary>Where have you done it?</summary><p>Eight years across four roles. Now a Data Owner with Mphasis at a global bank. Before that, catalog lead at TCS for a pan-European insurer, and warehouse operations at Cognizant for a vehicle maker and a UK bank. <a href="#experience">Experience</a></p></details>
+    <details name="keeper"><summary>What do you work with?</summary><p>Data catalogs, data inventories, data quality tools and internal tooling. <a href="#capabilities">Skills</a></p></details>
+    <details name="keeper"><summary>Something you fixed?</summary><p>Something new every day. Right now I’m reshaping data so it fits what the business and its AI agents need. <a href="#notes">Field notes</a></p></details>
+    <details name="keeper"><summary>How do you work?</summary><p>Analyse, assess, then build the full picture. <a href="#approach">Approach</a></p></details>
+    <details name="keeper"><summary>How do I reach you?</summary><p>Email hello@psychrun.com or connect on LinkedIn. I’m always happy to talk catalogs, lineage and owning data at scale. <a href="#contact">Contact</a></p></details>
+  </div>
+</section>
+
+<section id="character" aria-labelledby="char-h">
+  <h2 id="char-h">At a glance</h2>
+  <p class="cmd"><span class="ps1">saikiran@psychrun<b>:~$</b></span> <span class="c">neofetch</span></p>
+  <div class="out fetch">
+<pre aria-hidden="true">   .-""""""-.
+  (__________)
+  |  ______  |
+  | (______) |
+  |  ______  |
+  | (______) |
+  '-.______.-'</pre>
+    <div>
+      <p><span class="g">saikiran</span>@<span class="g">psychrun</span></p>
+      <p class="sep">-----------------</p>
+      <dl>
+        <dt>Name</dt><dd>Saikiran Chennuri</dd>
+        <dt>Role</dt><dd>Data Owner</dd>
+        <dt>Team</dt><dd>Mphasis, at a global bank</dd>
+        <dt>Base</dt><dd>Hyderabad</dd>
+        <dt>Uptime</dt><dd>8 years in data</dd>
+        <dt>Speaks</dt><dd>English, Telugu, Hindi</dd>
+      </dl>
     </div>
   </div>
-  <svg class="skyline" viewBox="0 0 160 32" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="0" y="18" width="12" height="14" fill="#1c1840"/><rect x="5" y="21" width="1" height="2" fill="#ffb03a"/><rect x="2" y="25" width="1" height="2" fill="#ffb03a"/><rect x="2" y="29" width="1" height="2" fill="#ffb03a"/><rect x="5" y="29" width="1" height="2" fill="#ffb03a"/><rect x="12" y="5" width="8" height="27" fill="#1c1840"/><rect x="14" y="12" width="1" height="2" fill="#ffb03a"/><rect x="17" y="12" width="1" height="2" fill="#ffb03a"/><rect x="17" y="24" width="1" height="2" fill="#ffb03a"/><rect x="17" y="28" width="1" height="2" fill="#ffb03a"/><rect x="20" y="4" width="8" height="28" fill="#1c1840"/><rect x="22" y="11" width="1" height="2" fill="#ffb03a"/><rect x="25" y="19" width="1" height="2" fill="#ffb03a"/><rect x="22" y="23" width="1" height="2" fill="#ffb03a"/><rect x="25" y="23" width="1" height="2" fill="#ffb03a"/><rect x="29" y="4" width="14" height="28" fill="#1c1840"/><rect x="37" y="7" width="1" height="2" fill="#ffb03a"/><rect x="40" y="7" width="1" height="2" fill="#ffb03a"/><rect x="34" y="11" width="1" height="2" fill="#ffb03a"/><rect x="40" y="15" width="1" height="2" fill="#ffb03a"/><rect x="34" y="19" width="1" height="2" fill="#ffb03a"/><rect x="37" y="23" width="1" height="2" fill="#ffb03a"/><rect x="44" y="20" width="14" height="12" fill="#1c1840"/><rect x="46" y="27" width="1" height="2" fill="#ffb03a"/><rect x="59" y="10" width="12" height="22" fill="#1c1840"/><rect x="61" y="21" width="1" height="2" fill="#ffb03a"/><rect x="64" y="21" width="1" height="2" fill="#ffb03a"/><rect x="61" y="29" width="1" height="2" fill="#ffb03a"/><rect x="67" y="29" width="1" height="2" fill="#ffb03a"/><rect x="71" y="5" width="14" height="27" fill="#1c1840"/><rect x="73" y="8" width="1" height="2" fill="#ffb03a"/><rect x="76" y="12" width="1" height="2" fill="#ffb03a"/><rect x="79" y="12" width="1" height="2" fill="#ffb03a"/><rect x="82" y="12" width="1" height="2" fill="#ffb03a"/><rect x="73" y="16" width="1" height="2" fill="#ffb03a"/><rect x="82" y="16" width="1" height="2" fill="#ffb03a"/><rect x="73" y="20" width="1" height="2" fill="#ffb03a"/><rect x="76" y="28" width="1" height="2" fill="#ffb03a"/><rect x="87" y="10" width="14" height="22" fill="#1c1840"/><rect x="92" y="13" width="1" height="2" fill="#ffb03a"/><rect x="98" y="13" width="1" height="2" fill="#ffb03a"/><rect x="89" y="17" width="1" height="2" fill="#ffb03a"/><rect x="92" y="17" width="1" height="2" fill="#ffb03a"/><rect x="95" y="17" width="1" height="2" fill="#ffb03a"/><rect x="89" y="21" width="1" height="2" fill="#ffb03a"/><rect x="92" y="21" width="1" height="2" fill="#ffb03a"/><rect x="95" y="21" width="1" height="2" fill="#ffb03a"/><rect x="98" y="21" width="1" height="2" fill="#ffb03a"/><rect x="92" y="25" width="1" height="2" fill="#ffb03a"/><rect x="89" y="29" width="1" height="2" fill="#ffb03a"/><rect x="92" y="29" width="1" height="2" fill="#ffb03a"/><rect x="101" y="7" width="8" height="25" fill="#1c1840"/><rect x="106" y="14" width="1" height="2" fill="#ffb03a"/><rect x="103" y="18" width="1" height="2" fill="#ffb03a"/><rect x="103" y="22" width="1" height="2" fill="#ffb03a"/><rect x="103" y="26" width="1" height="2" fill="#ffb03a"/><rect x="106" y="26" width="1" height="2" fill="#ffb03a"/><rect x="111" y="18" width="12" height="14" fill="#1c1840"/><rect x="113" y="25" width="1" height="2" fill="#ffb03a"/><rect x="119" y="25" width="1" height="2" fill="#ffb03a"/><rect x="124" y="5" width="10" height="27" fill="#1c1840"/><rect x="126" y="20" width="1" height="2" fill="#ffb03a"/><rect x="129" y="20" width="1" height="2" fill="#ffb03a"/><rect x="126" y="28" width="1" height="2" fill="#ffb03a"/><rect x="136" y="22" width="8" height="10" fill="#1c1840"/><rect x="138" y="29" width="1" height="2" fill="#ffb03a"/><rect x="145" y="11" width="14" height="21" fill="#1c1840"/><rect x="153" y="14" width="1" height="2" fill="#ffb03a"/><rect x="156" y="14" width="1" height="2" fill="#ffb03a"/><rect x="147" y="18" width="1" height="2" fill="#ffb03a"/><rect x="150" y="18" width="1" height="2" fill="#ffb03a"/><rect x="147" y="26" width="1" height="2" fill="#ffb03a"/><rect x="159" y="17" width="14" height="15" fill="#1c1840"/><rect x="167" y="20" width="1" height="2" fill="#ffb03a"/><rect x="170" y="24" width="1" height="2" fill="#ffb03a"/><rect x="161" y="28" width="1" height="2" fill="#ffb03a"/><rect x="167" y="28" width="1" height="2" fill="#ffb03a"/></svg>
-  <div class="ground" aria-hidden="true"></div>
-</div>
+  <p class="cmd"><span class="ps1">saikiran@psychrun<b>:~$</b></span> <span class="c">wc -l ~/career/*</span></p>
+  <ul class="out wc">
+    <li style="display:contents"><b>12M</b><span>metadata assets catalogued</span></li>
+    <li style="display:contents"><b>700</b><span>application connections</span></li>
+    <li style="display:contents"><b>10</b><span>countries scanned</span></li>
+    <li style="display:contents"><b>9</b><span>database technologies</span></li>
+    <li style="display:contents"><b>3</b><span>migrations led</span></li>
+    <li style="display:contents"><b>11</b><span>awards</span></li>
+  </ul>
+</section>
 
-<div class="in">
-  <div class="duo">
-    <aside class="win save" aria-labelledby="save-t">
-      <div class="head"><p class="tag">Save file</p><b id="save-t">Now, November 2026</b></div>
-      <p>Reshaping consumer banking data domains so agentic AI can use them safely, and keeping them validated and governed through a cloud migration. <a href="/now/">More on what I’m doing now</a></p>
-    </aside>
-
-    <div class="win keeper" id="keeper">
-      <header><svg class="sp keeper" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="6" y="0" width="4" height="1" fill="#3a2775"/><rect x="4" y="1" width="2" height="1" fill="#3a2775"/><rect x="6" y="1" width="4" height="1" fill="#5b3fa8"/><rect x="10" y="1" width="2" height="1" fill="#3a2775"/><rect x="3" y="2" width="1" height="1" fill="#3a2775"/><rect x="4" y="2" width="8" height="1" fill="#5b3fa8"/><rect x="12" y="2" width="1" height="1" fill="#3a2775"/><rect x="2" y="3" width="1" height="1" fill="#3a2775"/><rect x="3" y="3" width="10" height="1" fill="#5b3fa8"/><rect x="13" y="3" width="1" height="1" fill="#3a2775"/><rect x="2" y="4" width="1" height="1" fill="#3a2775"/><rect x="3" y="4" width="2" height="1" fill="#5b3fa8"/><rect x="5" y="4" width="6" height="1" fill="#0d0b1e"/><rect x="11" y="4" width="2" height="1" fill="#5b3fa8"/><rect x="13" y="4" width="1" height="1" fill="#3a2775"/><rect x="2" y="5" width="1" height="1" fill="#3a2775"/><rect x="3" y="5" width="1" height="1" fill="#5b3fa8"/><rect x="4" y="5" width="1" height="1" fill="#0d0b1e"/><rect x="5" y="5" width="6" height="1" fill="#e8b48a"/><rect x="11" y="5" width="1" height="1" fill="#0d0b1e"/><rect x="12" y="5" width="1" height="1" fill="#5b3fa8"/><rect x="13" y="5" width="1" height="1" fill="#3a2775"/><rect x="2" y="6" width="1" height="1" fill="#3a2775"/><rect x="3" y="6" width="1" height="1" fill="#5b3fa8"/><rect x="4" y="6" width="1" height="1" fill="#0d0b1e"/><rect x="5" y="6" width="1" height="1" fill="#e8b48a"/><rect x="6" y="6" width="1" height="1" fill="#0d0b1e"/><rect x="7" y="6" width="2" height="1" fill="#e8b48a"/><rect x="9" y="6" width="1" height="1" fill="#0d0b1e"/><rect x="10" y="6" width="1" height="1" fill="#e8b48a"/><rect x="11" y="6" width="1" height="1" fill="#0d0b1e"/><rect x="12" y="6" width="1" height="1" fill="#5b3fa8"/><rect x="13" y="6" width="1" height="1" fill="#3a2775"/><rect x="2" y="7" width="1" height="1" fill="#3a2775"/><rect x="3" y="7" width="1" height="1" fill="#5b3fa8"/><rect x="4" y="7" width="1" height="1" fill="#0d0b1e"/><rect x="5" y="7" width="6" height="1" fill="#e8b48a"/><rect x="11" y="7" width="1" height="1" fill="#0d0b1e"/><rect x="12" y="7" width="1" height="1" fill="#5b3fa8"/><rect x="13" y="7" width="1" height="1" fill="#3a2775"/><rect x="2" y="8" width="1" height="1" fill="#3a2775"/><rect x="3" y="8" width="1" height="1" fill="#5b3fa8"/><rect x="4" y="8" width="1" height="1" fill="#0d0b1e"/><rect x="5" y="8" width="1" height="1" fill="#e8b48a"/><rect x="6" y="8" width="4" height="1" fill="#f2e9d0"/><rect x="10" y="8" width="1" height="1" fill="#e8b48a"/><rect x="11" y="8" width="1" height="1" fill="#0d0b1e"/><rect x="12" y="8" width="1" height="1" fill="#5b3fa8"/><rect x="13" y="8" width="1" height="1" fill="#3a2775"/><rect x="2" y="9" width="1" height="1" fill="#3a2775"/><rect x="3" y="9" width="2" height="1" fill="#5b3fa8"/><rect x="5" y="9" width="1" height="1" fill="#0d0b1e"/><rect x="6" y="9" width="4" height="1" fill="#f2e9d0"/><rect x="10" y="9" width="1" height="1" fill="#0d0b1e"/><rect x="11" y="9" width="2" height="1" fill="#5b3fa8"/><rect x="13" y="9" width="1" height="1" fill="#3a2775"/><rect x="1" y="10" width="1" height="1" fill="#3a2775"/><rect x="2" y="10" width="4" height="1" fill="#5b3fa8"/><rect x="6" y="10" width="4" height="1" fill="#f2e9d0"/><rect x="10" y="10" width="4" height="1" fill="#5b3fa8"/><rect x="14" y="10" width="1" height="1" fill="#3a2775"/><rect x="1" y="11" width="1" height="1" fill="#3a2775"/><rect x="2" y="11" width="5" height="1" fill="#5b3fa8"/><rect x="7" y="11" width="2" height="1" fill="#f2e9d0"/><rect x="9" y="11" width="5" height="1" fill="#5b3fa8"/><rect x="14" y="11" width="1" height="1" fill="#3a2775"/><rect x="0" y="12" width="1" height="1" fill="#3a2775"/><rect x="1" y="12" width="2" height="1" fill="#5b3fa8"/><rect x="3" y="12" width="1" height="1" fill="#ffb03a"/><rect x="4" y="12" width="8" height="1" fill="#5b3fa8"/><rect x="12" y="12" width="1" height="1" fill="#ffb03a"/><rect x="13" y="12" width="2" height="1" fill="#5b3fa8"/><rect x="15" y="12" width="1" height="1" fill="#3a2775"/><rect x="0" y="13" width="1" height="1" fill="#3a2775"/><rect x="1" y="13" width="2" height="1" fill="#5b3fa8"/><rect x="3" y="13" width="1" height="1" fill="#ffb03a"/><rect x="4" y="13" width="8" height="1" fill="#5b3fa8"/><rect x="12" y="13" width="1" height="1" fill="#ffb03a"/><rect x="13" y="13" width="2" height="1" fill="#5b3fa8"/><rect x="15" y="13" width="1" height="1" fill="#3a2775"/><rect x="0" y="14" width="1" height="1" fill="#3a2775"/><rect x="1" y="14" width="2" height="1" fill="#5b3fa8"/><rect x="3" y="14" width="1" height="1" fill="#ffb03a"/><rect x="4" y="14" width="8" height="1" fill="#5b3fa8"/><rect x="12" y="14" width="1" height="1" fill="#ffb03a"/><rect x="13" y="14" width="2" height="1" fill="#5b3fa8"/><rect x="15" y="14" width="1" height="1" fill="#3a2775"/><rect x="0" y="15" width="16" height="1" fill="#3a2775"/></svg><div><h2>Ask the Keeper</h2><p>He answers only what he can trace.</p></div></header>
-      <details name="keeper" open><summary>What do you do?</summary><p>I own data for a consumer banking line of business. That means deciding which sources can be trusted, fixing the ones that can’t, and putting a name to every answer. <a href="#experience">See the work</a></p></details>
-      <details name="keeper"><summary>Where have you done it?</summary><p>Eight years across four roles. Now a Data Owner with Mphasis at a global bank. Before that, catalog lead at TCS for a pan-European insurer, and warehouse operations at Cognizant for a vehicle maker and a UK bank. <a href="#experience">Experience</a></p></details>
-      <details name="keeper"><summary>What do you work with?</summary><p>Data catalogs, data inventories, data quality tools and internal tooling. <a href="#capabilities">Skills</a></p></details>
-      <details name="keeper"><summary>Something you fixed?</summary><p>Something new every day. Right now I’m reshaping data so it fits what the business and its AI agents need. <a href="#notes">Field notes</a></p></details>
-      <details name="keeper"><summary>How do you work?</summary><p>Analyse, assess, then build the full picture. <a href="#approach">Approach</a></p></details>
-      <details name="keeper"><summary>How do I reach you?</summary><p>Email hello@psychrun.com or connect on LinkedIn. I’m always happy to talk catalogs, lineage and owning data at scale. <a href="#contact">Contact</a></p></details>
-    </div>
-  </div>
-</div>
-
-<section class="sec" id="character">
-  <div class="in">
-    <header><p class="tag">At a glance</p><h2>Character sheet</h2></header>
-    <div class="sheet">
-      <div class="win">
-        <dl>
-          <dt>Name</dt><dd>Saikiran Chennuri</dd>
-          <dt>Class</dt><dd>Data Owner</dd>
-          <dt>Guild</dt><dd>Mphasis, at a global bank</dd>
-          <dt>Base</dt><dd>Hyderabad</dd>
-          <dt>Level</dt><dd>8 years in data</dd>
-          <dt>Speaks</dt><dd>English, Telugu, Hindi</dd>
-        </dl>
-      </div>
-      <ul class="stats win">
-        <li><b>12M</b>metadata assets catalogued</li>
-        <li><b>700</b>application connections</li>
-        <li><b>10</b>countries scanned</li>
-        <li><b>9</b>database technologies</li>
-        <li><b>3</b>migrations led</li>
-        <li><b>11</b>awards</li>
+<section id="experience" aria-labelledby="exp-h">
+  <h2 id="exp-h">Experience</h2>
+  <p class="cmd"><span class="ps1">saikiran@psychrun<b>:~$</b></span> <span class="c">git log --graph career</span></p>
+  <p class="dim">Four roles across three firms, newest first, and where it’s heading next.</p>
+  <ol class="out log">
+    <li>
+      <div class="line"><span class="hash">9e41c07</span> <span class="ref">(origin/next)</span> <h3>Agentic AI data</h3></div>
+      <p>Where this is heading: data that business teams and AI agents can find, trust and trace.</p>
+      <ul class="deps"><li class="lbl" style="display:inline">carrying forward:</li> <li>Data quality tools</li><li>Lineage and metadata</li></ul>
+    </li>
+    <li>
+      <div class="line"><span class="hash">3f9d4b1</span> <span class="ref">(<b>HEAD -&gt; main</b>)</span> <h3>Data Owner</h3> <span class="here">← I’m here now</span></div>
+      <p class="meta">Date: August 2026 – now</p>
+      <p class="org">Mphasis · <span>embedded at a global bank (consumer banking), Hyderabad</span></p>
+      <p>Data Owner for a consumer banking line of business, accountable for the accuracy, consistency and completeness of an assigned set of data domains. The role sits between business stakeholders, data engineering, architecture and governance.</p>
+      <ul class="deps"><li class="lbl" style="display:inline">deps:</li> <li>SQL</li><li>Data catalogs and inventories</li><li>Data quality tools</li><li>Lineage and metadata</li></ul>
+      <ul class="bul">
+        <li>Analysing data in SQL to surface quality issues, tracing them to root cause, and leading remediation through to corrective action.</li>
+        <li>Reshaping data in owned domains to meet business and agentic AI needs.</li>
+        <li>Working daily across the bank's internal tools, data catalogs, data inventories and data quality tools.</li>
       </ul>
-    </div>
-  </div>
+      <details class="more"><summary>git show --more</summary>
+      <ul class="bul">
+        <li>Defining and enforcing governance standards and policies for owned domains, and keeping them aligned with the enterprise framework.</li>
+        <li>Ensuring data readiness, validation and governance across the cloud migration lifecycle.</li>
+        <li>Monitoring data quality metrics and reporting on ownership, quality and governance through dashboards and documentation.</li>
+        <li>Contributing to lineage, metadata management and master data management initiatives.</li>
+      </ul>
+      </details>
+    </li>
+    <li>
+      <div class="line"><span class="hash">b82c0de</span> <h3>Lead EDC Developer</h3></div>
+      <p class="meta">Date: October 2022 – May 2026</p>
+      <p class="org">Tata Consultancy Services · <span>pan-European insurance group, GDPR governance programme</span></p>
+      <p>Led Informatica Enterprise Data Catalog delivery across ten countries: catalog administration, resource and connection design, remote-agent scanning across regions, profiling, and data-domain discovery, with curated metadata flowing into Collibra for enterprise stewardship.</p>
+      <ul class="figs">
+        <li style="display:contents"><b>12M</b><span>metadata assets</span></li>
+        <li style="display:contents"><b>700</b><span>application connections</span></li>
+        <li style="display:contents"><b>10</b><span>countries</span></li>
+        <li style="display:contents"><b>9</b><span>database technologies</span></li>
+      </ul>
+      <ul class="deps"><li class="lbl" style="display:inline">deps:</li> <li>Informatica EDC</li><li>Collibra</li><li>Azure</li><li>Lineage and metadata</li></ul>
+      <ul class="bul">
+        <li>Stayed on as the team wound down from six to one, running the catalog end to end until project sunset: development, deployment, support, and every stakeholder conversation.</li>
+      </ul>
+      <p class="tonote"><a href="#note-scan">Read the field note on the scan fix</a></p>
+      <details class="more"><summary>git show --more</summary>
+      <ul class="bul">
+        <li>Built custom mapplets with regex-based data-domain rules that classified sensitive columns automatically for GDPR reporting.</li>
+        <li>Onboarded Azure SQL Data Warehouse as a cloud resource in EDC to meet EU residency requirements, an out-of-scope request delivered on priority.</li>
+        <li>Ran the EDC-to-Collibra REST integration as power user, from metadata pushes to debugging the early issues.</li>
+        <li>After the programme wound down, moved to a manufacturing client as L2 support and migration liaison for their OBIEE reporting estate, through to leaving TCS in May 2026.</li>
+      </ul>
+      </details>
+    </li>
+    <li>
+      <div class="line"><span class="hash">51a7e33</span> <h3>Senior System Analyst, Operations Lead</h3></div>
+      <p class="meta">Date: June 2021 – September 2022</p>
+      <p class="org">Cognizant · <span>vehicle manufacturer, Teradata data warehouse</span></p>
+      <p>Led a 12–15 member operations team covering system health, batch execution, database administration, and deployments for a Teradata warehouse fed by Informatica PowerCenter.</p>
+      <ul class="figs">
+        <li style="display:contents"><b>3 days</b><span>cloud migration, against a five-day plan</span></li>
+        <li style="display:contents"><b>12–15</b><span>member operations team</span></li>
+      </ul>
+      <ul class="deps"><li class="lbl" style="display:inline">deps:</li> <li>PowerCenter</li><li>Teradata</li><li>ServiceNow</li><li>SQL</li></ul>
+      <p class="tonote"><a href="#note-sla">Read the field note on the batch SLA</a></p>
+      <details class="more"><summary>git show --more</summary>
+      <ul class="bul">
+        <li>Led three migrations: two PowerCenter upgrades (9.x to 10.x) and an on-premise move to Teradata Cloud and Informatica Cloud, completed in three days against a five-day plan.</li>
+        <li>Introduced ServiceNow alert automation that reduced SLA misses and escalations; represented the team in daily Scrum and executed critical batch releases personally.</li>
+      </ul>
+      </details>
+    </li>
+    <li>
+      <div class="line"><span class="hash">0e4f1aa</span> <h3>Programmer Analyst Trainee, then System Analyst</h3> <span class="dim">(root commit)</span></div>
+      <p class="meta">Date: July 2018 – June 2021</p>
+      <p class="org">Cognizant · <span>UK banking institution</span></p>
+      <p>The first project, and still the foundation. Application and production support for banking systems on Unix and Oracle: batch jobs, server maintenance, uptime monitoring, incident troubleshooting, and user provisioning across Ab Initio and PowerCenter.</p>
+      <ul class="deps"><li class="lbl" style="display:inline">deps:</li> <li>Unix and Oracle</li><li>Ab Initio</li><li>PowerCenter</li></ul>
+      <details class="more"><summary>git show --more</summary>
+      <ul class="bul">
+        <li>Became the team's cross-functional resource across all three project domains, deployed by management on high-priority issues.</li>
+        <li>Resolved a major escalation by bringing every stakeholder into one thread and clearing a mismatch between what users expected and what they had requested.</li>
+      </ul>
+      </details>
+    </li>
+  </ol>
+  <p><a href="/catalog/">Open the full career catalog</a>: every role, tool, win and credential as a catalog asset, with lineage and quality checks.</p>
 </section>
 
-<section class="sec" id="experience">
-  <div class="in">
-    <header><p class="tag">Experience</p><h2>Quest log</h2><p>Four roles across three firms, newest first, and where it’s heading next.</p></header>
-    <ol class="quests">
-      <li class="quest next">
-        <div class="win">
-          <p class="tag">Next quest</p>
-          <h3>Agentic AI data</h3>
-          <p>Where this is heading: data that business teams and AI agents can find, trust and trace.</p>
-          <div class="inv"><p>Carrying forward</p><ul><li>Data quality tools</li><li>Lineage and metadata</li></ul></div>
-        </div>
-      </li>
-      <li class="quest active">
-        <div class="win">
-          <p class="tag">Active quest · August 2026 – now · I’m here now</p>
-          <h3>Data Owner</h3>
-          <p class="org">Mphasis · <span>embedded at a global bank (consumer banking), Hyderabad</span></p>
-          <p>Data Owner for a consumer banking line of business, accountable for the accuracy, consistency and completeness of an assigned set of data domains. The role sits between business stakeholders, data engineering, architecture and governance.</p>
-          <div class="inv"><p>Inventory</p><ul><li>SQL</li><li>Data catalogs and inventories</li><li>Data quality tools</li><li>Lineage and metadata</li></ul></div>
-          <ul class="points">
-            <li>Analysing data in SQL to surface quality issues, tracing them to root cause, and leading remediation through to corrective action.</li>
-            <li>Reshaping data in owned domains to meet business and agentic AI needs.</li>
-            <li>Working daily across the bank's internal tools, data catalogs, data inventories and data quality tools.</li>
-          </ul>
-          <details class="more"><summary>More from this quest</summary>
-          <ul class="points">
-            <li>Defining and enforcing governance standards and policies for owned domains, and keeping them aligned with the enterprise framework.</li>
-            <li>Ensuring data readiness, validation and governance across the cloud migration lifecycle.</li>
-            <li>Monitoring data quality metrics and reporting on ownership, quality and governance through dashboards and documentation.</li>
-            <li>Contributing to lineage, metadata management and master data management initiatives.</li>
-          </ul>
-          </details>
-        </div>
-      </li>
-      <li class="quest">
-        <div class="win">
-          <p class="tag">Cleared · October 2022 – May 2026</p>
-          <h3>Lead EDC Developer</h3>
-          <p class="org">Tata Consultancy Services · <span>pan-European insurance group, GDPR governance programme</span></p>
-          <p>Led Informatica Enterprise Data Catalog delivery across ten countries: catalog administration, resource and connection design, remote-agent scanning across regions, profiling, and data-domain discovery, with curated metadata flowing into Collibra for enterprise stewardship.</p>
-          <div class="figs">
-            <div><b>12M</b>metadata assets</div>
-            <div><b>700</b>application connections</div>
-            <div><b>10</b>countries</div>
-            <div><b>9</b>database technologies</div>
-          </div>
-          <div class="inv"><p>Inventory</p><ul><li>Informatica EDC</li><li>Collibra</li><li>Azure</li><li>Lineage and metadata</li></ul></div>
-          <ul class="points">
-            <li>Stayed on as the team wound down from six to one, running the catalog end to end until project sunset: development, deployment, support, and every stakeholder conversation.</li>
-          </ul>
-          <p class="tonote"><a href="#note-scan">Read the field note on the scan fix</a></p>
-          <details class="more"><summary>More from this quest</summary>
-          <ul class="points">
-            <li>Built custom mapplets with regex-based data-domain rules that classified sensitive columns automatically for GDPR reporting.</li>
-            <li>Onboarded Azure SQL Data Warehouse as a cloud resource in EDC to meet EU residency requirements, an out-of-scope request delivered on priority.</li>
-            <li>Ran the EDC-to-Collibra REST integration as power user, from metadata pushes to debugging the early issues.</li>
-            <li>After the programme wound down, moved to a manufacturing client as L2 support and migration liaison for their OBIEE reporting estate, through to leaving TCS in May 2026.</li>
-          </ul>
-          </details>
-        </div>
-      </li>
-      <li class="quest">
-        <div class="win">
-          <p class="tag">Cleared · June 2021 – September 2022</p>
-          <h3>Senior System Analyst, Operations Lead</h3>
-          <p class="org">Cognizant · <span>vehicle manufacturer, Teradata data warehouse</span></p>
-          <p>Led a 12–15 member operations team covering system health, batch execution, database administration, and deployments for a Teradata warehouse fed by Informatica PowerCenter.</p>
-          <div class="figs">
-            <div><b>3 days</b>cloud migration, against a five-day plan</div>
-            <div><b>12–15</b>member operations team</div>
-          </div>
-          <div class="inv"><p>Inventory</p><ul><li>PowerCenter</li><li>Teradata</li><li>ServiceNow</li><li>SQL</li></ul></div>
-          <p class="tonote"><a href="#note-sla">Read the field note on the batch SLA</a></p>
-          <details class="more"><summary>More from this quest</summary>
-          <ul class="points">
-            <li>Led three migrations: two PowerCenter upgrades (9.x to 10.x) and an on-premise move to Teradata Cloud and Informatica Cloud, completed in three days against a five-day plan.</li>
-            <li>Introduced ServiceNow alert automation that reduced SLA misses and escalations; represented the team in daily Scrum and executed critical batch releases personally.</li>
-          </ul>
-          </details>
-        </div>
-      </li>
-      <li class="quest">
-        <div class="win">
-          <p class="tag">Cleared · July 2018 – June 2021</p>
-          <h3>Programmer Analyst Trainee, then System Analyst</h3>
-          <p class="org">Cognizant · <span>UK banking institution</span></p>
-          <p>The first project, and still the foundation. Application and production support for banking systems on Unix and Oracle: batch jobs, server maintenance, uptime monitoring, incident troubleshooting, and user provisioning across Ab Initio and PowerCenter.</p>
-          <div class="inv"><p>Inventory</p><ul><li>Unix and Oracle</li><li>Ab Initio</li><li>PowerCenter</li></ul></div>
-          <details class="more"><summary>More from this quest</summary>
-          <ul class="points">
-            <li>Became the team's cross-functional resource across all three project domains, deployed by management on high-priority issues.</li>
-            <li>Resolved a major escalation by bringing every stakeholder into one thread and clearing a mismatch between what users expected and what they had requested.</li>
-          </ul>
-          </details>
-        </div>
-      </li>
-    </ol>
-    <p class="catlink"><a href="/catalog/">Open the full career catalog</a>: every role, tool, win and credential as a catalog asset, with lineage and quality checks.</p>
-  </div>
-</section>
-
-<section class="sec" id="notes">
-  <div class="in">
-    <header><p class="tag">Field notes</p><h2>Foes beaten</h2><p>Two fixes, written up: the problem, what I did, and what changed.</p></header>
-    <div class="foes">
-      <article class="win foe" id="note-sla">
-        <div class="head"><div><p class="tag">Defeated</p><p class="fig">70% → 98%</p></div><svg class="sp glitch" viewBox="0 0 12 10" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="3" y="0" width="6" height="1" fill="#ff5c8a"/><rect x="2" y="1" width="8" height="1" fill="#ff5c8a"/><rect x="1" y="2" width="2" height="1" fill="#ff5c8a"/><rect x="3" y="2" width="1" height="1" fill="#f2e9d0"/><rect x="4" y="2" width="1" height="1" fill="#0d0b1e"/><rect x="5" y="2" width="2" height="1" fill="#ff5c8a"/><rect x="7" y="2" width="1" height="1" fill="#f2e9d0"/><rect x="8" y="2" width="1" height="1" fill="#0d0b1e"/><rect x="9" y="2" width="2" height="1" fill="#ff5c8a"/><rect x="1" y="3" width="2" height="1" fill="#ff5c8a"/><rect x="3" y="3" width="1" height="1" fill="#f2e9d0"/><rect x="4" y="3" width="1" height="1" fill="#0d0b1e"/><rect x="5" y="3" width="2" height="1" fill="#ff5c8a"/><rect x="7" y="3" width="1" height="1" fill="#f2e9d0"/><rect x="8" y="3" width="1" height="1" fill="#0d0b1e"/><rect x="9" y="3" width="2" height="1" fill="#ff5c8a"/><rect x="0" y="4" width="12" height="1" fill="#ff5c8a"/><rect x="0" y="5" width="2" height="1" fill="#ff5c8a"/><rect x="2" y="5" width="1" height="1" fill="#0d0b1e"/><rect x="3" y="5" width="1" height="1" fill="#f2e9d0"/><rect x="4" y="5" width="1" height="1" fill="#0d0b1e"/><rect x="5" y="5" width="1" height="1" fill="#f2e9d0"/><rect x="6" y="5" width="1" height="1" fill="#0d0b1e"/><rect x="7" y="5" width="1" height="1" fill="#f2e9d0"/><rect x="8" y="5" width="1" height="1" fill="#0d0b1e"/><rect x="9" y="5" width="1" height="1" fill="#f2e9d0"/><rect x="10" y="5" width="2" height="1" fill="#ff5c8a"/><rect x="0" y="6" width="12" height="1" fill="#ff5c8a"/><rect x="0" y="7" width="1" height="1" fill="#b02d5a"/><rect x="1" y="7" width="10" height="1" fill="#ff5c8a"/><rect x="11" y="7" width="1" height="1" fill="#b02d5a"/><rect x="0" y="8" width="2" height="1" fill="#b02d5a"/><rect x="3" y="8" width="2" height="1" fill="#b02d5a"/><rect x="7" y="8" width="2" height="1" fill="#b02d5a"/><rect x="10" y="8" width="2" height="1" fill="#b02d5a"/><rect x="0" y="9" width="1" height="1" fill="#b02d5a"/><rect x="4" y="9" width="1" height="1" fill="#b02d5a"/><rect x="7" y="9" width="1" height="1" fill="#b02d5a"/><rect x="11" y="9" width="1" height="1" fill="#b02d5a"/></svg></div>
-        <h3>Getting a Teradata batch back on time</h3>
-        <div class="hp" aria-label="Nights the batch met its SLA, before and after">
-          <div><span>Before</span><span><i style="width:70%"></i></span></div>
-          <div class="aft"><span>After</span><span><i style="width:98%"></i></span></div>
-        </div>
-        <dl><dt>Problem</dt><dd>The nightly batch for a vehicle manufacturer's warehouse met its SLA only seven nights in ten.</dd><dt>Approach</dt><dd>Parameter optimisation, query tuning, process fixes, and ServiceNow alert automation so misses were caught early.</dd><dt>Impact</dt><dd>98% SLA within three months, with fewer escalations.</dd></dl>
-      </article>
-      <article class="win foe" id="note-scan">
-        <div class="head"><div><p class="tag">Defeated</p><p class="fig">6–8 h → 1–2 h</p></div><svg class="sp glitch" viewBox="0 0 12 10" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="3" y="0" width="6" height="1" fill="#ff5c8a"/><rect x="2" y="1" width="8" height="1" fill="#ff5c8a"/><rect x="1" y="2" width="2" height="1" fill="#ff5c8a"/><rect x="3" y="2" width="1" height="1" fill="#f2e9d0"/><rect x="4" y="2" width="1" height="1" fill="#0d0b1e"/><rect x="5" y="2" width="2" height="1" fill="#ff5c8a"/><rect x="7" y="2" width="1" height="1" fill="#f2e9d0"/><rect x="8" y="2" width="1" height="1" fill="#0d0b1e"/><rect x="9" y="2" width="2" height="1" fill="#ff5c8a"/><rect x="1" y="3" width="2" height="1" fill="#ff5c8a"/><rect x="3" y="3" width="1" height="1" fill="#f2e9d0"/><rect x="4" y="3" width="1" height="1" fill="#0d0b1e"/><rect x="5" y="3" width="2" height="1" fill="#ff5c8a"/><rect x="7" y="3" width="1" height="1" fill="#f2e9d0"/><rect x="8" y="3" width="1" height="1" fill="#0d0b1e"/><rect x="9" y="3" width="2" height="1" fill="#ff5c8a"/><rect x="0" y="4" width="12" height="1" fill="#ff5c8a"/><rect x="0" y="5" width="2" height="1" fill="#ff5c8a"/><rect x="2" y="5" width="1" height="1" fill="#0d0b1e"/><rect x="3" y="5" width="1" height="1" fill="#f2e9d0"/><rect x="4" y="5" width="1" height="1" fill="#0d0b1e"/><rect x="5" y="5" width="1" height="1" fill="#f2e9d0"/><rect x="6" y="5" width="1" height="1" fill="#0d0b1e"/><rect x="7" y="5" width="1" height="1" fill="#f2e9d0"/><rect x="8" y="5" width="1" height="1" fill="#0d0b1e"/><rect x="9" y="5" width="1" height="1" fill="#f2e9d0"/><rect x="10" y="5" width="2" height="1" fill="#ff5c8a"/><rect x="0" y="6" width="12" height="1" fill="#ff5c8a"/><rect x="0" y="7" width="1" height="1" fill="#b02d5a"/><rect x="1" y="7" width="10" height="1" fill="#ff5c8a"/><rect x="11" y="7" width="1" height="1" fill="#b02d5a"/><rect x="0" y="8" width="2" height="1" fill="#b02d5a"/><rect x="3" y="8" width="2" height="1" fill="#b02d5a"/><rect x="7" y="8" width="2" height="1" fill="#b02d5a"/><rect x="10" y="8" width="2" height="1" fill="#b02d5a"/><rect x="0" y="9" width="1" height="1" fill="#b02d5a"/><rect x="4" y="9" width="1" height="1" fill="#b02d5a"/><rect x="7" y="9" width="1" height="1" fill="#b02d5a"/><rect x="11" y="9" width="1" height="1" fill="#b02d5a"/></svg></div>
-        <h3>Cutting catalog scans from a night to an hour or two</h3>
-        <div class="hp" aria-label="Hours per scan on the heaviest databases, before and after">
-          <div><span>Before</span><span><i style="width:100%"></i></span></div>
-          <div class="aft"><span>After</span><span><i style="width:25%"></i></span></div>
-        </div>
-        <dl><dt>Problem</dt><dd>Informatica EDC scans on the heaviest databases, among 12M metadata assets, ran six to eight hours.</dd><dt>Approach</dt><dd>Reworked the scanning strategy across remote agents in ten countries.</dd><dt>Impact</dt><dd>Scans on those databases down to one to two hours.</dd></dl>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="approach">
-  <div class="in">
-    <header><p class="tag">Approach</p><h2>Strategy</h2><p>Three habits that have held up across every estate.</p></header>
-    <ol class="moves">
-      <li class="win"><svg class="sp lens" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="2" y="0" width="4" height="1" fill="#3fd6c1"/><rect x="1" y="1" width="1" height="1" fill="#3fd6c1"/><rect x="6" y="1" width="1" height="1" fill="#3fd6c1"/><rect x="0" y="2" width="1" height="1" fill="#3fd6c1"/><rect x="7" y="2" width="1" height="1" fill="#3fd6c1"/><rect x="0" y="3" width="1" height="1" fill="#3fd6c1"/><rect x="7" y="3" width="1" height="1" fill="#3fd6c1"/><rect x="0" y="4" width="1" height="1" fill="#3fd6c1"/><rect x="7" y="4" width="1" height="1" fill="#3fd6c1"/><rect x="1" y="5" width="1" height="1" fill="#3fd6c1"/><rect x="6" y="5" width="1" height="1" fill="#3fd6c1"/><rect x="2" y="6" width="4" height="1" fill="#3fd6c1"/><rect x="6" y="6" width="2" height="1" fill="#c4741a"/><rect x="6" y="7" width="2" height="1" fill="#c4741a"/><rect x="7" y="8" width="2" height="1" fill="#c4741a"/><rect x="8" y="9" width="2" height="1" fill="#c4741a"/></svg><div><h3>Analyse, assess, then build the full picture</h3><p>Before I change a number, I find out where it comes from, who relies on it, and which source should answer the question, by grain, refresh and certification status. Then I build the whole picture, not a patch.</p></div></li>
-      <li class="win"><svg class="sp scroll" viewBox="0 0 12 10" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="0" y="0" width="2" height="1" fill="#c4741a"/><rect x="2" y="0" width="8" height="1" fill="#f2e9d0"/><rect x="10" y="0" width="2" height="1" fill="#c4741a"/><rect x="0" y="1" width="1" height="1" fill="#c4741a"/><rect x="2" y="1" width="8" height="1" fill="#f2e9d0"/><rect x="11" y="1" width="1" height="1" fill="#c4741a"/><rect x="2" y="2" width="1" height="1" fill="#f2e9d0"/><rect x="3" y="2" width="6" height="1" fill="#a9a3c9"/><rect x="9" y="2" width="1" height="1" fill="#f2e9d0"/><rect x="2" y="3" width="8" height="1" fill="#f2e9d0"/><rect x="2" y="4" width="1" height="1" fill="#f2e9d0"/><rect x="3" y="4" width="5" height="1" fill="#a9a3c9"/><rect x="8" y="4" width="2" height="1" fill="#f2e9d0"/><rect x="2" y="5" width="8" height="1" fill="#f2e9d0"/><rect x="2" y="6" width="1" height="1" fill="#f2e9d0"/><rect x="3" y="6" width="6" height="1" fill="#a9a3c9"/><rect x="9" y="6" width="1" height="1" fill="#f2e9d0"/><rect x="2" y="7" width="8" height="1" fill="#f2e9d0"/><rect x="0" y="8" width="1" height="1" fill="#c4741a"/><rect x="2" y="8" width="8" height="1" fill="#f2e9d0"/><rect x="11" y="8" width="1" height="1" fill="#c4741a"/><rect x="0" y="9" width="2" height="1" fill="#c4741a"/><rect x="2" y="9" width="8" height="1" fill="#f2e9d0"/><rect x="10" y="9" width="2" height="1" fill="#c4741a"/></svg><div><h3>Lineage before dashboards</h3><p>I start from where the data enters and work forward, so every number downstream, and every AI answer built on it, has a path back.</p></div></li>
-      <li class="win"><svg class="sp key" viewBox="0 0 12 5" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="1" y="0" width="3" height="1" fill="#ffb03a"/><rect x="0" y="1" width="1" height="1" fill="#ffb03a"/><rect x="4" y="1" width="1" height="1" fill="#ffb03a"/><rect x="0" y="2" width="1" height="1" fill="#ffb03a"/><rect x="4" y="2" width="8" height="1" fill="#ffb03a"/><rect x="0" y="3" width="1" height="1" fill="#ffb03a"/><rect x="4" y="3" width="1" height="1" fill="#ffb03a"/><rect x="8" y="3" width="1" height="1" fill="#ffb03a"/><rect x="10" y="3" width="1" height="1" fill="#ffb03a"/><rect x="1" y="4" width="3" height="1" fill="#ffb03a"/><rect x="8" y="4" width="1" height="1" fill="#ffb03a"/><rect x="10" y="4" width="1" height="1" fill="#ffb03a"/></svg><div><h3>Owners, not custodians</h3><p>Governance fails quietly when everyone is responsible and no one is accountable. I push for a named owner on every critical element, with the authority to say no.</p></div></li>
-    </ol>
-  </div>
-</section>
-
-<section class="sec" id="capabilities">
-  <div class="in">
-    <header><p class="tag">Capabilities</p><h2>Skill tree</h2><p>What I can be handed, end to end.</p></header>
-    <div class="skills">
-      <div class="win skill"><header><svg class="sp key" viewBox="0 0 12 5" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="1" y="0" width="3" height="1" fill="#ffb03a"/><rect x="0" y="1" width="1" height="1" fill="#ffb03a"/><rect x="4" y="1" width="1" height="1" fill="#ffb03a"/><rect x="0" y="2" width="1" height="1" fill="#ffb03a"/><rect x="4" y="2" width="8" height="1" fill="#ffb03a"/><rect x="0" y="3" width="1" height="1" fill="#ffb03a"/><rect x="4" y="3" width="1" height="1" fill="#ffb03a"/><rect x="8" y="3" width="1" height="1" fill="#ffb03a"/><rect x="10" y="3" width="1" height="1" fill="#ffb03a"/><rect x="1" y="4" width="3" height="1" fill="#ffb03a"/><rect x="8" y="4" width="1" height="1" fill="#ffb03a"/><rect x="10" y="4" width="1" height="1" fill="#ffb03a"/></svg><h3>Data ownership and quality</h3></header><p>Owning data domains end to end: quality rules and metrics, root-cause analysis in SQL, remediation through to corrective action, and reporting through dashboards and documentation.</p></div>
-      <div class="win skill"><header><svg class="sp orb" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="4" y="0" width="2" height="1" fill="#3fd6c1"/><rect x="3" y="1" width="1" height="1" fill="#3fd6c1"/><rect x="4" y="1" width="1" height="1" fill="#f2e9d0"/><rect x="5" y="1" width="2" height="1" fill="#3fd6c1"/><rect x="2" y="2" width="1" height="1" fill="#3fd6c1"/><rect x="3" y="2" width="1" height="1" fill="#f2e9d0"/><rect x="4" y="2" width="4" height="1" fill="#3fd6c1"/><rect x="1" y="3" width="1" height="1" fill="#3fd6c1"/><rect x="2" y="3" width="1" height="1" fill="#f2e9d0"/><rect x="3" y="3" width="5" height="1" fill="#3fd6c1"/><rect x="8" y="3" width="1" height="1" fill="#1f8f84"/><rect x="0" y="4" width="8" height="1" fill="#3fd6c1"/><rect x="8" y="4" width="2" height="1" fill="#1f8f84"/><rect x="0" y="5" width="1" height="1" fill="#1f8f84"/><rect x="1" y="5" width="6" height="1" fill="#3fd6c1"/><rect x="7" y="5" width="3" height="1" fill="#1f8f84"/><rect x="1" y="6" width="1" height="1" fill="#1f8f84"/><rect x="2" y="6" width="4" height="1" fill="#3fd6c1"/><rect x="6" y="6" width="3" height="1" fill="#1f8f84"/><rect x="2" y="7" width="1" height="1" fill="#1f8f84"/><rect x="3" y="7" width="2" height="1" fill="#3fd6c1"/><rect x="5" y="7" width="3" height="1" fill="#1f8f84"/><rect x="3" y="8" width="4" height="1" fill="#1f8f84"/><rect x="4" y="9" width="2" height="1" fill="#1f8f84"/></svg><h3>Data for business and AI</h3></header><p>Getting data domains ready for business and agentic AI use: knowing which sources are fit to feed them, and documenting them so they can be found and trusted.</p></div>
-      <div class="win skill"><header><svg class="sp shield" viewBox="0 0 10 12" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="0" y="0" width="10" height="1" fill="#6d7aa8"/><rect x="0" y="1" width="1" height="1" fill="#6d7aa8"/><rect x="1" y="1" width="8" height="1" fill="#3fd6c1"/><rect x="9" y="1" width="1" height="1" fill="#6d7aa8"/><rect x="0" y="2" width="1" height="1" fill="#6d7aa8"/><rect x="1" y="2" width="3" height="1" fill="#3fd6c1"/><rect x="4" y="2" width="2" height="1" fill="#f2e9d0"/><rect x="6" y="2" width="3" height="1" fill="#3fd6c1"/><rect x="9" y="2" width="1" height="1" fill="#6d7aa8"/><rect x="0" y="3" width="1" height="1" fill="#6d7aa8"/><rect x="1" y="3" width="3" height="1" fill="#3fd6c1"/><rect x="4" y="3" width="2" height="1" fill="#f2e9d0"/><rect x="6" y="3" width="3" height="1" fill="#3fd6c1"/><rect x="9" y="3" width="1" height="1" fill="#6d7aa8"/><rect x="0" y="4" width="1" height="1" fill="#6d7aa8"/><rect x="1" y="4" width="1" height="1" fill="#3fd6c1"/><rect x="2" y="4" width="6" height="1" fill="#f2e9d0"/><rect x="8" y="4" width="1" height="1" fill="#3fd6c1"/><rect x="9" y="4" width="1" height="1" fill="#6d7aa8"/><rect x="0" y="5" width="1" height="1" fill="#6d7aa8"/><rect x="1" y="5" width="1" height="1" fill="#3fd6c1"/><rect x="2" y="5" width="6" height="1" fill="#f2e9d0"/><rect x="8" y="5" width="1" height="1" fill="#3fd6c1"/><rect x="9" y="5" width="1" height="1" fill="#6d7aa8"/><rect x="0" y="6" width="1" height="1" fill="#6d7aa8"/><rect x="1" y="6" width="3" height="1" fill="#3fd6c1"/><rect x="4" y="6" width="2" height="1" fill="#f2e9d0"/><rect x="6" y="6" width="3" height="1" fill="#3fd6c1"/><rect x="9" y="6" width="1" height="1" fill="#6d7aa8"/><rect x="0" y="7" width="1" height="1" fill="#6d7aa8"/><rect x="1" y="7" width="3" height="1" fill="#3fd6c1"/><rect x="4" y="7" width="2" height="1" fill="#f2e9d0"/><rect x="6" y="7" width="3" height="1" fill="#3fd6c1"/><rect x="9" y="7" width="1" height="1" fill="#6d7aa8"/><rect x="1" y="8" width="1" height="1" fill="#6d7aa8"/><rect x="2" y="8" width="6" height="1" fill="#3fd6c1"/><rect x="8" y="8" width="1" height="1" fill="#6d7aa8"/><rect x="2" y="9" width="1" height="1" fill="#6d7aa8"/><rect x="3" y="9" width="4" height="1" fill="#3fd6c1"/><rect x="7" y="9" width="1" height="1" fill="#6d7aa8"/><rect x="3" y="10" width="1" height="1" fill="#6d7aa8"/><rect x="4" y="10" width="2" height="1" fill="#3fd6c1"/><rect x="6" y="10" width="1" height="1" fill="#6d7aa8"/><rect x="4" y="11" width="2" height="1" fill="#6d7aa8"/></svg><h3>Governance frameworks</h3></header><p>Critical data element identification, business glossary ownership, data-domain rules and curation workflows, GDPR and data-residency design across jurisdictions.</p></div>
-      <div class="win skill"><header><svg class="sp lens" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="2" y="0" width="4" height="1" fill="#3fd6c1"/><rect x="1" y="1" width="1" height="1" fill="#3fd6c1"/><rect x="6" y="1" width="1" height="1" fill="#3fd6c1"/><rect x="0" y="2" width="1" height="1" fill="#3fd6c1"/><rect x="7" y="2" width="1" height="1" fill="#3fd6c1"/><rect x="0" y="3" width="1" height="1" fill="#3fd6c1"/><rect x="7" y="3" width="1" height="1" fill="#3fd6c1"/><rect x="0" y="4" width="1" height="1" fill="#3fd6c1"/><rect x="7" y="4" width="1" height="1" fill="#3fd6c1"/><rect x="1" y="5" width="1" height="1" fill="#3fd6c1"/><rect x="6" y="5" width="1" height="1" fill="#3fd6c1"/><rect x="2" y="6" width="4" height="1" fill="#3fd6c1"/><rect x="6" y="6" width="2" height="1" fill="#c4741a"/><rect x="6" y="7" width="2" height="1" fill="#c4741a"/><rect x="7" y="8" width="2" height="1" fill="#c4741a"/><rect x="8" y="9" width="2" height="1" fill="#c4741a"/></svg><h3>Lineage architecture</h3></header><p>Column-level lineage through ETL layers, and defensible manual lineage for legacy platforms that no scanner reads.</p></div>
-      <div class="win skill"><header><svg class="sp scroll" viewBox="0 0 12 10" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="0" y="0" width="2" height="1" fill="#c4741a"/><rect x="2" y="0" width="8" height="1" fill="#f2e9d0"/><rect x="10" y="0" width="2" height="1" fill="#c4741a"/><rect x="0" y="1" width="1" height="1" fill="#c4741a"/><rect x="2" y="1" width="8" height="1" fill="#f2e9d0"/><rect x="11" y="1" width="1" height="1" fill="#c4741a"/><rect x="2" y="2" width="1" height="1" fill="#f2e9d0"/><rect x="3" y="2" width="6" height="1" fill="#a9a3c9"/><rect x="9" y="2" width="1" height="1" fill="#f2e9d0"/><rect x="2" y="3" width="8" height="1" fill="#f2e9d0"/><rect x="2" y="4" width="1" height="1" fill="#f2e9d0"/><rect x="3" y="4" width="5" height="1" fill="#a9a3c9"/><rect x="8" y="4" width="2" height="1" fill="#f2e9d0"/><rect x="2" y="5" width="8" height="1" fill="#f2e9d0"/><rect x="2" y="6" width="1" height="1" fill="#f2e9d0"/><rect x="3" y="6" width="6" height="1" fill="#a9a3c9"/><rect x="9" y="6" width="1" height="1" fill="#f2e9d0"/><rect x="2" y="7" width="8" height="1" fill="#f2e9d0"/><rect x="0" y="8" width="1" height="1" fill="#c4741a"/><rect x="2" y="8" width="8" height="1" fill="#f2e9d0"/><rect x="11" y="8" width="1" height="1" fill="#c4741a"/><rect x="0" y="9" width="2" height="1" fill="#c4741a"/><rect x="2" y="9" width="8" height="1" fill="#f2e9d0"/><rect x="10" y="9" width="2" height="1" fill="#c4741a"/></svg><h3>Catalogs and metadata</h3></header><p>Now: the bank's own data catalogs and inventories. Previously: Informatica EDC end to end (scanning, profiling, remote agents across ten countries), with Collibra as power user and REST integrator.</p></div>
-      <div class="win skill"><header><svg class="sp disk" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="0" y="0" width="9" height="1" fill="#6d7aa8"/><rect x="0" y="1" width="2" height="1" fill="#6d7aa8"/><rect x="2" y="1" width="5" height="1" fill="#f2e9d0"/><rect x="7" y="1" width="3" height="1" fill="#6d7aa8"/><rect x="0" y="2" width="2" height="1" fill="#6d7aa8"/><rect x="2" y="2" width="5" height="1" fill="#f2e9d0"/><rect x="7" y="2" width="3" height="1" fill="#6d7aa8"/><rect x="0" y="3" width="10" height="1" fill="#6d7aa8"/><rect x="0" y="4" width="10" height="1" fill="#6d7aa8"/><rect x="0" y="5" width="1" height="1" fill="#6d7aa8"/><rect x="1" y="5" width="8" height="1" fill="#ff5c8a"/><rect x="9" y="5" width="1" height="1" fill="#6d7aa8"/><rect x="0" y="6" width="1" height="1" fill="#6d7aa8"/><rect x="1" y="6" width="1" height="1" fill="#ff5c8a"/><rect x="2" y="6" width="6" height="1" fill="#f2e9d0"/><rect x="8" y="6" width="1" height="1" fill="#ff5c8a"/><rect x="9" y="6" width="1" height="1" fill="#6d7aa8"/><rect x="0" y="7" width="1" height="1" fill="#6d7aa8"/><rect x="1" y="7" width="1" height="1" fill="#ff5c8a"/><rect x="2" y="7" width="6" height="1" fill="#f2e9d0"/><rect x="8" y="7" width="1" height="1" fill="#ff5c8a"/><rect x="9" y="7" width="1" height="1" fill="#6d7aa8"/><rect x="0" y="8" width="1" height="1" fill="#6d7aa8"/><rect x="1" y="8" width="8" height="1" fill="#ff5c8a"/><rect x="9" y="8" width="1" height="1" fill="#6d7aa8"/><rect x="0" y="9" width="10" height="1" fill="#6d7aa8"/></svg><h3>Platforms</h3></header><p>Oracle, SQL Server, Teradata, PostgreSQL, SAP HANA, DB2 for i, Azure ADLS and Synapse. PowerCenter, IDQ, SQL.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="credentials">
-  <div class="in">
-    <header><p class="tag">Credentials</p><h2>Achievements</h2><p>The formal side, kept short.</p></header>
-    <div class="ach">
-      <div class="win">
-        <h3>Certifications</h3>
-        <ul>
-          <li><svg class="sp star" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="3" y="0" width="1" height="1" fill="#ffe27a"/><rect x="3" y="1" width="1" height="1" fill="#ffe27a"/><rect x="2" y="2" width="3" height="1" fill="#ffe27a"/><rect x="0" y="3" width="7" height="1" fill="#ffe27a"/><rect x="1" y="4" width="5" height="1" fill="#ffe27a"/><rect x="1" y="5" width="2" height="1" fill="#ffe27a"/><rect x="4" y="5" width="2" height="1" fill="#ffe27a"/><rect x="0" y="6" width="2" height="1" fill="#ffe27a"/><rect x="5" y="6" width="2" height="1" fill="#ffe27a"/></svg><div>Enterprise Data Catalog: Configuration and Maintenance<span>Informatica, 2022</span></div></li>
-          <li><svg class="sp star" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="3" y="0" width="1" height="1" fill="#ffe27a"/><rect x="3" y="1" width="1" height="1" fill="#ffe27a"/><rect x="2" y="2" width="3" height="1" fill="#ffe27a"/><rect x="0" y="3" width="7" height="1" fill="#ffe27a"/><rect x="1" y="4" width="5" height="1" fill="#ffe27a"/><rect x="1" y="5" width="2" height="1" fill="#ffe27a"/><rect x="4" y="5" width="2" height="1" fill="#ffe27a"/><rect x="0" y="6" width="2" height="1" fill="#ffe27a"/><rect x="5" y="6" width="2" height="1" fill="#ffe27a"/></svg><div>Enterprise Data Catalog: Data Discovery and Lineage Analysis<span>Informatica, 2022</span></div></li>
-          <li><svg class="sp star" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="3" y="0" width="1" height="1" fill="#ffe27a"/><rect x="3" y="1" width="1" height="1" fill="#ffe27a"/><rect x="2" y="2" width="3" height="1" fill="#ffe27a"/><rect x="0" y="3" width="7" height="1" fill="#ffe27a"/><rect x="1" y="4" width="5" height="1" fill="#ffe27a"/><rect x="1" y="5" width="2" height="1" fill="#ffe27a"/><rect x="4" y="5" width="2" height="1" fill="#ffe27a"/><rect x="0" y="6" width="2" height="1" fill="#ffe27a"/><rect x="5" y="6" width="2" height="1" fill="#ffe27a"/></svg><div>ITIL Foundation<span>2023</span></div></li>
-          <li><svg class="sp star" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="3" y="0" width="1" height="1" fill="#ffe27a"/><rect x="3" y="1" width="1" height="1" fill="#ffe27a"/><rect x="2" y="2" width="3" height="1" fill="#ffe27a"/><rect x="0" y="3" width="7" height="1" fill="#ffe27a"/><rect x="1" y="4" width="5" height="1" fill="#ffe27a"/><rect x="1" y="5" width="2" height="1" fill="#ffe27a"/><rect x="4" y="5" width="2" height="1" fill="#ffe27a"/><rect x="0" y="6" width="2" height="1" fill="#ffe27a"/><rect x="5" y="6" width="2" height="1" fill="#ffe27a"/></svg><div>The Complete Prompt Engineering for AI Bootcamp<span>Udemy, 2024</span></div></li>
-          <li><svg class="sp star" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="3" y="0" width="1" height="1" fill="#ffe27a"/><rect x="3" y="1" width="1" height="1" fill="#ffe27a"/><rect x="2" y="2" width="3" height="1" fill="#ffe27a"/><rect x="0" y="3" width="7" height="1" fill="#ffe27a"/><rect x="1" y="4" width="5" height="1" fill="#ffe27a"/><rect x="1" y="5" width="2" height="1" fill="#ffe27a"/><rect x="4" y="5" width="2" height="1" fill="#ffe27a"/><rect x="0" y="6" width="2" height="1" fill="#ffe27a"/><rect x="5" y="6" width="2" height="1" fill="#ffe27a"/></svg><div>Career Essentials in Data Analysis<span>Microsoft and LinkedIn, 2025</span></div></li>
-        </ul>
-        <p class="small">Plus forty-odd shorter courses across data, cloud, and business analysis, listed on LinkedIn.</p>
+<section id="notes" aria-labelledby="notes-h">
+  <h2 id="notes-h">Field notes</h2>
+  <p class="cmd"><span class="ps1">saikiran@psychrun<b>:~$</b></span> <span class="c">cat field-notes/*.log</span></p>
+  <p class="dim">Two fixes, written up: the problem, what I did, and what changed.</p>
+  <div class="out">
+    <article class="note" id="note-sla">
+      <div class="line"><span class="tag">FIXED</span><h3>Getting a Teradata batch back on time</h3></div>
+      <div class="bars" aria-label="Nights the batch met its SLA, before and after">
+        <div><span class="dim">before</span><span class="track"><i style="width:70%"></i></span><b>70%</b></div>
+        <div class="aft"><span class="dim">after</span><span class="track"><i style="width:98%"></i></span><b>98%</b></div>
       </div>
-      <div class="win">
-        <h3>Recognition</h3>
-        <p>Eleven awards: ten from TCS between 2022 and 2025, and one from Cognizant. The highlights:</p>
-        <ul>
-          <li><svg class="sp star" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="3" y="0" width="1" height="1" fill="#ffe27a"/><rect x="3" y="1" width="1" height="1" fill="#ffe27a"/><rect x="2" y="2" width="3" height="1" fill="#ffe27a"/><rect x="0" y="3" width="7" height="1" fill="#ffe27a"/><rect x="1" y="4" width="5" height="1" fill="#ffe27a"/><rect x="1" y="5" width="2" height="1" fill="#ffe27a"/><rect x="4" y="5" width="2" height="1" fill="#ffe27a"/><rect x="0" y="6" width="2" height="1" fill="#ffe27a"/><rect x="5" y="6" width="2" height="1" fill="#ffe27a"/></svg><div>Service and Commitment Award<span>TCS, 2025</span></div></li>
-          <li><svg class="sp star" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="3" y="0" width="1" height="1" fill="#ffe27a"/><rect x="3" y="1" width="1" height="1" fill="#ffe27a"/><rect x="2" y="2" width="3" height="1" fill="#ffe27a"/><rect x="0" y="3" width="7" height="1" fill="#ffe27a"/><rect x="1" y="4" width="5" height="1" fill="#ffe27a"/><rect x="1" y="5" width="2" height="1" fill="#ffe27a"/><rect x="4" y="5" width="2" height="1" fill="#ffe27a"/><rect x="0" y="6" width="2" height="1" fill="#ffe27a"/><rect x="5" y="6" width="2" height="1" fill="#ffe27a"/></svg><div>Special Initiative Award<span>TCS, 2023 and 2025</span></div></li>
-          <li><svg class="sp star" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="3" y="0" width="1" height="1" fill="#ffe27a"/><rect x="3" y="1" width="1" height="1" fill="#ffe27a"/><rect x="2" y="2" width="3" height="1" fill="#ffe27a"/><rect x="0" y="3" width="7" height="1" fill="#ffe27a"/><rect x="1" y="4" width="5" height="1" fill="#ffe27a"/><rect x="1" y="5" width="2" height="1" fill="#ffe27a"/><rect x="4" y="5" width="2" height="1" fill="#ffe27a"/><rect x="0" y="6" width="2" height="1" fill="#ffe27a"/><rect x="5" y="6" width="2" height="1" fill="#ffe27a"/></svg><div>Certificate of Recognition<span>TCS, 2023 and 2025</span></div></li>
-          <li><svg class="sp star" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="3" y="0" width="1" height="1" fill="#ffe27a"/><rect x="3" y="1" width="1" height="1" fill="#ffe27a"/><rect x="2" y="2" width="3" height="1" fill="#ffe27a"/><rect x="0" y="3" width="7" height="1" fill="#ffe27a"/><rect x="1" y="4" width="5" height="1" fill="#ffe27a"/><rect x="1" y="5" width="2" height="1" fill="#ffe27a"/><rect x="4" y="5" width="2" height="1" fill="#ffe27a"/><rect x="0" y="6" width="2" height="1" fill="#ffe27a"/><rect x="5" y="6" width="2" height="1" fill="#ffe27a"/></svg><div>Silver Award<span>Cognizant, 2022</span></div></li>
-        </ul>
-        <h3 style="margin-top:18px">Education</h3>
-        <p>B.Tech in Electrical and Electronics Engineering<br>BV Raju Institute of Technology, 2012–2016</p>
+      <dl><dt>problem</dt><dd>The nightly batch for a vehicle manufacturer's warehouse met its SLA only seven nights in ten.</dd><dt>approach</dt><dd>Parameter optimisation, query tuning, process fixes, and ServiceNow alert automation so misses were caught early.</dd><dt>impact</dt><dd>98% SLA within three months, with fewer escalations.</dd></dl>
+    </article>
+    <article class="note" id="note-scan">
+      <div class="line"><span class="tag">FIXED</span><h3>Cutting catalog scans from a night to an hour or two</h3></div>
+      <div class="bars" aria-label="Hours per scan on the heaviest databases, before and after">
+        <div><span class="dim">before</span><span class="track"><i style="width:100%"></i></span><b>6–8 h</b></div>
+        <div class="aft"><span class="dim">after</span><span class="track"><i style="width:25%"></i></span><b>1–2 h</b></div>
       </div>
-    </div>
+      <dl><dt>problem</dt><dd>Informatica EDC scans on the heaviest databases, among 12M metadata assets, ran six to eight hours.</dd><dt>approach</dt><dd>Reworked the scanning strategy across remote agents in ten countries.</dd><dt>impact</dt><dd>Scans on those databases down to one to two hours.</dd></dl>
+    </article>
   </div>
 </section>
 
-<section class="title cont" id="contact">
-  <svg class="sp moon" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="2" y="0" width="4" height="1" fill="#f2e9d0"/><rect x="1" y="1" width="5" height="1" fill="#f2e9d0"/><rect x="6" y="1" width="1" height="1" fill="#a9a3c9"/><rect x="0" y="2" width="4" height="1" fill="#f2e9d0"/><rect x="4" y="2" width="2" height="1" fill="#a9a3c9"/><rect x="0" y="3" width="4" height="1" fill="#f2e9d0"/><rect x="4" y="3" width="1" height="1" fill="#a9a3c9"/><rect x="0" y="4" width="4" height="1" fill="#f2e9d0"/><rect x="4" y="4" width="1" height="1" fill="#a9a3c9"/><rect x="0" y="5" width="4" height="1" fill="#f2e9d0"/><rect x="4" y="5" width="2" height="1" fill="#a9a3c9"/><rect x="1" y="6" width="5" height="1" fill="#f2e9d0"/><rect x="6" y="6" width="1" height="1" fill="#a9a3c9"/><rect x="2" y="7" width="4" height="1" fill="#f2e9d0"/></svg>
-  <button class="qdoor" type="button" aria-label="A question in the stars" aria-expanded="false" aria-controls="egg"><svg class="sp qmark" viewBox="0 0 6 8" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="1" y="0" width="4" height="1" fill="#ffe27a"/><rect x="0" y="1" width="2" height="1" fill="#ffe27a"/><rect x="4" y="1" width="2" height="1" fill="#ffe27a"/><rect x="4" y="2" width="2" height="1" fill="#ffe27a"/><rect x="3" y="3" width="2" height="1" fill="#ffe27a"/><rect x="2" y="4" width="2" height="1" fill="#ffe27a"/><rect x="2" y="5" width="2" height="1" fill="#ffe27a"/><rect x="2" y="7" width="2" height="1" fill="#ffe27a"/></svg></button>
-  <div class="in">
-    <p class="tag">Contact</p>
-    <h2>Continue?</h2>
+<section id="approach" aria-labelledby="app-h">
+  <h2 id="app-h">Approach</h2>
+  <p class="cmd"><span class="ps1">saikiran@psychrun<b>:~$</b></span> <span class="c">cat APPROACH.md</span></p>
+  <p class="dim">Three habits that have held up across every estate.</p>
+  <ol class="out md">
+    <li><h3><span class="n">1.</span> Analyse, assess, then build the full picture</h3><p>Before I change a number, I find out where it comes from, who relies on it, and which source should answer the question, by grain, refresh and certification status. Then I build the whole picture, not a patch.</p></li>
+    <li><h3><span class="n">2.</span> Lineage before dashboards</h3><p>I start from where the data enters and work forward, so every number downstream, and every AI answer built on it, has a path back.</p></li>
+    <li><h3><span class="n">3.</span> Owners, not custodians</h3><p>Governance fails quietly when everyone is responsible and no one is accountable. I push for a named owner on every critical element, with the authority to say no.</p></li>
+  </ol>
+</section>
+
+<section id="capabilities" aria-labelledby="cap-h">
+  <h2 id="cap-h">Capabilities</h2>
+  <p class="cmd"><span class="ps1">saikiran@psychrun<b>:~$</b></span> <span class="c">ls -l skills/</span></p>
+  <p class="dim">What I can be handed, end to end.</p>
+  <ul class="out ls">
+    <li><div class="head"><span class="perm">drwxr-xr-x</span><h3>data-ownership-and-quality</h3></div><p>Owning data domains end to end: quality rules and metrics, root-cause analysis in SQL, remediation through to corrective action, and reporting through dashboards and documentation.</p></li>
+    <li><div class="head"><span class="perm">drwxr-xr-x</span><h3>data-for-business-and-ai</h3></div><p>Getting data domains ready for business and agentic AI use: knowing which sources are fit to feed them, and documenting them so they can be found and trusted.</p></li>
+    <li><div class="head"><span class="perm">drwxr-xr-x</span><h3>governance-frameworks</h3></div><p>Critical data element identification, business glossary ownership, data-domain rules and curation workflows, GDPR and data-residency design across jurisdictions.</p></li>
+    <li><div class="head"><span class="perm">drwxr-xr-x</span><h3>lineage-architecture</h3></div><p>Column-level lineage through ETL layers, and defensible manual lineage for legacy platforms that no scanner reads.</p></li>
+    <li><div class="head"><span class="perm">drwxr-xr-x</span><h3>catalogs-and-metadata</h3></div><p>Now: the bank's own data catalogs and inventories. Previously: Informatica EDC end to end (scanning, profiling, remote agents across ten countries), with Collibra as power user and REST integrator.</p></li>
+    <li><div class="head"><span class="perm">drwxr-xr-x</span><h3>platforms</h3></div><p>Oracle, SQL Server, Teradata, PostgreSQL, SAP HANA, DB2 for i, Azure ADLS and Synapse. PowerCenter, IDQ, SQL.</p></li>
+  </ul>
+</section>
+
+<section id="credentials" aria-labelledby="cred-h">
+  <h2 id="cred-h">Credentials</h2>
+  <p class="cmd"><span class="ps1">saikiran@psychrun<b>:~$</b></span> <span class="c">cat /etc/credentials</span></p>
+  <p class="dim">The formal side, kept short.</p>
+  <div class="out creds box solid">
+    <h3>[certifications]</h3>
+    <ul>
+      <li>Enterprise Data Catalog: Configuration and Maintenance <span>· Informatica, 2022</span></li>
+      <li>Enterprise Data Catalog: Data Discovery and Lineage Analysis <span>· Informatica, 2022</span></li>
+      <li>ITIL Foundation <span>· 2023</span></li>
+      <li>The Complete Prompt Engineering for AI Bootcamp <span>· Udemy, 2024</span></li>
+      <li>Career Essentials in Data Analysis <span>· Microsoft and LinkedIn, 2025</span></li>
+    </ul>
+    <p class="dim" style="margin-top:6px">Plus forty-odd shorter courses across data, cloud, and business analysis, listed on LinkedIn.</p>
+    <h3>[recognition]</h3>
+    <p>Eleven awards: ten from TCS between 2022 and 2025, and one from Cognizant. The highlights:</p>
+    <ul>
+      <li>Service and Commitment Award <span>· TCS, 2025</span></li>
+      <li>Special Initiative Award <span>· TCS, 2023 and 2025</span></li>
+      <li>Certificate of Recognition <span>· TCS, 2023 and 2025</span></li>
+      <li>Silver Award <span>· Cognizant, 2022</span></li>
+    </ul>
+    <h3>[education]</h3>
+    <p>B.Tech in Electrical and Electronics Engineering<br>BV Raju Institute of Technology, 2012–2016</p>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="con-h">
+  <h2 id="con-h">Contact</h2>
+  <p class="cmd"><span class="ps1">saikiran@psychrun<b>:~$</b></span> <span class="c">fortune keeper</span></p>
+  <div class="out">
     <blockquote id="keeper-line">A report nobody can trace is an opinion with a chart.</blockquote>
-    <p class="sub">Got a question about data that needs an owner? Always happy to talk catalogs, lineage, and getting data ready for AI.</p>
-    <div class="reach">
+    <p>Got a question about data that needs an owner? Always happy to talk catalogs, lineage, and getting data ready for AI.</p>
+    <div class="btns">
       <a class="btn" href="mailto:hello@psychrun.com?subject=Hello%20from%20psychrun.com">hello@psychrun.com</a>
-      <a class="btn alt" href="https://www.linkedin.com/in/PSYCHRUN" rel="me noopener" target="_blank">Connect on LinkedIn</a>
-      <p class="egg" id="egg" hidden>You found the side door. <a href="/story/">Twenty-One Rooms</a></p>
+      <a class="btn" href="https://www.linkedin.com/in/PSYCHRUN" rel="me noopener" target="_blank">Connect on LinkedIn</a>
     </div>
   </div>
-  <svg class="skyline" viewBox="0 0 160 32" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="0" y="18" width="12" height="14" fill="#1c1840"/><rect x="5" y="21" width="1" height="2" fill="#ffb03a"/><rect x="2" y="25" width="1" height="2" fill="#ffb03a"/><rect x="2" y="29" width="1" height="2" fill="#ffb03a"/><rect x="5" y="29" width="1" height="2" fill="#ffb03a"/><rect x="12" y="5" width="8" height="27" fill="#1c1840"/><rect x="14" y="12" width="1" height="2" fill="#ffb03a"/><rect x="17" y="12" width="1" height="2" fill="#ffb03a"/><rect x="17" y="24" width="1" height="2" fill="#ffb03a"/><rect x="17" y="28" width="1" height="2" fill="#ffb03a"/><rect x="20" y="4" width="8" height="28" fill="#1c1840"/><rect x="22" y="11" width="1" height="2" fill="#ffb03a"/><rect x="25" y="19" width="1" height="2" fill="#ffb03a"/><rect x="22" y="23" width="1" height="2" fill="#ffb03a"/><rect x="25" y="23" width="1" height="2" fill="#ffb03a"/><rect x="29" y="4" width="14" height="28" fill="#1c1840"/><rect x="37" y="7" width="1" height="2" fill="#ffb03a"/><rect x="40" y="7" width="1" height="2" fill="#ffb03a"/><rect x="34" y="11" width="1" height="2" fill="#ffb03a"/><rect x="40" y="15" width="1" height="2" fill="#ffb03a"/><rect x="34" y="19" width="1" height="2" fill="#ffb03a"/><rect x="37" y="23" width="1" height="2" fill="#ffb03a"/><rect x="44" y="20" width="14" height="12" fill="#1c1840"/><rect x="46" y="27" width="1" height="2" fill="#ffb03a"/><rect x="59" y="10" width="12" height="22" fill="#1c1840"/><rect x="61" y="21" width="1" height="2" fill="#ffb03a"/><rect x="64" y="21" width="1" height="2" fill="#ffb03a"/><rect x="61" y="29" width="1" height="2" fill="#ffb03a"/><rect x="67" y="29" width="1" height="2" fill="#ffb03a"/><rect x="71" y="5" width="14" height="27" fill="#1c1840"/><rect x="73" y="8" width="1" height="2" fill="#ffb03a"/><rect x="76" y="12" width="1" height="2" fill="#ffb03a"/><rect x="79" y="12" width="1" height="2" fill="#ffb03a"/><rect x="82" y="12" width="1" height="2" fill="#ffb03a"/><rect x="73" y="16" width="1" height="2" fill="#ffb03a"/><rect x="82" y="16" width="1" height="2" fill="#ffb03a"/><rect x="73" y="20" width="1" height="2" fill="#ffb03a"/><rect x="76" y="28" width="1" height="2" fill="#ffb03a"/><rect x="87" y="10" width="14" height="22" fill="#1c1840"/><rect x="92" y="13" width="1" height="2" fill="#ffb03a"/><rect x="98" y="13" width="1" height="2" fill="#ffb03a"/><rect x="89" y="17" width="1" height="2" fill="#ffb03a"/><rect x="92" y="17" width="1" height="2" fill="#ffb03a"/><rect x="95" y="17" width="1" height="2" fill="#ffb03a"/><rect x="89" y="21" width="1" height="2" fill="#ffb03a"/><rect x="92" y="21" width="1" height="2" fill="#ffb03a"/><rect x="95" y="21" width="1" height="2" fill="#ffb03a"/><rect x="98" y="21" width="1" height="2" fill="#ffb03a"/><rect x="92" y="25" width="1" height="2" fill="#ffb03a"/><rect x="89" y="29" width="1" height="2" fill="#ffb03a"/><rect x="92" y="29" width="1" height="2" fill="#ffb03a"/><rect x="101" y="7" width="8" height="25" fill="#1c1840"/><rect x="106" y="14" width="1" height="2" fill="#ffb03a"/><rect x="103" y="18" width="1" height="2" fill="#ffb03a"/><rect x="103" y="22" width="1" height="2" fill="#ffb03a"/><rect x="103" y="26" width="1" height="2" fill="#ffb03a"/><rect x="106" y="26" width="1" height="2" fill="#ffb03a"/><rect x="111" y="18" width="12" height="14" fill="#1c1840"/><rect x="113" y="25" width="1" height="2" fill="#ffb03a"/><rect x="119" y="25" width="1" height="2" fill="#ffb03a"/><rect x="124" y="5" width="10" height="27" fill="#1c1840"/><rect x="126" y="20" width="1" height="2" fill="#ffb03a"/><rect x="129" y="20" width="1" height="2" fill="#ffb03a"/><rect x="126" y="28" width="1" height="2" fill="#ffb03a"/><rect x="136" y="22" width="8" height="10" fill="#1c1840"/><rect x="138" y="29" width="1" height="2" fill="#ffb03a"/><rect x="145" y="11" width="14" height="21" fill="#1c1840"/><rect x="153" y="14" width="1" height="2" fill="#ffb03a"/><rect x="156" y="14" width="1" height="2" fill="#ffb03a"/><rect x="147" y="18" width="1" height="2" fill="#ffb03a"/><rect x="150" y="18" width="1" height="2" fill="#ffb03a"/><rect x="147" y="26" width="1" height="2" fill="#ffb03a"/><rect x="159" y="17" width="14" height="15" fill="#1c1840"/><rect x="167" y="20" width="1" height="2" fill="#ffb03a"/><rect x="170" y="24" width="1" height="2" fill="#ffb03a"/><rect x="161" y="28" width="1" height="2" fill="#ffb03a"/><rect x="167" y="28" width="1" height="2" fill="#ffb03a"/></svg>
-  <div class="ground" aria-hidden="true"></div>
 </section>
+
+<section class="shell" aria-label="Command prompt">
+  <p class="hint">Try a command: help, ls, whoami, now, contact.</p>
+  <div id="log" aria-live="polite"></div>
+  <form class="inputline" id="prompt" autocomplete="off">
+    <label class="ps1" for="cmd">saikiran@psychrun<b>:~$</b></label>
+    <input id="cmd" name="cmd" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" aria-label="Type a command">
+  </form>
+</section>
+
+<footer><p>Saikiran Chennuri, Hyderabad · psychrun.com · Updated Dec 2026</p></footer>
 </main>
-<footer>
-  <div class="in"><span>Saikiran Chennuri, Hyderabad</span><span>psychrun.com · Updated Dec 2026</span></div>
-</footer>
+</div>
+
+<nav class="status" aria-label="Site">
+  <span class="s">[psychrun]</span>
+  <a href="#experience">1:experience</a><a href="#notes">2:field-notes</a><a href="#capabilities">3:skills</a><a href="/catalog/">4:catalog</a><a href="/now/">5:now</a><a href="#contact">6:contact</a>
+  <span class="right">Hyderabad</span>
+</nav>
 
 <script>
 {
-  /* Easter egg: the question mark in the stars opens the side door to the story pages. */
-  const door = document.querySelector('.qdoor'), egg = document.getElementById('egg');
-  door.addEventListener('click', () => {
-    const open = egg.hidden;
-    egg.hidden = !open;
-    door.setAttribute('aria-expanded', String(open));
-  });
-
-  /* The Keeper's line on the Continue? screen rotates through four sayings; still when motion is reduced. */
-  const line = document.getElementById('keeper-line');
+  const $ = s => document.querySelector(s);
+  const log = $('#log'), input = $('#cmd'), form = $('#prompt');
   const sayings = [
     'A report nobody can trace is an opinion with a chart.',
     'Every number downstream deserves a path back.',
     'When everyone is responsible, no one is accountable.',
     'Name what you know. Name what you don’t.'
   ];
-  let n = 0;
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    setInterval(() => {
-      if (document.hidden) return;
-      line.style.opacity = 0;
-      setTimeout(() => { n = (n + 1) % sayings.length; line.textContent = sayings[n]; line.style.opacity = 1; }, 400);
-    }, 7000);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hist = []; let hi = 0;
+
+  /* Print a line. Parts are strings or [text, href] pairs, built as DOM so nothing typed becomes HTML. */
+  function out(parts, cls) {
+    const p = document.createElement('p');
+    if (cls) p.className = cls;
+    [].concat(parts).forEach(x => {
+      if (Array.isArray(x)) { const a = document.createElement('a'); a.textContent = x[0]; a.href = x[1]; if (/^https?:/.test(x[1])) { a.rel = 'noopener'; a.target = '_blank'; } p.append(a); }
+      else p.append(x);
+    });
+    log.append(p);
   }
+  let jumped = false;
+  function go(id, label) { out('→ ' + label, 'dim'); jumped = true; document.getElementById(id).scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); }
+
+  /* The snow command toggles the seasonal snow from /snow.js. */
+  function snow() {
+    const s = window.psychrunSnow;
+    if (!s) return out('snow: not installed');
+    if (s.reduce) return out('snow: off while reduced motion is on');
+    if (s.on) { s.stop(); out('snow stopped. Type snow to start it again.'); }
+    else { s.start(); out('let it snow.', 'y'); }
+  }
+
+  const cmds = {
+    help: () => out('commands: whoami  ls  ls -a  now  experience  notes  skills  credentials  contact  catalog  fortune  date  history  clear  snow'),
+    whoami: () => out('Saikiran Chennuri, Data Owner, Hyderabad'),
+    ls: a => out(a.includes('-a') ? '.  ..  .side-door/  now.txt  career/  field-notes/  skills/  credentials  contact' : 'now.txt  career/  field-notes/  skills/  credentials  contact'),
+    now: () => out(['Reshaping banking data for business and AI agents. ', ['cat /now/', '/now/']]),
+    experience: () => go('experience', 'git log career'),
+    career: () => go('experience', 'git log career'),
+    notes: () => go('notes', 'field notes'),
+    skills: () => go('capabilities', 'skills'),
+    credentials: () => go('credentials', 'credentials'),
+    approach: () => go('approach', 'approach'),
+    keeper: () => go('keeper', 'ask the Keeper'),
+    contact: () => out([['hello@psychrun.com', 'mailto:hello@psychrun.com?subject=Hello%20from%20psychrun.com'], '  ', ['LinkedIn', 'https://www.linkedin.com/in/PSYCHRUN']]),
+    catalog: () => out([['open /catalog/', '/catalog/']]),
+    fortune: () => out(sayings[Math.floor(Math.random() * sayings.length)], 'y'),
+    date: () => out(new Date().toString()),
+    history: () => out(hist.map((h, i) => (i + 1) + '  ' + h).join('\n') || '(empty)'),
+    clear: () => { log.textContent = ''; },
+    snow: snow,
+    sudo: () => out('Nice try. This has been logged and assigned a data owner.', 'r'),
+    rm: () => out('rm: permission denied. Everything here has an owner.', 'r'),
+    exit: () => out('logout? The Keeper keeps the lights on. Stay a while.'),
+    cd: a => {
+      const t = (a[0] || '~').replace(/^~\//, '').replace(/\/$/, '');
+      if (t === '.side-door') { out('You found the side door. ', 'g'); out([['Twenty-One Rooms', '/story/']]); return; }
+      const map = {career: 'experience', 'field-notes': 'notes', skills: 'capabilities', credentials: 'credentials', contact: 'contact'};
+      if (t === '~' || t === '') return out('~');
+      if (map[t]) return go(map[t], t);
+      if (t === 'now' || t === 'now.txt') return cmds.now();
+      if (t === 'catalog') return cmds.catalog();
+      out('cd: no such directory: ' + t, 'r');
+    },
+    cat: a => {
+      const t = (a[0] || '').replace(/^~\//, '');
+      if (t === 'now.txt') return cmds.now();
+      if (t === 'contact') return cmds.contact();
+      if (t === 'credentials' || t === '/etc/credentials') return go('credentials', 'credentials');
+      out(t ? 'cat: ' + t + ': is a directory, or a secret' : 'cat: what should I read?', 'r');
+    }
+  };
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const line = input.value.trim(); input.value = '';
+    out('saikiran@psychrun:~$ ' + line, 'echo');
+    if (!line) return;
+    hist.push(line); hi = hist.length;
+    const [name, ...args] = line.split(/\s+/);
+    const fn = cmds[name.toLowerCase()];
+    jumped = false;
+    if (fn) fn(args); else out(name + ': command not found. Try help.', 'r');
+    /* Keep the newest output in view, unless the command just jumped to a section. */
+    if (!jumped && log.lastElementChild) log.lastElementChild.scrollIntoView({block: 'nearest'});
+  });
+  /* Hide the status bar while typing, so a phone keyboard doesn't push it over the prompt. */
+  input.addEventListener('focus', () => document.body.classList.add('typing'));
+  input.addEventListener('blur', () => document.body.classList.remove('typing'));
+  input.addEventListener('keydown', e => {
+    if (e.key === 'ArrowUp' && hi > 0) { hi--; input.value = hist[hi]; e.preventDefault(); }
+    if (e.key === 'ArrowDown') { hi = Math.min(hist.length, hi + 1); input.value = hist[hi] || ''; e.preventDefault(); }
+  });
+
+  /* fortune keeper: the line rotates through four sayings; still when motion is reduced. */
+  const line = document.getElementById('keeper-line'); let n = 0;
+  if (!reduce) setInterval(() => {
+    if (document.hidden) return;
+    line.style.opacity = 0;
+    setTimeout(() => { n = (n + 1) % sayings.length; line.textContent = sayings[n]; line.style.opacity = 1; }, 400);
+  }, 7000);
 
   /* Older browsers ignore details name="", so keep the Keeper to one open answer by hand. */
   const qs = document.querySelectorAll('.keeper details');
   qs.forEach(d => d.addEventListener('toggle', () => { if (d.open) qs.forEach(o => { if (o !== d) o.open = false; }); }));
 }
 </script>
+<script src="/snow.js" defer></script>
 <script data-goatcounter="https://psychrun.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
