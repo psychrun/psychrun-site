@@ -143,7 +143,11 @@
     margin-bottom: 12px;
     transform: rotate(-0.4deg);
   }
-  .caption.top { position: absolute; top: 14px; left: 14px; margin: 0; }
+  /* Top captions sit in the flow at the top of the panel, so longer text on a phone
+     pushes the rest down instead of being covered by it. The auto margin keeps the
+     art and bubbles at the bottom of tall panels, as before. */
+  .caption.top { position: relative; top: auto; left: auto; align-self: flex-start; margin: 0 0 auto; }
+  .caption.top + * { margin-top: 16px !important; } /* replaces the old fixed 50 to 90px gaps */
   .caption.narrator { background: var(--paper); }
 
   /* ---------- SPEECH BUBBLES ---------- */
@@ -247,7 +251,17 @@
   @media (max-width: 760px) {
     .panel.half, .panel.third, .panel.twothird { grid-column: span 12; }
     .page { padding: 40px 14px; }
-    .panel { padding: 16px; min-height: 180px; }
+    .panel { padding: 16px; min-height: 180px; box-shadow: 6px 6px 0 var(--ink), 0 0 0 2px var(--paper); }
+    .panel.crimson { box-shadow: 6px 6px 0 var(--crimson), 0 0 0 2px var(--paper); }
+    .panel.gold { box-shadow: 6px 6px 0 var(--gold), 0 0 0 2px var(--paper); }
+    .caption, .bubble { max-width: 100%; }
+    .strip { gap: 22px; }
+  }
+  @media (max-width: 420px) {
+    .panel.tilt-l, .panel.tilt-r { transform: none; }
+    .caption { font-size: 0.94rem; }
+    .bubble { font-size: 1rem; }
+    .sfx { font-size: clamp(2.4rem, 13vw, 3rem); }
   }
 </style>
 </head>
